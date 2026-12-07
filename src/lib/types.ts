@@ -34,16 +34,17 @@ export const LogLevels = { NONE, ERROR, WARN, INFO, LOG, DEBUG } as const;
 /**
  * Represents all valid log levels for the logger.
  *
- * This type is derived from {@link LOG_LEVELS} and ensures that
+ * This type is derived from {@link LogLevels} and ensures that
  * only one of the predefined strings can be used as a log level.
  *
- * Valid values are:
+ * Valid values, from least to most verbose:
  * - "none"  – disables all logging
  * - "error" – only logs errors
  * - "warn"  – logs warnings and errors
- * - "debug" – logs debug messages, warnings, and errors
- * - "log"   – logs general messages, debug, warnings, and errors
- * - "info"  – logs informational messages, general logs, debug, warnings, and errors
+ * - "info"  – logs informational messages, warnings, and errors
+ * - "log"   – logs general messages, informational messages, warnings, and errors
+ * - "debug" – logs everything: debug messages, general messages,
+ *             informational messages, warnings, and errors
  *
  * Using this type enforces compile-time safety when specifying a log level.
  *
@@ -78,8 +79,6 @@ export type ExclusiveLogLevel = Exclude<LogLevel, typeof LogLevels.NONE>;
  * @remarks
  * Exporting this type ensures TypeScript enforces correct values
  * when calling `Log.notice` from other modules.
- *
- * @internal Test-only export
  */
 export type NoticeLevel = ExclusiveLogLevel | typeof SUCCESS;
 

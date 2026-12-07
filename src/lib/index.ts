@@ -1,2 +1,3 @@
-export type { LogLevel, LogSettings } from "./types";
+export type { LogLevel, LogSettings, NoticeLevel } from "./types";
+export { LogLevels } from "./types";
 export { Log } from "./log";

@@ -8,7 +8,10 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- No additions yet
+- `LogLevels` (all log levels, from least to most verbose) and the type
+  `NoticeLevel` (the level argument of `notice()`) are exported (#18).
+- `notice()` is no longer marked `@internal`, so it stays in the type
+  declarations (#18).
 
 ### Changed
 

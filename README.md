@@ -72,9 +72,15 @@ npm install ts-obsidian-log --save-dev
 ### Importing
 
 ```ts
-import { Log } from "ts-obsidian-log";
-import type { LogLevel, LogSettings } from "ts-obsidian-log";
+import { Log, LogLevels } from "ts-obsidian-log";
+import type { LogLevel, LogSettings, NoticeLevel } from "ts-obsidian-log";
 ```
+
+- `LogLevels` holds all log levels, from least to most verbose (`none`,
+  `error`, `warn`, `info`, `log`, `debug`).
+- `LogLevel` is the type of one of these levels.
+- `NoticeLevel` is the type of the level argument of `notice()`: every log
+  level except `none`, plus `success`.
 
 ### Initialization
 
@@ -105,7 +111,7 @@ this.log = Log.init("my-plugin", this.settings.log);
 new Setting(containerEl)
   .setName("Log level")
   .addDropdown((dropdown) => dropdown
-    .addOptions({ none: "none", error: "error", warn: "warn", info: "info", log: "log", debug: "debug" })
+    .addOptions(Object.fromEntries(Object.values(LogLevels).map((level) => [level, level])))
     .setValue(this.plugin.settings.log.loglevel)
     .onChange(async (value) => {
       this.plugin.settings.log.loglevel = value as LogLevel;
@@ -158,6 +164,9 @@ log.notice("Saved successfully", "success");
 log.notice("Something looks odd", "warn");
 log.notice("Operation failed", new Error("Failure"));
 ```
+
+The second argument is a `NoticeLevel` or an `Error`; without it, the notice
+uses `info`.
 
 Behavior:
 

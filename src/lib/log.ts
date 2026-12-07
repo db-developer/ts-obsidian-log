@@ -336,8 +336,6 @@ export class Log {
    * - `NoticeLevel "debug"` will never trigger a Notice popup, allowing
    *   debug information to be logged silently.
    * - `NoticeLevel "success"` triggers a Notice and logs to console.debug.
-   *
-   * @internal
    */
   public notice(message: string, level?: NoticeLevel | Error) {
     // 1. check for loglevel
