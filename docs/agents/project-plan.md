@@ -168,3 +168,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M2 – created – GitHub issue #13 (update devDependencies, add `jsdom`)
 - 2026-12-07 – M2 – updated – #13 extended by the `.config/` layout (subfolder per tool)
 - 2026-12-07 – #13 – done – devDependencies updated, `jsdom` added, Prettier removed, `.config/` split into `tsc/`, `vitest/`, `rollup/`, `src/tsconfig.json` added
+- 2026-12-07 – #11 – partly done – workflows run on Node 24 (needed by `jsdom` 31 from #13); action versions, lint step and publish guard are still open
