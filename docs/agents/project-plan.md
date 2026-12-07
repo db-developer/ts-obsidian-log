@@ -126,7 +126,7 @@ Decided by the developer on 2026-12-07:
     against repeated publishing through `workflow_dispatch`; align the CI
     steps with `ts-notes-tracking-diagram` (lint, type check, coverage,
     build)
-- [ ] **M3 Complete the Obsidian mock** (analysis point 11)
+- [x] **M3 Complete the Obsidian mock** (analysis point 11)
   - Feature issue: #4
   - #12 Export `Notice` from the Obsidian mock, so tests no longer mock it
     individually
@@ -185,3 +185,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – #11 – done – workflows follow the knowledge-base templates: actions v7, lint and type check steps, release checks tag and npm version, `workflow_dispatch` removed from the release workflow
 - 2026-12-07 – M2 – done – feature issue #3 closed
 - 2026-12-07 – #12 – done – `Notice` exported from the Obsidian mock; all `vi.mock("obsidian")` calls removed from the tests
+- 2026-12-07 – M3 – done – feature issue #4 closed
