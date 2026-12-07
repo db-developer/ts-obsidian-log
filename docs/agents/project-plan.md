@@ -80,10 +80,15 @@ Decided by the developer on 2026-12-07:
   imports the numbered test files in this order (knowledge base, note
   `2. strict software development conventions`, section "Fixed, staged test
   order").
-- Release: the GitHub workflow `.github/workflows/release.yml` publishes to
-  npm when a GitHub release is published (or on `workflow_dispatch`).
-  `.github/workflows/ci.yml` runs tests, build and coverage on push and pull
-  request.
+- Workflows follow the knowledge-base note `10.6 github actions (ci and
+  release)`:
+  - `.github/workflows/ci.yml` runs lint, type check, tests with coverage
+    and build on every push and pull request, and uploads the coverage to
+    Codecov.
+  - `.github/workflows/release.yml` publishes to npm when a GitHub release
+    is published. It first checks that the release tag matches the version
+    in `package.json` and that this version is not on npm yet, then repeats
+    lint, type check, tests and build. It has no `workflow_dispatch`.
 
 ## Milestones
 
@@ -175,3 +180,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – Knowledge base – done – notes `10.6 github actions (ci and release)` (with `10.6.01 ci.yml`, `10.6.02 release.yml`) created; `5. strict project structure conventions` requires both workflows
 - 2026-12-07 – #10 – done – ESLint added like in `ts-notes-tracking-diagram` (`lint` and `lint:fix` scripts); markdownlint stays an external tool; `04.01` uses a typed, top-level `Notice` mock; `invalid<T>()` test helper replaces `as any`
 - 2026-12-07 – #1 – done – coverage reports go to `build/coverage`; `.gitignore` ignores `build/`; Codecov upload path in `ci.yml` updated
+- 2026-12-07 – #11 – done – workflows follow the knowledge-base templates: actions v7, lint and type check steps, release checks tag and npm version, `workflow_dispatch` removed from the release workflow

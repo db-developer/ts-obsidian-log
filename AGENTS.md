@@ -78,8 +78,8 @@ with the environment setup, in the same line, from the project root:
 - The release workflow publishes with the repository secret `NPM_TOKEN`
   (an npm access token). npm tokens expire quickly, and an expired token
   makes `npm publish` fail. Before every release (publishing a GitHub
-  release or starting the workflow manually), check that the token is still
-  valid:
+  release; the workflow cannot be started manually), check that the token
+  is still valid:
   - `gh secret list` shows when `NPM_TOKEN` was last updated. You cannot
     read the token itself.
   - Ask me to confirm that the token is still valid (expiry date on
