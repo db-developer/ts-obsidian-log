@@ -1,3 +1,7 @@
+# Obsidian Log Utility
+
+**A small, self-contained logging utility designed for use inside Obsidian plugins.**
+
 [![npm version](https://img.shields.io/npm/v/ts-obsidian-log?color=blue)](https://www.npmjs.com/package/ts-obsidian-log)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![jsdoc](https://img.shields.io/static/v1?label=jsdoc&message=%20api%20&color=blue)](https://jsdoc.app/)
@@ -8,9 +12,7 @@
 
 [Motivation](#motivation) • [Features](#features) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
 
-# Obsidian Log Utility
-
-A small, self-contained logging utility designed for use inside **Obsidian plugins**.
+---
 
 This module provides a structured `Log` class and related types to unify console logging
 and user-facing notices, while respecting configurable log levels.
@@ -132,7 +134,7 @@ Output depends on the configured log level.
 
 On the **very first call** to `log.debug()`, you may see a console warning like:
 
-```
+```text
 Debug output may not be visible unless Chrome DevTools are set to 'Verbose'.
 ```
 
@@ -208,7 +210,7 @@ export default {
 
 ---
 
-## Build-time Injection of __PLUGIN_NAME__
+## Build-time Injection of `__PLUGIN_NAME__`
 
 This module supports an optional **build-time injected plugin name**
 via the global constant `__PLUGIN_NAME__`.
@@ -232,7 +234,7 @@ replace({
 Resolution order:
 
 1. Explicit argument passed to Log.init(...)
-2. Build-time injected __PLUGIN_NAME__
+2. Build-time injected `__PLUGIN_NAME__`
 3. Fallback literal "unknown-plugin"
 
 ---

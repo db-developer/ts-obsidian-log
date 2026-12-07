@@ -1,6 +1,6 @@
-[BOTTOM](#philosophy) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE) [README](README.md)
-
 # Roadmap
+
+[\[BOTTOM\]](#philosophy) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 This document outlines the planned and potential future development of the Obsidian Log Utility.
 The roadmap is intentionally lightweight and pragmatic.
@@ -20,11 +20,13 @@ The roadmap is intentionally lightweight and pragmatic.
 ## Short-Term Goals
 
 ### 1. API Stabilization
+
 - Review public API for long-term stability
 - Ensure backwards compatibility for minor updates
 - Lock down exported types and helpers
 
 ### 2. Documentation Improvements
+
 - Add concise usage examples for common Obsidian plugin patterns
 - Document recommended Rollup configurations more explicitly
 - Provide troubleshooting notes for bundling issues
@@ -34,9 +36,11 @@ The roadmap is intentionally lightweight and pragmatic.
 ## Mid-Term Ideas
 
 ### 3. Extended Configuration
+
 - ✔ ~~Support for temporarily elevating log level (e.g. debug sessions)~~ as of version 1.0.1 ([README](README.md#changing-the-log-level-at-runtime))
 
 ### 4. Notice Customization
+
 - Optional configuration for notice duration
 - Optional opt-out for automatic notices per call
 
@@ -45,10 +49,12 @@ The roadmap is intentionally lightweight and pragmatic.
 ## Long-Term Considerations
 
 ### 5. Plugin-Wide Integration
+
 - ✔ ~~Helper for integrating with Obsidian plugin settings UI~~ as of version 1.0.1 ([README](README.md#changing-the-log-level-at-runtime))
 - ✔ ~~Standardized settings schema for reuse across plugins~~ as of version 1.0.0
 
 ### 6. Advanced Logging
+
 - Structured logging (key/value metadata)
 - Optional log grouping or namespaces
 - Logging to files
@@ -76,4 +82,4 @@ This project prioritizes:
 
 Features are added only if they align with these principles.
 
-[TOP](#roadmap) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE) [README](README.md)
+[\[TOP\]](#roadmap) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
