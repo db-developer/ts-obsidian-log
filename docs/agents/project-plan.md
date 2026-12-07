@@ -73,7 +73,9 @@ Decided by the developer on 2026-12-07:
     notice creation)
   - `types.ts`: level constants and types
 - Tests: Vitest (`.config/vitest/vitest.config.ts`) in `src/test/`, with an Obsidian
-  mock in `src/test/__mocks__/obsidian.ts`. The tests run in an intentional,
+  mock in `src/test/__mocks__/obsidian.ts` (`Plugin`, and `Notice`, which
+  records its instances in `Notice.instances`). The Vitest alias maps
+  `obsidian` to this mock, so tests use no `vi.mock("obsidian")`. The tests run in an intentional,
   staged order: preconditions, module loading, imports, exports, `null` /
   `undefined` parameter checks, then functional tests.
   `src/test/00.00.sequence.of.test.ts` is the only file Vitest discovers and
@@ -182,3 +184,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – #1 – done – coverage reports go to `build/coverage`; `.gitignore` ignores `build/`; Codecov upload path in `ci.yml` updated
 - 2026-12-07 – #11 – done – workflows follow the knowledge-base templates: actions v7, lint and type check steps, release checks tag and npm version, `workflow_dispatch` removed from the release workflow
 - 2026-12-07 – M2 – done – feature issue #3 closed
+- 2026-12-07 – #12 – done – `Notice` exported from the Obsidian mock; all `vi.mock("obsidian")` calls removed from the tests

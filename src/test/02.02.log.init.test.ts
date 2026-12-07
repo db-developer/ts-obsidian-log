@@ -6,16 +6,7 @@ vi.resetModules()
 const infoSpy  = vi.spyOn(console, "info" ).mockImplementation(() => {});
 const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
 
-// Mocks vor dem Import
-vi.mock("obsidian", () => {
-  return {
-    Notice: class {
-      messageEl = { addClass: vi.fn() };
-    },
-  };
-});
-
-// Dynamischer import nach Mocks!
+// dynamic import after vi.resetModules(), so the Log singleton is fresh
 const { Log } = await import("../lib/log");
 import type { LogSettings } from "../lib/types";
 import { invalid } from "./helpers";

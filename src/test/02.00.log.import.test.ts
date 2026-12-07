@@ -1,14 +1,3 @@
-// mocks
-vi.mock("obsidian", () => {
-  return {
-    Notice: class {
-      messageEl = {
-        addClass: vi.fn(),
-      };
-    },
-  };
-});
-
 // imports
 import { fileURLToPath } from "node:url";
 import path from "node:path";

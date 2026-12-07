@@ -8,12 +8,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
 
-    vi.mock("obsidian", () => ({
-      Notice: class {
-        messageEl = { addClass: vi.fn() };
-      },
-    }));
-
     const { Log } = await import("../lib/log");
 
     const log = Log.init("plugin", { loglevel: "debug" });
@@ -28,12 +22,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.resetModules();
 
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
-
-    vi.mock("obsidian", () => ({
-      Notice: class {
-        messageEl = { addClass: vi.fn() };
-      },
-    }));
 
     const { Log } = await import("../lib/log");
 
@@ -50,12 +38,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
 
-    vi.mock("obsidian", () => ({
-      Notice: class {
-        messageEl = { addClass: vi.fn() };
-      },
-    }));
-
     const { Log } = await import("../lib/log");
 
     const log = Log.init("plugin", { loglevel: "warn" });
@@ -70,12 +52,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.resetModules();
 
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
-
-    vi.mock("obsidian", () => ({
-      Notice: class {
-        messageEl = { addClass: vi.fn() };
-      },
-    }));
 
     const { Log } = await import("../lib/log");
 
@@ -92,12 +68,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-    vi.mock("obsidian", () => ({
-      Notice: class {
-        messageEl = { addClass: vi.fn() };
-      },
-    }));
-
     const { Log } = await import("../lib/log");
 
     const log = Log.init("plugin", { loglevel: "warn" });
@@ -113,12 +83,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
-    vi.mock("obsidian", () => ({
-      Notice: class {
-        messageEl = { addClass: vi.fn() };
-      },
-    }));
-
     const { Log } = await import("../lib/log");
 
     const log = Log.init("plugin", { loglevel: "log" });
@@ -133,12 +97,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.resetModules();
 
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-
-    vi.mock("obsidian", () => ({
-      Notice: class {
-        messageEl = { addClass: vi.fn() };
-      },
-    }));
 
     const { Log } = await import("../lib/log");
 
