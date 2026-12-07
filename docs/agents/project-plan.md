@@ -1,7 +1,7 @@
 # Project plan: ts-obsidian-log
 
 > **Status:** Milestones M1-M4 are done. M5 (feature issue #14) is broken
-> down into stories #15, #18, #19 (done) and #20-#22; the release follows
+> down into stories #15, #18-#20 (done) and #21, #22; the release follows
 > them.
 
 ## Goal
@@ -222,3 +222,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M5 – created – stories #18-#22 under feature issue #14
 - 2026-12-07 – #18 – done – `LogLevels` and `NoticeLevel` exported, `@internal` removed from `notice()` and `NoticeLevel`, outdated `LogLevel` doc comment corrected (commit 14113d1)
 - 2026-12-07 – #19 – done – peer dependency `obsidian` raised to `>=1.8.7` in `package.json` and `package-lock.json` (commit 38ca1d7)
+- 2026-12-07 – #20 – done – `error()` takes `unknown` and logs the error first; `notice()` overload for caught values, non-level values become error notices, `null` counts as no level (commit 9e222e4)
