@@ -7,6 +7,7 @@
 [![jsdoc](https://img.shields.io/static/v1?label=jsdoc&message=%20api%20&color=blue)](https://jsdoc.app/)
 ![Build & Test](https://github.com/db-developer/ts-obsidian-log/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/ts-obsidian-log/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/ts-obsidian-log)
+[![dependencies](https://img.shields.io/librariesio/release/npm/ts-obsidian-log)](https://libraries.io/npm/ts-obsidian-log)
 
 [\[BOTTOM\]](#project-structure) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
 
