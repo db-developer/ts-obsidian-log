@@ -45,6 +45,23 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       expect(isEnabled("info", "error")).toBe(false);
     });
 
+    test("info setting hides log and debug messages", () => {
+      expect(isEnabled("log",   "info")).toBe(false);
+      expect(isEnabled("debug", "info")).toBe(false);
+    });
+
+    test("debug setting is the most verbose and shows every level", () => {
+      expect(isEnabled("debug", "debug")).toBe(true);
+      expect(isEnabled("log",   "debug")).toBe(true);
+      expect(isEnabled("info",  "debug")).toBe(true);
+      expect(isEnabled("error", "debug")).toBe(true);
+    });
+
+    test("log setting shows info but hides debug messages", () => {
+      expect(isEnabled("info",  "log")).toBe(true);
+      expect(isEnabled("debug", "log")).toBe(false);
+    });
+
     test("none must allow nothing", () => {
       expect(isEnabled(invalid("none"), "none")).toBe(false);
       expect(isEnabled("error", "none")).toBe(false);

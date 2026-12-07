@@ -18,7 +18,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     debugSpy.mockRestore();
   });
 
-  test("debug() logs when loglevel is higher (info)", async () => {
+  test("debug() does not log when loglevel is less verbose (info)", async () => {
     vi.resetModules();
 
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
@@ -28,7 +28,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     const log = Log.init("plugin", { loglevel: "info" });
     log.debug("dbg");
 
-    expect(debugSpy).toHaveBeenCalled();
+    expect(debugSpy).not.toHaveBeenCalled();
 
     debugSpy.mockRestore();
   });

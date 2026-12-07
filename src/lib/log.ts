@@ -43,7 +43,7 @@ const CONSOLE_FN: Record<ExclusiveLogLevel, (...args: unknown[]) => void> = {
  * plugin or module name, which is prefixed to all log messages.
  *
  * Features:
- * - Log levels: "none", "error", "warn", "debug", "log", "info"
+ * - Log levels: "none", "error", "warn", "info", "log", "debug"
  * - Runtime validation of log level settings
  * - Conditional logging based on configured level
  * - Convenience methods for all standard console methods
@@ -213,8 +213,8 @@ export class Log {
   /**
    * Logs a debug-level message to the console.
    *
-   * The message will only be output if the current logger's level
-   * includes "debug" or a more verbose setting ("log" or "info").
+   * The message will only be output if the current logger level is
+   * "debug", the most verbose setting.
    *
    * @param data
    *   One or more values to log. These are forwarded directly to the
@@ -231,7 +231,7 @@ export class Log {
    * Logs a general message to the console at the "log" level.
    *
    * The message will be output only if the current logger level
-   * includes "log" or a more verbose setting ("info").
+   * includes "log" or a more verbose setting ("debug").
    *
    * @param data
    *   One or more values to log. These are forwarded directly to the
@@ -247,7 +247,8 @@ export class Log {
   /**
    * Logs an informational message to the console at the "info" level.
    *
-   * The message will only be output if the current logger level is "info".
+   * The message will be output if the current logger level is "info" or
+   * more verbose ("log" or "debug").
    *
    * @param data
    *   One or more values to log. These are forwarded directly to the
@@ -264,7 +265,7 @@ export class Log {
    * Logs a warning message to the console at the "warn" level.
    *
    * The message will be output if the current logger level is "warn" or more verbose
-   * ("debug", "log", or "info").
+   * ("info", "log", or "debug").
    *
    * @param data
    *   One or more values to log. These are forwarded directly to the
@@ -281,7 +282,7 @@ export class Log {
    * Logs an error message to the console at the "error" level.
    *
    * The message will be output if the current logger level is "error" or more verbose
-   * ("warn", "debug", "log", or "info"). The method automatically appends
+   * ("warn", "info", "log", or "debug"). The method automatically appends
    * the provided Error object to the logged data.
    *
    * @param error

@@ -17,7 +17,7 @@ When designing a logger in TypeScript, one common choice is whether to use an `e
 For `const + type`, numeric comparisons are handled via a mapping:
 
 ```ts
-const LOG_LEVELS = ["none", "error", "warn", "debug", "log", "info"] as const;
+const LOG_LEVELS = ["none", "error", "warn", "info", "log", "debug"] as const;
 type LogLevel = typeof LOG_LEVELS[number];
 
 // note: for visualization purposes only
@@ -25,14 +25,14 @@ const LOG_LEVEL_ORDER: Record<LogLevel, number> = {
   none: 0,
   error: 10,
   warn: 20,
-  debug: 30,
+  info: 30,
   log: 40,
-  info: 50,
+  debug: 50,
 };
 
 // Example usage:
 const currentLevel: LogLevel = "log";
-const messageLevel: LogLevel = "debug";
+const messageLevel: LogLevel = "info";
 
 if (LOG_LEVEL_ORDER[messageLevel] <= LOG_LEVEL_ORDER[currentLevel]) {
   console.log("This message will be logged.");

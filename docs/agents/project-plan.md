@@ -1,8 +1,8 @@
 # Project plan: ts-obsidian-log
 
-> **Status:** Milestones M1-M3 are agreed and have feature issues. M4 and M5
-> are still a draft that the developer has not assessed yet; they have no
-> issues.
+> **Status:** Milestones M1-M3 are done. M5 has a feature issue (#14) with
+> its first story (#15); its other items and M4 are still a draft that the
+> developer has not assessed yet.
 
 ## Goal
 
@@ -15,7 +15,7 @@ current project conventions, fix the issues found in the analysis
 | Term | Meaning |
 | --- | --- |
 | `Log` | The public logger class; a singleton exported from `src/lib/index.ts` |
-| Log level | One of `none`, `error`, `warn`, `debug`, `log`, `info` (`LogLevel` in `src/lib/types.ts`); decides which console output appears |
+| Log level | One of `none`, `error`, `warn`, `info`, `log`, `debug` (`LogLevel` in `src/lib/types.ts`), from least to most verbose; decides which console output appears |
 | Notice level | Level passed to `Log.notice()`; additionally includes `success` (`NoticeLevel`) |
 | Notice | A user-facing Obsidian `Notice`, optionally colored through the CSS classes `notice-error`, `notice-warn`, `notice-info` and `notice-success` |
 | Debug warning | A one-time console warning that debug output is active |
@@ -54,6 +54,10 @@ Decided by the developer on 2026-12-07:
   short command in `.config/env.ps1`.
 - The published `index.js` keeps its inline sourcemap, also in production
   builds. The consuming plugin's Rollup build drops it anyway.
+- Within 2.0.0, `info` and `debug` swap places in the level order, so it
+  becomes the usual `none < error < warn < info < log < debug` (analysis
+  point 3). This is a breaking change: the default level `info` no longer
+  shows `log` and `debug` output.
 
 ## Architecture
 
@@ -134,9 +138,8 @@ Decided by the developer on 2026-12-07:
   - Feature issue: not created yet
   - Fix the inverted check of `debugWarningShown` in `showDebugWarning`
   - Add a test that goes through `Log.debug`
-- [ ] **M5 API cleanup and release** (analysis points 2, 4, 5, 6, 7, 8,
-  possibly 3)
-  - Feature issue: not created yet
+- [ ] **M5 API cleanup and release** (analysis points 2, 3, 4, 5, 6, 7, 8)
+  - Feature issue: #14
   - Settings: no stale reference after a plugin replaces its settings object;
     allow setting the settings later (point 2)
   - Export `NoticeLevel` and `LogLevels`; remove `@internal` from the public
@@ -147,7 +150,7 @@ Decided by the developer on 2026-12-07:
   - Ship or document the `notice-*` CSS classes (point 7)
   - Raise `peerDependencies.obsidian` to the version that provides
     `Notice.messageEl` (1.8.7 according to the type definitions) (point 8)
-  - Possibly change the level order (point 3, see open questions)
+  - #15 Swap `info` and `debug` in the level order (point 3, see decisions)
   - Update CHANGELOG and README, then release through the GitHub release
     workflow. Before the release, check `NPM_TOKEN` (`gh secret list`, last
     update) and get the developer's confirmation that the token is still
@@ -155,9 +158,6 @@ Decided by the developer on 2026-12-07:
 
 ## Open questions
 
-- Within 2.0.0, change the level order to the usual
-  `none < error < warn < info < log < debug` (analysis point 3)? —
-  Resolve before M5.
 - Does Obsidian define the `notice-*` CSS classes, or must this package ship
   or document them (analysis point 7)? — Resolve before M5.
 
@@ -186,3 +186,5 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M2 – done – feature issue #3 closed
 - 2026-12-07 – #12 – done – `Notice` exported from the Obsidian mock; all `vi.mock("obsidian")` calls removed from the tests
 - 2026-12-07 – M3 – done – feature issue #4 closed
+- 2026-12-07 – Analysis point 3 – decided – `info` and `debug` swap places in the level order (breaking change in 2.0.0)
+- 2026-12-07 – M5 – created – feature issue #14 with story #15 (level order)

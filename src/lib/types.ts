@@ -17,9 +17,10 @@ export const SUCCESS = "success" as const;
  * - `NONE`  – disables all logging
  * - `ERROR` – logs errors only
  * - `WARN`  – logs warnings and errors
- * - `DEBUG` – logs debug messages, warnings, and errors
- * - `LOG`   – logs general messages, debug, warnings, and errors
- * - `INFO`  – logs informational messages, general logs, debug, warnings, and errors
+ * - `INFO`  – logs informational messages, warnings, and errors
+ * - `LOG`   – logs general messages, informational messages, warnings, and errors
+ * - `DEBUG` – logs debug messages, general messages, informational messages,
+ *             warnings, and errors
  *
  * Example usage:
  * ```ts
@@ -28,7 +29,7 @@ export const SUCCESS = "success" as const;
  * }
  * ```
  */
-export const LogLevels = { NONE, ERROR, WARN, DEBUG, LOG, INFO } as const;
+export const LogLevels = { NONE, ERROR, WARN, INFO, LOG, DEBUG } as const;
 
 /**
  * Represents all valid log levels for the logger.

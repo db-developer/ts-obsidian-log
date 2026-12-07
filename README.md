@@ -172,6 +172,19 @@ Behavior:
 
 ## Log Level Resolution
 
+Log levels are ordered from least to most verbose:
+
+`none` < `error` < `warn` < `info` < `log` < `debug`
+
+A message appears when its level is at or below the configured level. With
+`info` (the default), `log` and `debug` messages are hidden; `debug` shows
+everything, and `none` shows nothing.
+
+> Since 2.0.0. Before, `info` and `debug` had swapped places, so `info` was
+> the most verbose level.
+
+`Log.notice()` resolves its level argument as follows:
+
 | Input                  | Resolved Log Level |
 |------------------------|--------------------|
 | Error                  | error              |

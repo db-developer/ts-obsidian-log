@@ -118,9 +118,9 @@ const LOG_LEVEL_SET: ReadonlySet<string> = new Set(Object.values(LogLevels));
  *   - NONE  = 0
  *   - ERROR = 10
  *   - WARN  = 20
- *   - DEBUG = 30
+ *   - INFO  = 30
  *   - LOG   = 40
- *   - INFO  = 50
+ *   - DEBUG = 50
  * - The "NONE" level can be used to completely disable logging.
  * - This constant is primarily intended for internal use, e.g., by
  *   {@link isEnabled}, and should not be relied upon externally.
@@ -131,9 +131,9 @@ const LOG_LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
   [LogLevels.NONE]:  0,
   [LogLevels.ERROR]: 10,
   [LogLevels.WARN]:  20,
-  [LogLevels.DEBUG]: 30,
+  [LogLevels.INFO]:  30,
   [LogLevels.LOG]:   40,
-  [LogLevels.INFO]:  50,
+  [LogLevels.DEBUG]: 50,
 };
 
 /**
@@ -151,8 +151,8 @@ const LOG_LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
  *   `true` if the message should be logged, `false` otherwise.
  *
  * @example
- * isEnabled("debug", "info"); // true
- * isEnabled("info", "log");   // false
+ * isEnabled("info", "debug"); // true
+ * isEnabled("debug", "info"); // false
  * 
  * @internal Test-only export
  */

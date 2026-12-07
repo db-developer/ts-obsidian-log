@@ -12,7 +12,10 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- No changes yet
+- **Breaking:** `info` and `debug` swapped places in the log level order. It
+  is now `none < error < warn < info < log < debug`, so `debug` is the most
+  verbose level, and the default level `info` no longer shows `log` and
+  `debug` output (#15).
 
 ### Fixed
 
