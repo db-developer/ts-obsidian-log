@@ -1,8 +1,7 @@
 # Project plan: ts-obsidian-log
 
-> **Status:** Milestones M1-M4 are done. M5 has a feature issue (#14) with
-> its first story (#15, done); its other items are still a draft that the
-> developer has not assessed yet.
+> **Status:** Milestones M1-M4 are done. M5 (feature issue #14) is broken
+> down into stories #15 (done) and #18-#22; the release follows them.
 
 ## Goal
 
@@ -62,6 +61,26 @@ Decided by the developer on 2026-12-07:
   not at its call site: its parameter and return value mean "already
   shown", like the `Log.debugWarningShown` field that starts with `false`.
   Field, parameter and return value then share one meaning.
+- `NoticeLevel` and `LogLevels` are exported from `src/lib/index.ts`;
+  `notice()` loses its `@internal` tag (analysis point 4).
+- `peerDependencies.obsidian` becomes `>=1.8.7`, the version that provides
+  `Notice.messageEl` (analysis point 8).
+- `error()` accepts `unknown` and logs the error right after the plugin
+  name. `notice()` also accepts a caught `unknown` value and shows it as an
+  error notice; how values that are not a notice level are told apart is
+  settled in the story's plan (analysis point 5).
+- Error notices stay as they are: the console output contains message and
+  stack, the notice shows only the message. Only the README sentence is
+  clarified (analysis point 6).
+- This package does not ship CSS for the `notice-*` classes. Neither
+  Obsidian (as far as known) nor the checked plugins
+  (`obsidian-smart-link-decorator`, `obsidian-daily-note-structure`,
+  `ts-obsidian-plugin`) define them. The README explains that the consuming
+  plugin must define them in its `styles.css` and gives an example
+  (analysis point 7).
+- A new method `setSettings(settings)` replaces the settings object, with
+  the same validation as `init()`. There is no public method to reset the
+  singleton (analysis point 2).
 
 ## Architecture
 
@@ -145,17 +164,17 @@ Decided by the developer on 2026-12-07:
     decisions) and add tests that go through `Log.debug` and `Log.notice`
 - [ ] **M5 API cleanup and release** (analysis points 2, 3, 4, 5, 6, 7, 8)
   - Feature issue: #14
-  - Settings: no stale reference after a plugin replaces its settings object;
-    allow setting the settings later (point 2)
-  - Export `NoticeLevel` and `LogLevels`; remove `@internal` from the public
-    `notice()` (point 4)
-  - Accept `unknown` in `error()`; put the error object first in the console
-    output (point 5)
-  - Make notices for errors match the README, or correct the README (point 6)
-  - Ship or document the `notice-*` CSS classes (point 7)
-  - Raise `peerDependencies.obsidian` to the version that provides
-    `Notice.messageEl` (1.8.7 according to the type definitions) (point 8)
   - #15 Swap `info` and `debug` in the level order (point 3, see decisions)
+  - #18 Export `NoticeLevel` and `LogLevels`; remove `@internal` from the
+    public `notice()` (point 4)
+  - #19 Raise `peerDependencies.obsidian` to `>=1.8.7`, the version that
+    provides `Notice.messageEl` (point 8)
+  - #20 Accept `unknown` in `error()` and `notice()`; log the error object
+    right after the plugin name (point 5)
+  - #21 Clarify the README: error output (console with stack, notice with
+    message only) and the `notice-*` CSS classes the consuming plugin must
+    define (points 6, 7)
+  - #22 Add `setSettings(settings)` to replace the settings object (point 2)
   - Update CHANGELOG and README, then release through the GitHub release
     workflow. Before the release, check `NPM_TOKEN` (`gh secret list`, last
     update) and get the developer's confirmation that the token is still
@@ -163,8 +182,8 @@ Decided by the developer on 2026-12-07:
 
 ## Open questions
 
-- Does Obsidian define the `notice-*` CSS classes, or must this package ship
-  or document them (analysis point 7)? — Resolve before M5.
+- None at the moment. (Analysis point 7, the `notice-*` CSS classes, was
+  resolved on 2026-12-07; see decisions.)
 
 ## Progress log
 
@@ -197,3 +216,5 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M4 – created – feature issue #16 with bug #17 (debug warning)
 - 2026-12-07 – #17 – done – `showDebugWarning` takes and returns "already shown"; new tests through `Log.debug` and `Log.notice` (commit 633d56a)
 - 2026-12-07 – M4 – done – feature issue #16 closed
+- 2026-12-07 – Analysis points 2, 4-8 – decided – see decisions; `notice-*` classes checked in three consuming projects, none defines them
+- 2026-12-07 – M5 – created – stories #18-#22 under feature issue #14
