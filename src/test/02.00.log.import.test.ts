@@ -5,7 +5,6 @@ vi.mock("obsidian", () => {
       messageEl = {
         addClass: vi.fn(),
       };
-      constructor(_message: string) {}
     },
   };
 });

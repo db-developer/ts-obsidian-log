@@ -11,7 +11,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.mock("obsidian", () => ({
       Notice: class {
         messageEl = { addClass: vi.fn() };
-        constructor(_message: string) {}
       },
     }));
 
@@ -33,7 +32,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.mock("obsidian", () => ({
       Notice: class {
         messageEl = { addClass: vi.fn() };
-        constructor(_message: string) {}
       },
     }));
 
@@ -55,7 +53,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.mock("obsidian", () => ({
       Notice: class {
         messageEl = { addClass: vi.fn() };
-        constructor(_message: string) {}
       },
     }));
 
@@ -77,7 +74,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.mock("obsidian", () => ({
       Notice: class {
         messageEl = { addClass: vi.fn() };
-        constructor(_message: string) {}
       },
     }));
 
@@ -99,7 +95,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.mock("obsidian", () => ({
       Notice: class {
         messageEl = { addClass: vi.fn() };
-        constructor(_message: string) {}
       },
     }));
 
@@ -121,7 +116,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.mock("obsidian", () => ({
       Notice: class {
         messageEl = { addClass: vi.fn() };
-        constructor(_message: string) {}
       },
     }));
 
@@ -143,7 +137,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.mock("obsidian", () => ({
       Notice: class {
         messageEl = { addClass: vi.fn() };
-        constructor(_message: string) {}
       },
     }));
 

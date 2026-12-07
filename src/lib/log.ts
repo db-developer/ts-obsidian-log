@@ -6,7 +6,6 @@ import { DEBUG,
          SUCCESS,
          WARN,
          ExclusiveLogLevel,
-         LogLevel,
          LogSettings,
          NoticeLevel        } from "./types"
 import { isEnabled,
@@ -345,7 +344,7 @@ export class Log {
 
     // 2. Log via logger (only prints if settings allow)
     if (level instanceof Error) {
-      this.logger(logLevel, message, level as Error);
+      this.logger(logLevel, message, level);
     } else {
       this.logger(logLevel, message);
     }

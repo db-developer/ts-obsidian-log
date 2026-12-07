@@ -11,7 +11,6 @@ vi.mock("obsidian", () => {
   return {
     Notice: class {
       messageEl = { addClass: vi.fn() };
-      constructor(_message: string) {}
     },
   };
 });
@@ -19,6 +18,7 @@ vi.mock("obsidian", () => {
 // Dynamischer import nach Mocks!
 const { Log } = await import("../lib/log");
 import type { LogSettings } from "../lib/types";
+import { invalid } from "./helpers";
 
 describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
   afterAll(() => {
@@ -27,8 +27,8 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
   });
 
   // Initiale Singleton-Instanz (wird für alle Tests verwendet)
-  const settings   = { loglevel: "log" };
-  const initialLog = Log.init("plugin-A", settings as LogSettings);
+  const settings: LogSettings = { loglevel: "log" };
+  const initialLog = Log.init("plugin-A", settings);
 
   test("Log.init returns the same singleton instance", () => {
     const secondLog = Log.init("plugin-B", { loglevel: "debug" });
@@ -60,7 +60,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
   });
 
   test("invalid loglevel on subsequent init does not change singleton", () => {
-    const log = Log.init("fallback-test", { loglevel: "INVALID" as any });
+    const log = Log.init("fallback-test", { loglevel: invalid<LogSettings["loglevel"]>("INVALID") });
 
     // Singleton existiert bereits → loglevel bleibt 'log' aus erstem Init
     log.debug("other-debug-msg"); // unter log → erlaubt

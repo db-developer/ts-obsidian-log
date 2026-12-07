@@ -67,9 +67,12 @@ with the environment setup, in the same line, from the project root:
   `test:ui`: they do not terminate.
 - Type check: `npm run typecheck` (`tsc` with `.config/tsc/tsconfig.json`,
   no output files)
-- There is no `lint` script yet; it is planned in
-  `docs/agents/project-plan.md`. Until it exists, do not invent a
-  replacement. A `deploy` script does not apply to this library.
+- Lint: `npm run lint` (ESLint with `.config/eslint/eslint.config.mjs`,
+  no warnings allowed); `npm run lint:fix` fixes what ESLint can fix
+  itself
+- Markdown is linted with markdownlint, which runs outside the project (it
+  is not an npm script).
+- A `deploy` script does not apply to this library.
 - Publishing to npm happens only through the GitHub release workflow
   (`.github/workflows/release.yml`), never manually. Never run `npm publish`.
 - The release workflow publishes with the repository secret `NPM_TOKEN`
@@ -88,8 +91,7 @@ with the environment setup, in the same line, from the project root:
   platform-independently as an npm script.
 - If a script does not exist, check the `"scripts"` section of
   `package.json` and tell me; do not invent a replacement.
-- A task is done only when type check, build and tests pass (plus lint,
-  once that script exists).
+- A task is done only when lint, type check, build and tests pass.
 
 ---
 
@@ -111,10 +113,10 @@ with the environment setup, in the same line, from the project root:
 - Write identifiers, comments and commit messages in English.
 - Keep functions small and single-purpose. Put logic that does not need
   the Obsidian API into plain functions, so it can be unit-tested without mocks.
-- Current state: there is no ESLint configuration and no lint script.
-  Prettier is not used. Enforcing the rules below with a linter is a
-  planned goal (see `docs/agents/project-plan.md`). Until then, follow them
-  by hand:
+- ESLint (`.config/eslint/eslint.config.mjs`, `npm run lint`) enforces the
+  rules below. Prettier is not used. In tests, pass deliberately invalid
+  arguments through `invalid<T>()` from `src/test/helpers.ts` instead of
+  `as any`, so the type-aware lint rules stay active:
 
   | Rule | Production code (`src/lib/`) | Tests (`src/test/`) |
   | --- | --- | --- |
@@ -187,8 +189,8 @@ with the environment setup, in the same line, from the project root:
 - Never commit to `main` or `master`.
 - Write commit messages in English, following Conventional Commits
   (`feat: ...`, `fix: ...`, `chore: ...`).
-- One commit per logical change. Do not commit while type check, build or
-  tests (or, once it exists, lint) are failing.
+- One commit per logical change. Do not commit while lint, type check,
+  build or tests are failing.
 - Never run `git push --force`, `git reset --hard` or `git clean`.
 
 ---

@@ -5,7 +5,6 @@ vi.mock("obsidian", () => {
       messageEl = {
         addClass: vi.fn(),
       };
-      constructor(_message: string) {}
     },
   };
 });
@@ -15,6 +14,7 @@ import { fileURLToPath      } from "node:url";
 import   path                 from "node:path";
 import { DEBUG              } from "../lib/types";
 import type { LogSettings  } from "../lib/types";
+import { invalid            } from "./helpers";
 import { isEnabled, 
          isLogLevel, 
          getLogLevel, 
@@ -57,7 +57,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     });
 
     test("none must allow nothing", () => {
-      expect(isEnabled("none" as any, "none")).toBe(false);
+      expect(isEnabled(invalid("none"), "none")).toBe(false);
       expect(isEnabled("error", "none")).toBe(false);
     });
 
@@ -125,18 +125,18 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     });
 
     test("returns 'info' for any input", () => {
-      expect(getLogLevel([] as any)).toBe("info");
+      expect(getLogLevel(invalid([]))).toBe("info");
     });
 
     test("returns 'info' for empty string input", () => {
-      expect(getLogLevel("" as any)).toBe("info");
+      expect(getLogLevel(invalid(""))).toBe("info");
     });
   });
 
   describe("resolvePluginName()", () => {
     test("returns explicit plugin name if provided", () => {
       // selbst wenn __PLUGIN_NAME__ existiert, muss das Argument gewinnen
-      (globalThis as any).__PLUGIN_NAME__ = "injected-plugin";
+      Reflect.set(globalThis, "__PLUGIN_NAME__", "injected-plugin");
 
       const result = resolvePluginName("explicit-plugin");
 
@@ -144,7 +144,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     });
 
     test("falls back to __PLUGIN_NAME__ if no argument is provided", () => {
-      (globalThis as any).__PLUGIN_NAME__ = "injected-plugin";
+      Reflect.set(globalThis, "__PLUGIN_NAME__", "injected-plugin");
 
       const result = resolvePluginName();
 
@@ -152,7 +152,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     });
 
     test("falls back to 'unknown-plugin' if neither argument nor __PLUGIN_NAME__ exist", () => {
-      delete (globalThis as any).__PLUGIN_NAME__;
+      Reflect.deleteProperty(globalThis, "__PLUGIN_NAME__");
 
       const result = resolvePluginName();
 
@@ -177,7 +177,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     });
 
     test("mutates provided settings if loglevel is invalid", () => {
-      const input = { loglevel: "INVALID" as any };
+      const input = { loglevel: invalid<LogSettings["loglevel"]>("INVALID") };
 
       const result = resolveSettings(input);
 
@@ -186,7 +186,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     });
 
     test("does not create a new object when mutating invalid settings", () => {
-      const input = { loglevel: "INVALID" as any };
+      const input = { loglevel: invalid<LogSettings["loglevel"]>("INVALID") };
 
       const result = resolveSettings(input);
 

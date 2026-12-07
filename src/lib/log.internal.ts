@@ -94,7 +94,7 @@ export function resolvePluginName(pluginname?: string): string {
  *
  * @internal Test-only export
  */
-const LOG_LEVEL_SET = new Set(Object.values(LogLevels));
+const LOG_LEVEL_SET: ReadonlySet<string> = new Set(Object.values(LogLevels));
 
 /**
  * Maps each log level in {@link LogLevels} to a numeric value representing its verbosity.
@@ -112,8 +112,9 @@ const LOG_LEVEL_SET = new Set(Object.values(LogLevels));
  * ```
  *
  * Notes:
- * - The numeric values are assigned in the order of {@link LogLevels}, with
- *   increments of 10:
+ * - The numeric values follow the order of {@link LogLevels}, with
+ *   increments of 10 (keep both in sync; the compiler checks that every
+ *   level has a value):
  *   - NONE  = 0
  *   - ERROR = 10
  *   - WARN  = 20
@@ -126,9 +127,14 @@ const LOG_LEVEL_SET = new Set(Object.values(LogLevels));
  *
  * @internal Test-only export
  */
-const LOG_LEVEL_ORDER: Record<LogLevel, number> = Object.fromEntries(
-  Object.values(LogLevels).map((lvl, idx) => [lvl, idx * 10])
-) as Record<LogLevel, number>;
+const LOG_LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
+  [LogLevels.NONE]:  0,
+  [LogLevels.ERROR]: 10,
+  [LogLevels.WARN]:  20,
+  [LogLevels.DEBUG]: 30,
+  [LogLevels.LOG]:   40,
+  [LogLevels.INFO]:  50,
+};
 
 /**
  * Determines whether a message with a given log level should be logged
@@ -173,7 +179,7 @@ export function isEnabled( msglvl: ExclusiveLogLevel, setlvl: LogLevel): boolean
  * @internal Test-only export
  */
 export function isLogLevel(value: unknown): value is LogLevel {
-  return typeof value === "string" && LOG_LEVEL_SET.has(value as LogLevel);
+  return typeof value === "string" && LOG_LEVEL_SET.has(value);
 }
 
 /**

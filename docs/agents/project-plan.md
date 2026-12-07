@@ -172,3 +172,5 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – #13 – done – devDependencies updated, `jsdom` added, Prettier removed, `.config/` split into `tsc/`, `vitest/`, `rollup/`, `src/tsconfig.json` added
 - 2026-12-07 – #11 – partly done – workflows run on Node 24 (needed by `jsdom` 31 from #13); action versions, lint step and publish guard are still open
 - 2026-12-07 – #9 – done – `typecheck` script added, `moduleResolution` set to `bundler`, type errors in the tests fixed
+- 2026-12-07 – Knowledge base – done – notes `10.6 github actions (ci and release)` (with `10.6.01 ci.yml`, `10.6.02 release.yml`) created; `5. strict project structure conventions` requires both workflows
+- 2026-12-07 – #10 – done – ESLint added like in `ts-notes-tracking-diagram` (`lint` and `lint:fix` scripts); markdownlint stays an external tool; `04.01` uses a typed, top-level `Notice` mock; `invalid<T>()` test helper replaces `as any`
