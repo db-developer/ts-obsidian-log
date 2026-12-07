@@ -195,3 +195,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M5 – created – feature issue #14 with story #15 (level order)
 - 2026-12-07 – #15 – done – level order is `none < error < warn < info < log < debug` (commit e49e3ea); README, CHANGELOG and `docs/design.loglevels.md` updated
 - 2026-12-07 – M4 – created – feature issue #16 with bug #17 (debug warning)
+- 2026-12-07 – #17 – done – `showDebugWarning` takes and returns "already shown"; new tests through `Log.debug` and `Log.notice` (commit 633d56a)
