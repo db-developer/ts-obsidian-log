@@ -32,6 +32,11 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- README: the console output of an error includes its stack, the notice
+  shows only the message; the README no longer suggests otherwise (#21).
+- README: the `notice-*` CSS classes only color a notice if the consuming
+  plugin defines them in its `styles.css`; the README now says so and gives
+  an example (#21).
 - The one-time debug warning was never shown. It now appears before the
   first debug output (#17).
 

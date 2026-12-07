@@ -199,12 +199,33 @@ Behavior:
 
 - Messages are logged according to the resolved log level
 - Notices are always shown (except for `debug`)
-- Errors include their message and stack
-- Notice styling uses the following CSS classes:
-  - `notice-error`
-  - `notice-warn`
-  - `notice-info`
-  - `notice-success`
+- For errors, the console output includes the error itself, so the console
+  shows its message and stack; the notice shows only the message and a short
+  description of the error (see above)
+
+### Styling notices
+
+`notice()` adds one of the following CSS classes to the notice's message
+element (`Notice.messageEl`):
+
+| Level | CSS class |
+| --- | --- |
+| `error`, or a caught error value | `notice-error` |
+| `warn` | `notice-warn` |
+| `info`, `undefined` or `null` | `notice-info` |
+| `success` | `notice-success` |
+| `log` | none (default notice) |
+
+This package ships no CSS for these classes. Unless your plugin (or a theme)
+defines rules for them, all notices look the same. To color them, add rules
+to your plugin's `styles.css`, for example with Obsidian's color variables:
+
+```css
+.notice-error   { color: var(--color-red); }
+.notice-warn    { color: var(--color-yellow); }
+.notice-info    { color: var(--color-blue); }
+.notice-success { color: var(--color-green); }
+```
 
 ---
 
