@@ -1,7 +1,7 @@
 # Project plan: ts-obsidian-log
 
 > **Status:** Milestones M1-M4 are done. M5 (feature issue #14) is broken
-> down into stories #15 and #18 (done) and #19-#22; the release follows
+> down into stories #15, #18, #19 (done) and #20-#22; the release follows
 > them.
 
 ## Goal
@@ -93,9 +93,10 @@ Decided by the developer on 2026-12-07:
 - TypeScript: `.config/tsc/tsconfig.json` is the base configuration;
   `src/tsconfig.json` extends it (with `noEmit`), so editors pick up the
   settings for all files in `src/`.
-- `obsidian` is a peer dependency (currently `>=1.5.0`) and is never bundled.
+- `obsidian` is a peer dependency (`>=1.8.7`) and is never bundled.
 - Sources in `src/lib/`:
-  - `index.ts`: public exports (`Log`, `LogLevel`, `LogSettings`)
+  - `index.ts`: public exports (`Log`, `LogLevels`, and the types
+    `LogLevel`, `LogSettings`, `NoticeLevel`)
   - `log.ts`: the `Log` singleton and its public methods
   - `log.internal.ts`: internal helpers (level comparison, debug warning,
     notice creation)
@@ -220,3 +221,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – Analysis points 2, 4-8 – decided – see decisions; `notice-*` classes checked in three consuming projects, none defines them
 - 2026-12-07 – M5 – created – stories #18-#22 under feature issue #14
 - 2026-12-07 – #18 – done – `LogLevels` and `NoticeLevel` exported, `@internal` removed from `notice()` and `NoticeLevel`, outdated `LogLevel` doc comment corrected (commit 14113d1)
+- 2026-12-07 – #19 – done – peer dependency `obsidian` raised to `>=1.8.7` in `package.json` and `package-lock.json` (commit 38ca1d7)
