@@ -121,7 +121,9 @@ Decided by the developer on 2026-12-07:
     `Notice.messageEl` (1.8.7 according to the type definitions) (point 8)
   - Possibly change the level order (point 3, see open questions)
   - Update CHANGELOG and README, then release through the GitHub release
-    workflow
+    workflow. Before the release, check `NPM_TOKEN` (`gh secret list`, last
+    update) and get the developer's confirmation that the token is still
+    valid, as described in `AGENTS.md` section 3
 
 ## Open questions
 

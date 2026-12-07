@@ -70,6 +70,18 @@ with the environment setup, in the same line, from the project root:
   A `deploy` script does not apply to this library.
 - Publishing to npm happens only through the GitHub release workflow
   (`.github/workflows/release.yml`), never manually. Never run `npm publish`.
+- The release workflow publishes with the repository secret `NPM_TOKEN`
+  (an npm access token). npm tokens expire quickly, and an expired token
+  makes `npm publish` fail. Before every release (publishing a GitHub
+  release or starting the workflow manually), check that the token is still
+  valid:
+  - `gh secret list` shows when `NPM_TOKEN` was last updated. You cannot
+    read the token itself.
+  - Ask me to confirm that the token is still valid (expiry date on
+    npmjs.com, under Access Tokens). Do not start a release until I have
+    confirmed it.
+  - If the token has expired, stop and tell me; I create a new token and
+    update the secret.
 - If a script does not exist, check the `"scripts"` section of
   `package.json` and tell me; do not invent a replacement.
 - A task is done only when build and tests pass (plus type check and lint,
