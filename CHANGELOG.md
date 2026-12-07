@@ -1,10 +1,12 @@
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
+
 [BOTTOM](#100---2026-01-01) [LICENSE](LICENSE) [ROADMAP](ROADMAP.md) [README](README.md)
 
 # Changelog
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-07
 
 ### Added
 
@@ -32,6 +34,9 @@ All notable changes to this project will be documented in this file.
   is now `none < error < warn < info < log < debug`, so `debug` is the most
   verbose level, and the default level `info` no longer shows `log` and
   `debug` output (#15).
+- Development tooling (ESLint, type check, Vitest 4, CI and release
+  workflows) and the documentation were updated; this does not affect the
+  published code (#2, #3, #4).
 
 ### Fixed
 
@@ -47,7 +52,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- __PLUGIN_NAME__ - allows rollup to inject a plugin name at build time.
+- `__PLUGIN_NAME__` - allows rollup to inject a plugin name at build time.
 - debugwarning for chromes devtools
 
 ### Changed
