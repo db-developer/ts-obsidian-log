@@ -14,7 +14,6 @@
 **Insight:** The files in `src/` are checked out with CRLF (`core.autocrlf`), while new files written by tools have LF. Multi-line anchors must match the actual line endings.
 **For future sessions:** In scripted replacements, normalize the content to LF, replace, and write it back with CRLF; check line endings first with a count of `\r\n`.
 
-
 ### 2026-12-07 – Red phase: leftover spy calls and caught values in tests
 
 **Context:** Story #20 (`error()` and `notice()` accept `unknown`), red phase in `03.01` and `04.01`.
