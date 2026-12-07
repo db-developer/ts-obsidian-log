@@ -21,6 +21,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "lcov"],
+      reportsDirectory: path.resolve(projectRoot, "build/coverage"),
       exclude: [
         "**/test/**",
         "**/*.test.ts",

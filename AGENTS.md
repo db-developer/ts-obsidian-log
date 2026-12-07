@@ -60,7 +60,7 @@ with the environment setup, in the same line, from the project root:
 - Tests (run once): `npm test -- --run`
 - Single test files are not run on their own. All tests run in the staged
   order through `src/test/00.00.sequence.of.test.ts` (see section 6).
-- Coverage: `npm run coverage`
+- Coverage: `npm run coverage` (reports in `build/coverage`)
 - Package: `npm run package` (build plus `npm pack`; produces the `.tgz`
   locally for inspection or local installation; it is not a release)
 - Never run `npm test` without `--run`, and never run `test:watch` or
