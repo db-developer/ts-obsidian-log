@@ -49,6 +49,9 @@ Decided by the developer on 2026-12-07:
   "Helper for integrating with Obsidian plugin settings UI" are implemented
   by the mutable `LogSettings` object passed to `Log.init()` (README
   section "Changing the log level at runtime"). They stay ticked.
+- This project does not use Grunt. Every command it needs runs directly
+  and platform-independently as an npm script (`package.json`) or as a
+  short command in `.config/env.ps1`.
 
 ## Architecture
 

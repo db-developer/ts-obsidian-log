@@ -82,6 +82,8 @@ with the environment setup, in the same line, from the project root:
     confirmed it.
   - If the token has expired, stop and tell me; I create a new token and
     update the secret.
+- Do not introduce Grunt or other task runners. Every command runs
+  platform-independently as an npm script.
 - If a script does not exist, check the `"scripts"` section of
   `package.json` and tell me; do not invent a replacement.
 - A task is done only when build and tests pass (plus type check and lint,
