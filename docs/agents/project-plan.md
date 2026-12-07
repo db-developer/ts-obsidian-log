@@ -45,6 +45,10 @@ Decided by the developer on 2026-12-07:
   test order"). Analysis point 10 is rejected.
 - The next release is 2.0.0 (major version), because dependencies and
   project structures will be updated.
+- The ROADMAP items "Support for temporarily elevating log level" and
+  "Helper for integrating with Obsidian plugin settings UI" are implemented
+  by the mutable `LogSettings` object passed to `Log.init()` (README
+  section "Changing the log level at runtime"). They stay ticked.
 
 ## Architecture
 
@@ -82,8 +86,9 @@ Decided by the developer on 2026-12-07:
   - #6 Update README: remove the placeholder `<your-package-name>`, update
     the outdated project structure section, align the navigation lines with
     the other projects
-  - #7 Correct ROADMAP: correct the ticked items or point to the project
-    that implements them
+  - #7 Correct ROADMAP: the ticked items are implemented by the mutable
+    `LogSettings` object; document this in the README and link it from
+    the ROADMAP
   - #8 Update `.config/env.ps1`: `push` targets `gitlab` although the only
     remote is `github`; `outdated` calls `grunt`, which is not installed;
     check the Node version
@@ -130,10 +135,6 @@ Decided by the developer on 2026-12-07:
 - Within 2.0.0, change the level order to the usual
   `none < error < warn < info < log < debug` (analysis point 3)? —
   Resolve before M5.
-- Are the ROADMAP items "Helper for integrating with Obsidian plugin settings
-  UI" and "Support for temporarily elevating log level" implemented in
-  `ts-obsidian-ui-settings`, so that the ROADMAP should point there? —
-  Resolve before M1 is completed.
 - Does Obsidian define the `notice-*` CSS classes, or must this package ship
   or document them (analysis point 7)? — Resolve before M5.
 
@@ -146,3 +147,5 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M1 – draft – `AI.md`, `docs/agents/lessons-learned.md` and `docs/agents/project-plan.md` created
 - 2026-12-07 – M1–M3 – agreed – feature issues #2, #3, #4 with stories #5–#12 created; #1 moved under M2
 - 2026-12-07 – Analysis point 10 – rejected – staged test order is intentional, documented in the knowledge base
+- 2026-12-07 – #6 – done – README updated (commit 71889f2)
+- 2026-12-07 – #7 – done – runtime log level changes documented in the README, ROADMAP links to them

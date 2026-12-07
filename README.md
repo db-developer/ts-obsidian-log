@@ -83,6 +83,37 @@ const log = Log.init("my-plugin", {
 
 The plugin name is automatically prepended to all console output.
 
+### Changing the log level at runtime
+
+`Log` keeps a reference to the `LogSettings` object passed to `Log.init()`
+and reads its `loglevel` on every call. Store this object in your plugin
+settings: when the user changes the log level in the settings tab, the new
+level takes effect immediately, e.g. for a temporary debug session.
+
+```ts
+interface MyPluginSettings {
+  log: LogSettings;
+}
+
+// onload(), after loadSettings()
+this.log = Log.init("my-plugin", this.settings.log);
+
+// settings tab
+new Setting(containerEl)
+  .setName("Log level")
+  .addDropdown((dropdown) => dropdown
+    .addOptions({ none: "none", error: "error", warn: "warn", info: "info", log: "log", debug: "debug" })
+    .setValue(this.plugin.settings.log.loglevel)
+    .onChange(async (value) => {
+      this.plugin.settings.log.loglevel = value as LogLevel;
+      await this.plugin.saveSettings();
+    }));
+```
+
+> Important:
+> Change the `loglevel` property; do not replace the settings object.
+> `Log` keeps the object it received in `Log.init()`.
+
 ---
 
 ## Logging Methods

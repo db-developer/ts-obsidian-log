@@ -34,7 +34,7 @@ The roadmap is intentionally lightweight and pragmatic.
 ## Mid-Term Ideas
 
 ### 3. Extended Configuration
-- ✔ ~~Support for temporarily elevating log level (e.g. debug sessions)~~ as of version 1.0.1
+- ✔ ~~Support for temporarily elevating log level (e.g. debug sessions)~~ as of version 1.0.1 ([README](README.md#changing-the-log-level-at-runtime))
 
 ### 4. Notice Customization
 - Optional configuration for notice duration
@@ -45,7 +45,7 @@ The roadmap is intentionally lightweight and pragmatic.
 ## Long-Term Considerations
 
 ### 5. Plugin-Wide Integration
-- ✔ ~~Helper for integrating with Obsidian plugin settings UI~~ as of version 1.0.1
+- ✔ ~~Helper for integrating with Obsidian plugin settings UI~~ as of version 1.0.1 ([README](README.md#changing-the-log-level-at-runtime))
 - ✔ ~~Standardized settings schema for reuse across plugins~~ as of version 1.0.0
 
 ### 6. Advanced Logging
