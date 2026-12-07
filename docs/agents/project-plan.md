@@ -1,8 +1,7 @@
 # Project plan: ts-obsidian-log
 
-> **Status:** Milestones M1-M4 are done. M5 (feature issue #14) is broken
-> down into stories #15 and #18-#22, all done; the release of 2.0.0 is the
-> last open item.
+> **Status:** All milestones (M1-M5) are done. Version 2.0.0 was released
+> on 2026-12-07 (GitHub release `2.0.0`, published to npm).
 
 ## Goal
 
@@ -82,6 +81,9 @@ Decided by the developer on 2026-12-07:
 - A new method `setSettings(settings)` replaces the settings object, with
   the same validation as `init()`. There is no public method to reset the
   singleton (analysis point 2).
+- The published `package.json` has no `engines` field. The library needs no
+  Node.js at runtime; Node 24 is required only for development, and
+  `.config/env.ps1` and the workflows pin it.
 
 ## Architecture
 
@@ -164,7 +166,7 @@ Decided by the developer on 2026-12-07:
   - #17 Bug: `showDebugWarning` reads its flag as "still to show", but `Log`
     passes "already shown"; change the function to "already shown" (see
     decisions) and add tests that go through `Log.debug` and `Log.notice`
-- [ ] **M5 API cleanup and release** (analysis points 2, 3, 4, 5, 6, 7, 8)
+- [x] **M5 API cleanup and release** (analysis points 2, 3, 4, 5, 6, 7, 8)
   - Feature issue: #14
   - #15 Swap `info` and `debug` in the level order (point 3, see decisions)
   - #18 Export `NoticeLevel` and `LogLevels`; remove `@internal` from the
@@ -225,3 +227,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – #20 – done – `error()` takes `unknown` and logs the error first; `notice()` overload for caught values, non-level values become error notices, `null` counts as no level (commit 9e222e4)
 - 2026-12-07 – #21 – done – README: error output (console with stack, notice with message) clarified; new section "Styling notices" with class table and `styles.css` example (commit b819dfc)
 - 2026-12-07 – #22 – done – `setSettings(settings)` replaces the settings object, validated like `init()`; `null` and `undefined` give default settings (commit 18f28fe)
+- 2026-12-07 – M5 – done – release commit e7e7922 (version 2.0.0, `engines` removed, CHANGELOG dated); new `NPM_TOKEN` (scoped to this package) set by the developer; GitHub release `2.0.0` published, release workflow published `ts-obsidian-log@2.0.0` to npm (`latest`); feature issue #14 closed
