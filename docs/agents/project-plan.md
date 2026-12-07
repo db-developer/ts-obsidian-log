@@ -1,7 +1,8 @@
 # Project plan: ts-obsidian-log
 
 > **Status:** Milestones M1-M4 are done. M5 (feature issue #14) is broken
-> down into stories #15 (done) and #18-#22; the release follows them.
+> down into stories #15 and #18 (done) and #19-#22; the release follows
+> them.
 
 ## Goal
 
@@ -218,3 +219,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M4 – done – feature issue #16 closed
 - 2026-12-07 – Analysis points 2, 4-8 – decided – see decisions; `notice-*` classes checked in three consuming projects, none defines them
 - 2026-12-07 – M5 – created – stories #18-#22 under feature issue #14
+- 2026-12-07 – #18 – done – `LogLevels` and `NoticeLevel` exported, `@internal` removed from `notice()` and `NoticeLevel`, outdated `LogLevel` doc comment corrected (commit 14113d1)
