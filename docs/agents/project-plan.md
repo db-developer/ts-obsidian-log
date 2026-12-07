@@ -79,7 +79,7 @@ Decided by the developer on 2026-12-07:
 
 ## Milestones
 
-- [ ] **M1 Project structure and documentation** (analysis points 13-15)
+- [x] **M1 Project structure and documentation** (analysis points 13-15)
   - Feature issue: #2
   - #5 Add agent documentation: `AGENTS.md`, `AI.md`, `docs/agents/`
     (project plan, lessons learned)
@@ -149,3 +149,5 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – Analysis point 10 – rejected – staged test order is intentional, documented in the knowledge base
 - 2026-12-07 – #6 – done – README updated (commit 71889f2)
 - 2026-12-07 – #7 – done – runtime log level changes documented in the README, ROADMAP links to them
+- 2026-12-07 – #8 – done – `.config/env.ps1`: `push` targets `github`, `outdated` runs `npm outdated`, Node 24 (file is not tracked)
+- 2026-12-07 – M1 – done – feature issue #2 closed
