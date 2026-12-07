@@ -27,3 +27,7 @@ index.d.ts
 index.d.ts.map
 log.d.ts
 log.d.ts.map
+
+# Obsidian (project root is a vault)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
