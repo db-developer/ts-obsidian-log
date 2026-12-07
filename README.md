@@ -4,7 +4,9 @@
 ![Build & Test](https://github.com/db-developer/ts-obsidian-log/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/ts-obsidian-log/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/ts-obsidian-log)
 
-[BOTTOM](#project-structure) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE) [ROADMAP](ROADMAP.md)
+[\[BOTTOM\]](#project-structure) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
+
+[Motivation](#motivation) • [Features](#features) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
 
 # Obsidian Log Utility
 
@@ -51,9 +53,9 @@ This module is therefore designed to:
 This package is intended to be used as a **build-time dependency**.
 
 ```bash
-pnpm add <your-package-name> --save-dev
+pnpm add ts-obsidian-log --save-dev
 # or
-npm install <your-package-name> --save-dev
+npm install ts-obsidian-log --save-dev
 ```
 
 > Important:
@@ -67,8 +69,8 @@ npm install <your-package-name> --save-dev
 ### Importing
 
 ```ts
-import { Log } from "<your-package-name>";
-import type { LogLevel, LogSettings } from "<your-package-name>";
+import { Log } from "ts-obsidian-log";
+import type { LogLevel, LogSettings } from "ts-obsidian-log";
 ```
 
 ### Initialization
@@ -206,12 +208,19 @@ Resolution order:
 
 ## Project Structure
 
-```
+```text
+.config/                 build, test and TypeScript configuration
+docs/                    design notes and agent documentation
 src/
-├── log.ts
-├── index.ts
+├── lib/
+│   ├── index.ts         public API (re-exports only)
+│   ├── log.ts           the Log singleton and its public methods
+│   ├── log.internal.ts  internal helpers (level comparison, notices)
+│   └── types.ts         log level constants and types
+└── test/                unit tests (Vitest) with Obsidian mocks
 ```
 
-`index.ts` only re-exports the public API.
+`npm run build` writes `index.js` and `index.d.ts` to the project root.
+These two files are the published code of the package.
 
-[TOP](#obsidian-log-utility) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE) [ROADMAP](ROADMAP.md)
+[\[TOP\]](#obsidian-log-utility) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
