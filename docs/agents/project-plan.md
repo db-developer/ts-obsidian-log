@@ -1,8 +1,8 @@
 # Project plan: ts-obsidian-log
 
-> **Status:** Milestones M1-M3 are done. M4 has a feature issue (#16) with
-> its bug (#17). M5 has a feature issue (#14) with its first story (#15);
-> its other items are still a draft that the developer has not assessed yet.
+> **Status:** Milestones M1-M4 are done. M5 has a feature issue (#14) with
+> its first story (#15, done); its other items are still a draft that the
+> developer has not assessed yet.
 
 ## Goal
 
@@ -138,7 +138,7 @@ Decided by the developer on 2026-12-07:
   - Feature issue: #4
   - #12 Export `Notice` from the Obsidian mock, so tests no longer mock it
     individually
-- [ ] **M4 Bug: debug warning never shown** (analysis point 1)
+- [x] **M4 Bug: debug warning never shown** (analysis point 1)
   - Feature issue: #16
   - #17 Bug: `showDebugWarning` reads its flag as "still to show", but `Log`
     passes "already shown"; change the function to "already shown" (see
@@ -196,3 +196,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – #15 – done – level order is `none < error < warn < info < log < debug` (commit e49e3ea); README, CHANGELOG and `docs/design.loglevels.md` updated
 - 2026-12-07 – M4 – created – feature issue #16 with bug #17 (debug warning)
 - 2026-12-07 – #17 – done – `showDebugWarning` takes and returns "already shown"; new tests through `Log.debug` and `Log.notice` (commit 633d56a)
+- 2026-12-07 – M4 – done – feature issue #16 closed
