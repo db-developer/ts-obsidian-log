@@ -261,7 +261,7 @@ export function resolveSettings(settings?: LogSettings): LogSettings {
  * Browsers like Chrome only show `console.debug` output if DevTools
  * are set to "Verbose" or an equivalent detailed level.
  *
- * This constant is used by `showDebugWarnung()` to notify developers
+ * This constant is used by `showDebugWarning()` to notify developers
  * that debug output may not be visible by default.
  */
 const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are set to 'Verbose'." as const;
@@ -273,9 +273,9 @@ const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are
  * may not appear unless the browser's DevTools are set to a verbose level.
  * It only triggers for the first debug-level message.
  *
- * @param show
- *   Boolean flag indicating whether the debug warning has already been shown.
- *   If `false`, the warning is displayed; otherwise, no output occurs.
+ * @param shown
+ *   Whether the debug warning has already been shown. If `false`, the
+ *   warning is displayed; otherwise, no output occurs.
  * @param msglvl
  *   The log level of the current message. The warning is only shown
  *   when this equals {@link DEBUG}.
@@ -283,18 +283,19 @@ const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are
  *   The name of the plugin or module, used as a prefix in the console warning.
  *
  * @returns
- *   Returns `false` if the warning was shown (indicating it should no longer
- *   be shown), otherwise returns the original `show` value.
+ *   Whether the debug warning has been shown after this call: `true` if it
+ *   was shown now, otherwise the original `shown` value.
  *
  * @example
- * let debugWarningShown = true;
- * debugWarningShown = showDebugWarnung(debugWarningShown, DEBUG, "MyPlugin");
+ * let debugWarningShown = false;
+ * debugWarningShown = showDebugWarning(debugWarningShown, DEBUG, "MyPlugin");
+ * // warning printed, debugWarningShown is now true
  */
-export function showDebugWarning(show: boolean, msglvl: LogLevel, pluginname: string): boolean {
-  if (!show) return show;
-  if (msglvl !== DEBUG) return show;
+export function showDebugWarning(shown: boolean, msglvl: LogLevel, pluginname: string): boolean {
+  if (shown) return shown;
+  if (msglvl !== DEBUG) return shown;
 
   console.warn(pluginname, DEBUGWARNING);
-  
-  return false;
+
+  return true;
 }

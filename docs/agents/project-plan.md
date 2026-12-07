@@ -1,8 +1,8 @@
 # Project plan: ts-obsidian-log
 
-> **Status:** Milestones M1-M3 are done. M5 has a feature issue (#14) with
-> its first story (#15); its other items and M4 are still a draft that the
-> developer has not assessed yet.
+> **Status:** Milestones M1-M3 are done. M4 has a feature issue (#16) with
+> its bug (#17). M5 has a feature issue (#14) with its first story (#15);
+> its other items are still a draft that the developer has not assessed yet.
 
 ## Goal
 
@@ -58,6 +58,10 @@ Decided by the developer on 2026-12-07:
   becomes the usual `none < error < warn < info < log < debug` (analysis
   point 3). This is a breaking change: the default level `info` no longer
   shows `log` and `debug` output.
+- The debug warning bug (analysis point 1) is fixed in `showDebugWarning`,
+  not at its call site: its parameter and return value mean "already
+  shown", like the `Log.debugWarningShown` field that starts with `false`.
+  Field, parameter and return value then share one meaning.
 
 ## Architecture
 
@@ -135,9 +139,10 @@ Decided by the developer on 2026-12-07:
   - #12 Export `Notice` from the Obsidian mock, so tests no longer mock it
     individually
 - [ ] **M4 Bug: debug warning never shown** (analysis point 1)
-  - Feature issue: not created yet
-  - Fix the inverted check of `debugWarningShown` in `showDebugWarning`
-  - Add a test that goes through `Log.debug`
+  - Feature issue: #16
+  - #17 Bug: `showDebugWarning` reads its flag as "still to show", but `Log`
+    passes "already shown"; change the function to "already shown" (see
+    decisions) and add tests that go through `Log.debug` and `Log.notice`
 - [ ] **M5 API cleanup and release** (analysis points 2, 3, 4, 5, 6, 7, 8)
   - Feature issue: #14
   - Settings: no stale reference after a plugin replaces its settings object;
@@ -189,3 +194,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – Analysis point 3 – decided – `info` and `debug` swap places in the level order (breaking change in 2.0.0)
 - 2026-12-07 – M5 – created – feature issue #14 with story #15 (level order)
 - 2026-12-07 – #15 – done – level order is `none < error < warn < info < log < debug` (commit e49e3ea); README, CHANGELOG and `docs/design.loglevels.md` updated
+- 2026-12-07 – M4 – created – feature issue #16 with bug #17 (debug warning)

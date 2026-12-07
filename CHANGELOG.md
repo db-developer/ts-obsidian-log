@@ -19,7 +19,8 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- No fixes yet
+- The one-time debug warning was never shown. It now appears before the
+  first debug output (#17).
 
 ## [1.0.2] - 2026-01-02
 

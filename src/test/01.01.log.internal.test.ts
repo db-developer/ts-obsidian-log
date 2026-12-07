@@ -205,9 +205,9 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     test("does not show warning if already shown", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-      const result = showDebugWarning(false, DEBUG, "MyPlugin");
+      const result = showDebugWarning(true, DEBUG, "MyPlugin");
 
-      expect(result).toBe(false);
+      expect(result).toBe(true);
       expect(warnSpy).not.toHaveBeenCalled();
 
       warnSpy.mockRestore();
@@ -216,9 +216,9 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     test("does not show warning for non-debug levels", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-      const result = showDebugWarning(true, "info", "MyPlugin");
+      const result = showDebugWarning(false, "info", "MyPlugin");
 
-      expect(result).toBe(true);
+      expect(result).toBe(false);
       expect(warnSpy).not.toHaveBeenCalled();
 
       warnSpy.mockRestore();
@@ -227,9 +227,9 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     test("shows warning for first debug message", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-      const result = showDebugWarning(true, DEBUG, "MyPlugin");
+      const result = showDebugWarning(false, DEBUG, "MyPlugin");
 
-      expect(result).toBe(false);
+      expect(result).toBe(true);
       expect(warnSpy).toHaveBeenCalledOnce();
       expect(warnSpy).toHaveBeenCalledWith("MyPlugin", expect.stringContaining("Debug output may not be visible"));
 

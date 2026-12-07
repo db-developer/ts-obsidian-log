@@ -133,7 +133,9 @@ Output depends on the configured log level.
 
 ⚠️ Note for Debug Output:
 
-On the **very first call** to `log.debug()`, you may see a console warning like:
+Before the **first debug output** (the first `log.debug()` call, or a
+`log.notice()` with level `"debug"` or `"success"`, while the log level is
+`debug`), you see a console warning like:
 
 ```text
 Debug output may not be visible unless Chrome DevTools are set to 'Verbose'.
