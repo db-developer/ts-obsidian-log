@@ -38,7 +38,7 @@
     "ROADMAP.md"
   ],
   "peerDependencies": {
-    "obsidian": ">=1.5.0"
+    "obsidian": ">=1.8.7"
   },
   "peerDependenciesMeta": {
     "obsidian": {

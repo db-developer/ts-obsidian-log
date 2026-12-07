@@ -15,6 +15,9 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- **Breaking:** The peer dependency `obsidian` now requires `>=1.8.7`
+  (was `>=1.5.0`), because notices use `Notice.messageEl`, which Obsidian
+  provides since 1.8.7 (#19).
 - **Breaking:** `info` and `debug` swapped places in the log level order. It
   is now `none < error < warn < info < log < debug`, so `debug` is the most
   verbose level, and the default level `info` no longer shows `log` and
