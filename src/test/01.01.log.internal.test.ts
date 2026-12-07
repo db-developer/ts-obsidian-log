@@ -4,9 +4,10 @@ import   path                 from "node:path";
 import { DEBUG              } from "../lib/types";
 import type { LogSettings  } from "../lib/types";
 import { invalid            } from "./helpers";
-import { isEnabled, 
-         isLogLevel, 
-         getLogLevel, 
+import { describeError,
+         isEnabled,
+         isLogLevel,
+         getLogLevel,
          resolvePluginName,
          resolveSettings,
          showDebugWarning   } from "../lib/log.internal";
@@ -27,6 +28,10 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
   test("resolvePluginName is exported and callable", () => {
     expect(typeof resolvePluginName).toBe("function");
+  });
+
+  test("describeError is exported and callable", () => {
+    expect(typeof describeError).toBe("function");
   });
 
   describe("isEnabled()", () => {
@@ -130,12 +135,48 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       expect(getLogLevel(undefined)).toBe("info");
     });
 
-    test("returns 'info' for any input", () => {
-      expect(getLogLevel(invalid([]))).toBe("info");
+    test("returns 'info' for null input (no level, like undefined)", () => {
+      expect(getLogLevel(null)).toBe("info");
     });
 
-    test("returns 'info' for empty string input", () => {
-      expect(getLogLevel(invalid(""))).toBe("info");
+    // Since 2.0.0 (#20), every value that is not a notice level is a caught
+    // error value; before, such values fell back to 'info'.
+    test("returns 'error' for a string that is not a notice level", () => {
+      expect(getLogLevel("verbose")).toBe("error");
+    });
+
+    test("returns 'error' for empty string input", () => {
+      expect(getLogLevel("")).toBe("error");
+    });
+
+    test("returns 'error' for objects, arrays and numbers", () => {
+      expect(getLogLevel({ reason: "boom" })).toBe("error");
+      expect(getLogLevel([])).toBe("error");
+      expect(getLogLevel(42)).toBe("error");
+    });
+  });
+
+  describe("describeError()", () => {
+    test("returns toString() of an Error", () => {
+      expect(describeError(new Error("boom"))).toBe("Error: boom");
+    });
+
+    test("returns toString() of an Error subclass", () => {
+      expect(describeError(new TypeError("bad type"))).toBe("TypeError: bad type");
+    });
+
+    test("returns a string unchanged", () => {
+      expect(describeError("kaputt")).toBe("kaputt");
+    });
+
+    test("returns String(value) for other values", () => {
+      expect(describeError(42)).toBe("42");
+      expect(describeError({ reason: "boom" })).toBe("[object Object]");
+    });
+
+    test("returns 'null' for null and 'undefined' for undefined", () => {
+      expect(describeError(null)).toBe("null");
+      expect(describeError(undefined)).toBe("undefined");
     });
   });
 

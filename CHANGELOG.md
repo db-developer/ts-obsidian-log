@@ -15,6 +15,13 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- **Breaking:** `error()` logs the error right after the plugin name:
+  `console.error(plugin, error, ...data)` instead of
+  `console.error(plugin, ...data, error)`. It accepts any value (`unknown`),
+  so values caught in a `catch` block need no cast (#20).
+- **Breaking:** `notice()` accepts a caught error value of any type. Every
+  value that is not a notice level, `undefined` or `null` is shown as an
+  error notice; before, such values fell back to an info notice (#20).
 - **Breaking:** The peer dependency `obsidian` now requires `>=1.8.7`
   (was `>=1.5.0`), because notices use `Notice.messageEl`, which Obsidian
   provides since 1.8.7 (#19).

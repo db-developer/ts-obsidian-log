@@ -8,7 +8,8 @@ import { DEBUG,
          ExclusiveLogLevel,
          LogSettings,
          NoticeLevel        } from "./types"
-import { isEnabled,
+import { describeError,
+         isEnabled,
          getLogLevel,
          resolvePluginName,
          resolveSettings,
@@ -282,11 +283,14 @@ export class Log {
    * Logs an error message to the console at the "error" level.
    *
    * The message will be output if the current logger level is "error" or more verbose
-   * ("warn", "info", "log", or "debug"). The method automatically appends
-   * the provided Error object to the logged data.
+   * ("warn", "info", "log", or "debug"). The error is logged right after the
+   * plugin name, followed by the additional data:
+   * `console.error(pluginname, error, ...data)`.
    *
    * @param error
-   *   The Error object representing the error to log.
+   *   The error to log. Accepts any value, so a value caught in a `catch`
+   *   block (type `unknown`) can be passed without a cast. It is passed to
+   *   the console unchanged, including `null` and `undefined`.
    * @param data
    *   Optional additional values to include in the log output.
    *
@@ -297,8 +301,8 @@ export class Log {
    *   logger.error(e, "Failed to execute someFunction");
    * }
    */
-  public error( error: Error, ...data: unknown[] ) {
-    this.logger(ERROR, ...data, error);
+  public error( error: unknown, ...data: unknown[] ) {
+    this.logger(ERROR, error, ...data);
   }
 
   /**
@@ -309,18 +313,24 @@ export class Log {
    *    `LogSettings.loglevel`. The severity is determined using {@link getLogLevel}.
    * 2. Shows a visual Notice popup depending on the specified level.
    *
-   * The mapping of `NoticeLevel` to behavior is:
-   * - `Error` objects → logged as `"error"`, displayed as an error Notice (red)
+   * The mapping of the second argument to behavior is:
    * - `"error"` → logged as `"error"`, displayed as an error Notice (red)
    * - `"warn"` → logged as `"warn"`, displayed as a warning Notice (yellow)
    * - `"success"` → logged as `"debug"`, displayed as a success Notice (green)
    * - `"debug"` → logged as `"debug"`, no Notice popup
    * - `"log"` → logged as `"log"`, displayed as a standard Notice
-   * - `"info"` or `undefined` → logged as `"info"`, displayed as an info Notice (blue)
+   * - `"info"`, `undefined` or `null` → logged as `"info"`, displayed as an
+   *   info Notice (blue)
+   * - any other value, e.g. an `Error` or another value caught in a `catch`
+   *   block → logged as `"error"` together with the value
+   *   (`console.error(pluginname, message, value)`), displayed as an error
+   *   Notice (red) that shows the message and a description of the value
+   *   (`error.toString()` for an `Error`, the string itself for a string,
+   *   `String(value)` otherwise)
    *
    * @param message - The message to log and/or display in a Notice.
-   * @param level - Optional level determining the log severity and Notice styling.
-   *                Can be any {@link NoticeLevel} or an `Error` object.
+   * @param level - Optional level determining the log severity and Notice styling:
+   *                a {@link NoticeLevel}, or a caught error value.
    *
    * @example
    * // Log an informational notice
@@ -330,36 +340,48 @@ export class Log {
    * logger.notice("Configuration value is deprecated", "warn");
    *
    * // Log an error with popup
-   * logger.notice("Failed to load configuration", new Error("Missing file"));
+   * try {
+   *   loadConfiguration();
+   * } catch (e) {
+   *   logger.notice("Failed to load configuration", e);
+   * }
    *
    * @remarks
    * - `NoticeLevel "debug"` will never trigger a Notice popup, allowing
    *   debug information to be logged silently.
    * - `NoticeLevel "success"` triggers a Notice and logs to console.debug.
+   * - A caught string that happens to equal a notice level (e.g. `"warn"`)
+   *   is read as that level.
    */
-  public notice(message: string, level?: NoticeLevel | Error) {
+  public notice(message: string, level?: NoticeLevel): void;
+  /**
+   * Displays an error notice for a value caught in a `catch` block and logs
+   * it to the console. See the other overload for the full behavior.
+   *
+   * @param message - The message to log and display in the Notice.
+   * @param error - The caught error value (any value that is not a
+   *                {@link NoticeLevel}, `undefined` or `null`).
+   */
+  public notice(message: string, error: unknown): void;
+  public notice(message: string, level?: unknown): void {
     // 1. check for loglevel
     const logLevel = getLogLevel(level);
 
-    // 2. Log via logger (only prints if settings allow)
-    if (level instanceof Error) {
-      this.logger(logLevel, message, level);
-    } else {
-      this.logger(logLevel, message);
+    // 2. a caught error value: log it with the message, show an error notice
+    if (logLevel === ERROR && level !== ERROR) {
+      this.logger(ERROR, message, level);
+      this.note(`${message}\r\n${describeError(level)}`, ERROR);
+      return;
     }
 
-    // 2. Show Notice
-    if (level instanceof Error) {
-      this.note(`${message}\r\n${level.toString()}`, ERROR);
-    } else if ((level === ERROR)   || (level === WARN) || 
-               (level === SUCCESS) || (level === LOG))  {
-      this.note(message, level);
-    } else if (level === DEBUG) {
-      // debug does not trigger a notice
-      return;
-    } else {
-      // undefined or info
-      this.note(message, INFO);
+    // 3. a notice level: log via logger (only prints if settings allow)
+    this.logger(logLevel, message);
+
+    // 4. show the notice; debug does not trigger one
+    if (level === SUCCESS) {
+      this.note(message, SUCCESS);
+    } else if (logLevel !== DEBUG) {
+      this.note(message, logLevel);
     }
-  }  
+  }
 }

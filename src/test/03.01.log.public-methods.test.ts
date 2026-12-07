@@ -93,7 +93,9 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     logSpy.mockRestore();
   });
 
-  test("error() logs via console.error and appends Error", async () => {
+  // Since 2.0.0 (#20), the error comes right after the plugin name;
+  // before, it was appended after the additional data.
+  test("error() logs via console.error with the Error right after the plugin name", async () => {
     vi.resetModules();
 
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -105,7 +107,47 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     log.error(err, "failed");
 
-    expect(errorSpy).toHaveBeenCalledWith("plugin", "failed", err);
+    expect(errorSpy).toHaveBeenCalledWith("plugin", err, "failed");
+
+    errorSpy.mockRestore();
+  });
+
+  test("error() accepts caught values that are not an Error", async () => {
+    vi.resetModules();
+
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const { Log } = await import("../lib/log");
+
+    const log = Log.init("plugin", { loglevel: "error" });
+    const reason = { reason: "boom" };
+
+    // typed like a value caught in a catch block
+    const caught: unknown = "kaputt";
+
+    log.error(caught, "failed");
+    log.error(reason);
+
+    expect(errorSpy).toHaveBeenNthCalledWith(1, "plugin", "kaputt", "failed");
+    expect(errorSpy).toHaveBeenNthCalledWith(2, "plugin", reason);
+
+    errorSpy.mockRestore();
+  });
+
+  test("error() passes null and undefined through unchanged", async () => {
+    vi.resetModules();
+
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const { Log } = await import("../lib/log");
+
+    const log = Log.init("plugin", { loglevel: "error" });
+
+    log.error(null, "with null");
+    log.error(undefined, "with undefined");
+
+    expect(errorSpy).toHaveBeenNthCalledWith(1, "plugin", null, "with null");
+    expect(errorSpy).toHaveBeenNthCalledWith(2, "plugin", undefined, "with undefined");
 
     errorSpy.mockRestore();
   });

@@ -137,6 +137,18 @@ log.log("Neutral log message");
 
 Output depends on the configured log level.
 
+`error()` accepts any value, so a value caught in a `catch` block can be
+passed without a cast. The error comes right after the plugin name, followed
+by any additional data:
+
+```ts
+try {
+  await this.loadSettings();
+} catch (e) {
+  log.error(e, "Failed to load settings"); // console.error("my-plugin", e, "Failed to load settings")
+}
+```
+
 ⚠️ Note for Debug Output:
 
 Before the **first debug output** (the first `log.debug()` call, or a
@@ -165,8 +177,23 @@ log.notice("Something looks odd", "warn");
 log.notice("Operation failed", new Error("Failure"));
 ```
 
-The second argument is a `NoticeLevel` or an `Error`; without it, the notice
-uses `info`.
+The second argument is a `NoticeLevel` or a caught error value; without it
+(or with `null`), the notice uses `info`. Every value that is not a notice
+level counts as an error, so a value caught in a `catch` block can be passed
+directly:
+
+```ts
+try {
+  await this.loadSettings();
+} catch (e) {
+  log.notice("Failed to load settings", e);
+}
+```
+
+The error notice shows the message and a description of the value:
+`error.toString()` for an `Error` (e.g. `Error: Missing file`), the string
+itself for a thrown string, and `String(value)` otherwise. A thrown string
+that happens to equal a notice level (e.g. `"warn"`) is read as that level.
 
 Behavior:
 

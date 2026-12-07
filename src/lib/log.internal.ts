@@ -1,10 +1,8 @@
-import { DEBUG, 
-         ERROR, 
+import { DEBUG,
+         ERROR,
          INFO,
-         LOG,
          NONE,
          SUCCESS,
-         WARN,
          ExclusiveLogLevel,
          LogLevel,
          LogLevels,
@@ -183,45 +181,97 @@ export function isLogLevel(value: unknown): value is LogLevel {
 }
 
 /**
- * Maps a given `NoticeLevel` to the corresponding `ExclusiveLogLevel` used for logging.
+ * A `Set` containing all valid {@link NoticeLevel} strings: every log level
+ * in {@link LogLevels} except `"none"`, plus `"success"`.
+ *
+ * Used by {@link isNoticeLevel} for fast membership checks.
+ */
+const NOTICE_LEVEL_SET: ReadonlySet<string> = new Set<string>([
+  ...Object.values(LogLevels).filter((level) => level !== NONE),
+  SUCCESS,
+]);
+
+/**
+ * Runtime type guard to check whether a value is a valid {@link NoticeLevel}.
+ *
+ * @param value
+ *   The value to check.
+ * @returns
+ *   `true` if the value is one of the notice level strings, `false` otherwise.
+ */
+function isNoticeLevel(value: unknown): value is NoticeLevel {
+  return typeof value === "string" && NOTICE_LEVEL_SET.has(value);
+}
+
+/**
+ * Maps the second argument of `Log.notice` to the `ExclusiveLogLevel` used
+ * for logging.
  *
  * This function normalizes the input into an internal log level suitable for
  * the logger. It is used internally by `Log.notice` to determine the severity
  * of console output, independent of whether a Notice popup is displayed.
  *
- * @param level - The input notice level, which can be:
- *   - An `Error` object
+ * @param level - The second argument of `Log.notice`, which can be:
  *   - One of the log levels in {@link LogLevels} (excluding `"none"`)
  *   - `"success"`
- *   - `undefined` (treated as `"info"`)
+ *   - `undefined` or `null` (no level, treated as `"info"`)
+ *   - any other value, e.g. an `Error` or another value caught in a
+ *     `catch` block (treated as an error)
  *
  * @returns The corresponding `ExclusiveLogLevel` that defines the log
  * severity for the message.
  *
  * Mapping rules:
- * - `Error` or `"error"` → `"error"`
+ * - `"error"` → `"error"`
  * - `"warn"` → `"warn"`
  * - `"success"` or `"debug"` → `"debug"`
  * - `"log"` → `"log"`
- * - `undefined` or `"info"` → `"info"`
+ * - `undefined`, `null` or `"info"` → `"info"`
+ * - any other value (an `Error`, a string that is not a notice level, an
+ *   object, a number, ...) → `"error"`
  *
  * Note:
  * - `NoticeLevel "success"` triggers a Notice popup, whereas `NoticeLevel "debug"` does not.
  * - Both `"success"` and `"debug"` are mapped to `ExclusiveLogLevel "debug"` and
  *   may produce `console.debug` output depending on the logger's current settings.
- * 
+ * - A caught string that happens to equal a notice level (e.g. `"warn"`) is
+ *   read as that level; this ambiguity is accepted.
+ *
  * @internal Test-only export
  */
-export function getLogLevel(level?: NoticeLevel | Error): ExclusiveLogLevel {
-  if (level instanceof Error || level === ERROR) {
+export function getLogLevel(level?: unknown): ExclusiveLogLevel {
+  if (level === undefined || level === null) {
+    return INFO;
+  } else if (!isNoticeLevel(level)) {
+    // anything else is a caught error value
     return ERROR;
   } else if (level === SUCCESS || level === DEBUG) {
     // Treat debug AND success, both as debug-level logging
     return DEBUG;
-  } else if ((level === WARN) || (level === LOG)) {
-    return level;
-  } 
-  else return INFO // undefined or info will return info
+  }
+  else return level; // error, warn, info or log
+}
+
+/**
+ * Describes a caught error value as text for a Notice.
+ *
+ * - An `Error` (or a subclass) is described by its `toString()`, e.g.
+ *   `"Error: boom"`.
+ * - A string is returned unchanged.
+ * - Any other value is converted with `String(value)`, e.g. `"42"`,
+ *   `"[object Object]"`, `"null"` or `"undefined"`.
+ *
+ * @param value
+ *   The caught error value.
+ * @returns
+ *   A text describing the value.
+ *
+ * @internal Test-only export
+ */
+export function describeError(value: unknown): string {
+  if (value instanceof Error) return value.toString();
+  if (typeof value === "string") return value;
+  return String(value);
 }
 
 /**

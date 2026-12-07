@@ -56,9 +56,61 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     log.notice("failed", err);
 
     expect(errorSpy).toHaveBeenCalledWith("plugin", "failed", err);
+    expect(lastNotice().message).toBe("failed\r\nError: boom");
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
 
     errorSpy.mockRestore();
+  });
+
+  test("notice() with a caught string shows an error notice", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const Log = await loadLog();
+
+    const log = Log.init("plugin", { loglevel: "error" });
+
+    // typed like a value caught in a catch block
+    const caught: unknown = "kaputt";
+
+    log.notice("failed", caught);
+
+    expect(errorSpy).toHaveBeenCalledWith("plugin", "failed", "kaputt");
+    expect(lastNotice().message).toBe("failed\r\nkaputt");
+    expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
+
+    errorSpy.mockRestore();
+  });
+
+  test("notice() with a caught object shows an error notice", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const Log = await loadLog();
+
+    const log = Log.init("plugin", { loglevel: "error" });
+    const reason = { reason: "boom" };
+
+    log.notice("failed", reason);
+
+    expect(errorSpy).toHaveBeenCalledWith("plugin", "failed", reason);
+    expect(lastNotice().message).toBe("failed\r\n[object Object]");
+    expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
+
+    errorSpy.mockRestore();
+  });
+
+  test("notice() with null level behaves like undefined (info notice)", async () => {
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+
+    const Log = await loadLog();
+
+    const log = Log.init("plugin", { loglevel: "info" });
+    log.notice("hello", null);
+
+    expect(infoSpy).toHaveBeenCalledWith("plugin", "hello");
+    expect(lastNotice().message).toBe("hello");
+    expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-info");
+
+    infoSpy.mockRestore();
   });
 
   test('notice() with "success" shows success notice and logs as debug', async () => {
@@ -121,8 +173,10 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     warnSpy.mockRestore();
   });
 
-  test("notice() with unknown level uses default and shows info notice", async () => {
-    const logSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+  // Since 2.0.0 (#20), a value that is not a notice level is a caught error
+  // value; before, it fell back to an info notice.
+  test("notice() with a string that is not a level shows an error notice", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
     const Log = await loadLog();
 
@@ -130,10 +184,11 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     // level is invalid on purpose
     log.notice("default case test", invalid<NoticeLevel>("unknown"));
 
-    expect(logSpy).toHaveBeenCalledWith("plugin", "default case test");
-    expect(lastNotice().messageEl.addClass).toHaveBeenCalled();
+    expect(errorSpy).toHaveBeenCalledWith("plugin", "default case test", "unknown");
+    expect(lastNotice().message).toBe("default case test\r\nunknown");
+    expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
 
-    logSpy.mockRestore();
+    errorSpy.mockRestore();
   });
 
 });
