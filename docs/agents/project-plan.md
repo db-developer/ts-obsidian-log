@@ -100,7 +100,9 @@ Decided by the developer on 2026-12-07:
   - #13 Update devDependencies to the versions used in
     `ts-notes-tracking-diagram`; add the missing `jsdom` (used as the Vitest
     environment, but not declared); decide whether `prettier` and
-    `prettier-plugin-align` stay
+    `prettier-plugin-align` stay; move the files in `.config/` into one
+    subfolder per tool (`tsc/`, `vitest/`, `rollup/`) and align their
+    contents
   - #9 Add typecheck script and fix type errors: add a `typecheck` script,
     set `moduleResolution` to `"bundler"` in the tsconfig (fits Vitest 4),
     fix the type errors in the tests
@@ -159,3 +161,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – #8 – done – `.config/env.ps1`: `push` targets `github`, `outdated` runs `npm outdated`, Node 24 (file is not tracked)
 - 2026-12-07 – M1 – done – feature issue #2 closed
 - 2026-12-07 – M2 – created – GitHub issue #13 (update devDependencies, add `jsdom`)
+- 2026-12-07 – M2 – updated – #13 extended by the `.config/` layout (subfolder per tool)
