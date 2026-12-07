@@ -13,3 +13,10 @@
 **Context:** Lint fixes for #10 were applied with a PowerShell script that replaced multi-line anchors containing `\n`; the anchors were not found.
 **Insight:** The files in `src/` are checked out with CRLF (`core.autocrlf`), while new files written by tools have LF. Multi-line anchors must match the actual line endings.
 **For future sessions:** In scripted replacements, normalize the content to LF, replace, and write it back with CRLF; check line endings first with a count of `\r\n`.
+
+
+### 2026-12-07 – Red phase: leftover spy calls and caught values in tests
+
+**Context:** Story #20 (`error()` and `notice()` accept `unknown`), red phase in `03.01` and `04.01`.
+**Insight:** When an assertion fails before `spy.mockRestore()`, the spy stays installed, and the next `vi.spyOn(console, ...)` returns the same spy with the old calls. Later tests in the red phase then show calls from earlier tests. ESLint (`@typescript-eslint/only-throw-error`) also forbids `throw "text"` in tests.
+**For future sessions:** Read red-phase failures with leftover calls as a side effect, not as a second defect (or restore spies in `afterEach`). To test a value caught in a `catch` block, declare it as `const caught: unknown = ...` instead of throwing a non-`Error`.
