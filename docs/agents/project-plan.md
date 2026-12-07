@@ -1,0 +1,146 @@
+# Project plan: ts-obsidian-log
+
+> **Status:** Milestones M1-M3 are agreed and have feature issues. M4 and M5
+> are still a draft that the developer has not assessed yet; they have no
+> issues.
+
+## Goal
+
+Bring the published library `ts-obsidian-log` (npm, currently 1.0.2) up to the
+current project conventions, fix the issues found in the analysis
+(`docs/analyse.md`), and release version 2.0.0.
+
+## Terms
+
+| Term | Meaning |
+| --- | --- |
+| `Log` | The public logger class; a singleton exported from `src/lib/index.ts` |
+| Log level | One of `none`, `error`, `warn`, `debug`, `log`, `info` (`LogLevel` in `src/lib/types.ts`); decides which console output appears |
+| Notice level | Level passed to `Log.notice()`; additionally includes `success` (`NoticeLevel`) |
+| Notice | A user-facing Obsidian `Notice`, optionally colored through the CSS classes `notice-error`, `notice-warn`, `notice-info` and `notice-success` |
+| Debug warning | A one-time console warning that debug output is active |
+| Consuming plugin | An Obsidian plugin that imports this library; its Rollup build bundles the library into its `main.js` |
+| Analysis point *n* | Numbered finding *n* in `docs/analyse.md` |
+| Milestone | A distinct result of this plan; corresponds to one GitHub issue with the label `feature` |
+
+## Decisions
+
+Decided by the developer on 2026-12-07:
+
+- Issues live in the GitHub repository (remote `github`, accessed with `gh`).
+  There are no simulated issues and no `docs/agents/issues/` folder.
+- All documentation is written in English.
+- The project root is an Obsidian vault: `.obsidian/` is committed, workspace
+  files are ignored.
+- `env.ps1` moved to `.config/`.
+- `AGENTS.md` describes the current tooling state; a `typecheck` and a `lint`
+  script are goals of this plan.
+- Coverage reports move to `build/coverage` (GitHub issue #1).
+- Commit and branch rules are suspended until the project has been updated
+  and work on the code begins.
+- `docs/analyse.md` is a temporary reminder. It is never committed and is
+  dissolved into this plan and into issues.
+- The fixed, staged test order is intentional and stays (knowledge base,
+  note `2. strict software development conventions`, section "Fixed, staged
+  test order"). Analysis point 10 is rejected.
+- The next release is 2.0.0 (major version), because dependencies and
+  project structures will be updated.
+
+## Architecture
+
+- TypeScript library, not an Obsidian plugin. Consuming plugins import it from
+  npm, and their Rollup build bundles it into their `main.js`.
+- Build: Rollup (`.config/rollup.config.mjs`) produces `index.js` (ES module);
+  `rollup-plugin-dts` produces `index.d.ts`, using
+  `.config/tsconfig.build.json` (`stripInternal` is enabled).
+- `obsidian` is a peer dependency (currently `>=1.5.0`) and is never bundled.
+- Sources in `src/lib/`:
+  - `index.ts`: public exports (`Log`, `LogLevel`, `LogSettings`)
+  - `log.ts`: the `Log` singleton and its public methods
+  - `log.internal.ts`: internal helpers (level comparison, debug warning,
+    notice creation)
+  - `types.ts`: level constants and types
+- Tests: Vitest (`.config/vitest.config.ts`) in `src/test/`, with an Obsidian
+  mock in `src/test/__mocks__/obsidian.ts`. The tests run in an intentional,
+  staged order: preconditions, module loading, imports, exports, `null` /
+  `undefined` parameter checks, then functional tests.
+  `src/test/00.00.sequence.of.test.ts` is the only file Vitest discovers and
+  imports the numbered test files in this order (knowledge base, note
+  `2. strict software development conventions`, section "Fixed, staged test
+  order").
+- Release: the GitHub workflow `.github/workflows/release.yml` publishes to
+  npm when a GitHub release is published (or on `workflow_dispatch`).
+  `.github/workflows/ci.yml` runs tests, build and coverage on push and pull
+  request.
+
+## Milestones
+
+- [ ] **M1 Project structure and documentation** (analysis points 13-15)
+  - Feature issue: #2
+  - #5 Add agent documentation: `AGENTS.md`, `AI.md`, `docs/agents/`
+    (project plan, lessons learned)
+  - #6 Update README: remove the placeholder `<your-package-name>`, update
+    the outdated project structure section, align the navigation lines with
+    the other projects
+  - #7 Correct ROADMAP: correct the ticked items or point to the project
+    that implements them
+  - #8 Update `.config/env.ps1`: `push` targets `gitlab` although the only
+    remote is `github`; `outdated` calls `grunt`, which is not installed;
+    check the Node version
+- [ ] **M2 Tooling** (analysis points 9, 12)
+  - Feature issue: #3
+  - #9 Add typecheck script and fix type errors: add a `typecheck` script,
+    set `moduleResolution` to `"bundler"` in the tsconfig (fits Vitest 4),
+    fix the type errors in the tests
+  - #10 Add linting (ESLint and markdownlint) like in
+    `ts-notes-tracking-diagram`
+  - #1 Move coverage reports to `build/coverage`
+  - #11 Update CI and release workflows: Node 20 to the current LTS,
+    `actions/checkout` v3 to a current version, add a lint step, guard
+    against repeated publishing through `workflow_dispatch`
+- [ ] **M3 Complete the Obsidian mock** (analysis point 11)
+  - Feature issue: #4
+  - #12 Export `Notice` from the Obsidian mock, so tests no longer mock it
+    individually
+- [ ] **M4 Bug: debug warning never shown** (analysis point 1)
+  - Feature issue: not created yet
+  - Fix the inverted check of `debugWarningShown` in `showDebugWarning`
+  - Add a test that goes through `Log.debug`
+- [ ] **M5 API cleanup and release** (analysis points 2, 4, 5, 6, 7, 8,
+  possibly 3)
+  - Feature issue: not created yet
+  - Settings: no stale reference after a plugin replaces its settings object;
+    allow setting the settings later (point 2)
+  - Export `NoticeLevel` and `LogLevels`; remove `@internal` from the public
+    `notice()` (point 4)
+  - Accept `unknown` in `error()`; put the error object first in the console
+    output (point 5)
+  - Make notices for errors match the README, or correct the README (point 6)
+  - Ship or document the `notice-*` CSS classes (point 7)
+  - Raise `peerDependencies.obsidian` to the version that provides
+    `Notice.messageEl` (1.8.7 according to the type definitions) (point 8)
+  - Possibly change the level order (point 3, see open questions)
+  - Update CHANGELOG and README, then release through the GitHub release
+    workflow
+
+## Open questions
+
+- Within 2.0.0, change the level order to the usual
+  `none < error < warn < info < log < debug` (analysis point 3)? —
+  Resolve before M5.
+- Are the ROADMAP items "Helper for integrating with Obsidian plugin settings
+  UI" and "Support for temporarily elevating log level" implemented in
+  `ts-obsidian-ui-settings`, so that the ROADMAP should point there? —
+  Resolve before M1 is completed.
+- Does Obsidian define the `notice-*` CSS classes, or must this package ship
+  or document them (analysis point 7)? — Resolve before M5.
+
+## Progress log
+
+- 2026-12-07 – M1 – done – `env.ps1` moved to `.config/`
+- 2026-12-07 – M1 – done – Project root set up as Obsidian vault (commit 713b0ad)
+- 2026-12-07 – M2 – created – GitHub issue #1 (coverage reports to `build/coverage`)
+- 2026-12-07 – M1 – done – `AGENTS.md` created
+- 2026-12-07 – M1 – draft – `AI.md`, `docs/agents/lessons-learned.md` and `docs/agents/project-plan.md` created
+- 2026-12-07 – M1–M3 – agreed – feature issues #2, #3, #4 with stories #5–#12 created; #1 moved under M2
+- 2026-12-07 – Analysis point 10 – rejected – staged test order is intentional, documented in the knowledge base
