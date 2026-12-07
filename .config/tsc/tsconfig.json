@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "baseUrl": "../",
     "inlineSourceMap": true,
     "inlineSources": true,
     "module": "ESNext",
@@ -10,8 +9,9 @@
     "moduleResolution": "node",
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
-    "rootDir": "../src",
-    "types": [ 
+    "importHelpers": true,
+    "rootDir": "../../src",
+    "types": [
       "node",
       "obsidian",
       "vitest/globals"
@@ -22,7 +22,7 @@
     ]
   },
   "include": [
-    "../src/lib/**/*.ts",
-    "../src/test/**/*.ts"
+    "../../src/lib/**/*.ts",
+    "../../src/test/**/*.ts"
   ]
 }

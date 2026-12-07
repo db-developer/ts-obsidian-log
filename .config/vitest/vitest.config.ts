@@ -1,29 +1,29 @@
 import path from "path";
 import { defineConfig } from "vitest/config";
 
-const projectRoot = path.resolve(__dirname, "..");
+const projectRoot = path.resolve(__dirname, "../..");
 
 export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
 
-    // Projektroot eine Ebene über .config
+    // project root: two levels above .config/vitest
     root: projectRoot,
 
     sequence: {
-      shuffle: false,     // keine Zufallsreihenfolge
-      concurrent: false,  // Tests NICHT parallel, sondern nacheinander
+      shuffle: false,     // no random order
+      concurrent: false,  // run tests one after another, not in parallel
     },
 
-    // nur Tests innerhalb von src/test/
+    // the only discovered file; it imports all tests in staged order
     include: ["src/test/00.00.sequence.of.test.ts"],
     coverage: {
       provider: "v8",
-      reporter: ["text", "lcov"],   // optional, wie du willst
+      reporter: ["text", "lcov"],
       exclude: [
-        "**/test/**",               // alles im test-Ordner
-        "**/*.test.ts",             // einzelne Testdateien
+        "**/test/**",
+        "**/*.test.ts",
         "**/*.spec.ts"
       ]
     }
@@ -32,5 +32,5 @@ export default defineConfig({
     alias: {
       obsidian: path.resolve(projectRoot, "src/test/__mocks__/obsidian.ts")
     },
-  },  
+  },
 });

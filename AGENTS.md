@@ -110,8 +110,7 @@ with the environment setup, in the same line, from the project root:
 - Keep functions small and single-purpose. Put logic that does not need
   the Obsidian API into plain functions, so it can be unit-tested without mocks.
 - Current state: there is no ESLint configuration and no lint script.
-  Prettier and its plugins are listed in `devDependencies`, but there is no
-  Prettier configuration file. Enforcing the rules below with a linter is a
+  Prettier is not used. Enforcing the rules below with a linter is a
   planned goal (see `docs/agents/project-plan.md`). Until then, follow them
   by hand:
 
@@ -145,7 +144,7 @@ with the environment setup, in the same line, from the project root:
 - If the description is too vague to derive tests from, ask before writing code.
 - Test every function parameter with `null` and `undefined`, even where
   TypeScript's types forbid it (allowed in `src/test/` only, see section 5).
-  - The tsconfig (`.config/tsconfig.json`) sets `"strict": true`, so
+  - The tsconfig (`.config/tsc/tsconfig.json`) sets `"strict": true`, so
     `strictNullChecks` is enabled. Passing `null` or `undefined` to a
     non-nullable parameter is a type error and needs a cast in tests, e.g.
     `readVersion(null as unknown as string)` or `readVersion(null as any)`.

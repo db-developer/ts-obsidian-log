@@ -59,9 +59,12 @@ Decided by the developer on 2026-12-07:
 
 - TypeScript library, not an Obsidian plugin. Consuming plugins import it from
   npm, and their Rollup build bundles it into their `main.js`.
-- Build: Rollup (`.config/rollup.config.mjs`) produces `index.js` (ES module);
-  `rollup-plugin-dts` produces `index.d.ts`, using
-  `.config/tsconfig.build.json` (`stripInternal` is enabled).
+- Build: Rollup (`.config/rollup/rollup.config.mjs`) produces `index.js`
+  (ES module); `rollup-plugin-dts` produces `index.d.ts`, using
+  `.config/tsc/tsconfig.build.json` (`stripInternal` is enabled).
+- TypeScript: `.config/tsc/tsconfig.json` is the base configuration;
+  `src/tsconfig.json` extends it (with `noEmit`), so editors pick up the
+  settings for all files in `src/`.
 - `obsidian` is a peer dependency (currently `>=1.5.0`) and is never bundled.
 - Sources in `src/lib/`:
   - `index.ts`: public exports (`Log`, `LogLevel`, `LogSettings`)
@@ -69,7 +72,7 @@ Decided by the developer on 2026-12-07:
   - `log.internal.ts`: internal helpers (level comparison, debug warning,
     notice creation)
   - `types.ts`: level constants and types
-- Tests: Vitest (`.config/vitest.config.ts`) in `src/test/`, with an Obsidian
+- Tests: Vitest (`.config/vitest/vitest.config.ts`) in `src/test/`, with an Obsidian
   mock in `src/test/__mocks__/obsidian.ts`. The tests run in an intentional,
   staged order: preconditions, module loading, imports, exports, `null` /
   `undefined` parameter checks, then functional tests.
@@ -164,3 +167,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M1 – done – feature issue #2 closed
 - 2026-12-07 – M2 – created – GitHub issue #13 (update devDependencies, add `jsdom`)
 - 2026-12-07 – M2 – updated – #13 extended by the `.config/` layout (subfolder per tool)
+- 2026-12-07 – #13 – done – devDependencies updated, `jsdom` added, Prettier removed, `.config/` split into `tsc/`, `vitest/`, `rollup/`, `src/tsconfig.json` added

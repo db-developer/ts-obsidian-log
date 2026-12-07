@@ -26,7 +26,7 @@ export default [
     external: [ "obsidian" ],
     plugins: [
       typescript({
-        tsconfig: ".config/tsconfig.build.json",
+        tsconfig: ".config/tsc/tsconfig.build.json",
         declaration: false,
         declarationMap: false,
         outDir: undefined      // remove conflicting output dir/file

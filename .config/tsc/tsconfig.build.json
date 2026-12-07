@@ -9,6 +9,6 @@
       "obsidian"
     ]
   },
-  "include": [ "../src/lib/index.ts"],
-  "exclude": [ "../src/test/**" ]
+  "include": [ "../../src/lib/index.ts"],
+  "exclude": [ "../../src/test/**" ]
 }

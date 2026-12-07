@@ -1,0 +1,6 @@
+{
+  "extends": "../.config/tsc/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  }
+}
