@@ -1,7 +1,8 @@
 # Project plan: ts-obsidian-log
 
 > **Status:** Milestones M1-M4 are done. M5 (feature issue #14) is broken
-> down into stories #15, #18-#21 (done) and #22; the release follows it.
+> down into stories #15 and #18-#22, all done; the release of 2.0.0 is the
+> last open item.
 
 ## Goal
 
@@ -223,3 +224,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – #19 – done – peer dependency `obsidian` raised to `>=1.8.7` in `package.json` and `package-lock.json` (commit 38ca1d7)
 - 2026-12-07 – #20 – done – `error()` takes `unknown` and logs the error first; `notice()` overload for caught values, non-level values become error notices, `null` counts as no level (commit 9e222e4)
 - 2026-12-07 – #21 – done – README: error output (console with stack, notice with message) clarified; new section "Styling notices" with class table and `styles.css` example (commit b819dfc)
+- 2026-12-07 – #22 – done – `setSettings(settings)` replaces the settings object, validated like `init()`; `null` and `undefined` give default settings (commit 18f28fe)
