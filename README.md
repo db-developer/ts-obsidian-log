@@ -119,9 +119,23 @@ new Setting(containerEl)
     }));
 ```
 
-> Important:
-> Change the `loglevel` property; do not replace the settings object.
-> `Log` keeps the object it received in `Log.init()`.
+### Replacing the settings object
+
+`Log` keeps the object it received in `Log.init()`. If your plugin replaces
+its settings object later, e.g. in `loadSettings()`, pass the new object to
+`setSettings()`; otherwise `Log` keeps reading the old one:
+
+```ts
+async loadSettings() {
+  this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+  this.log.setSettings(this.settings.log);
+}
+```
+
+`setSettings()` validates the object like `Log.init()`: an invalid
+`loglevel` is set to `info`, and without settings (`null` or `undefined`)
+the default `{ loglevel: "info" }` is used. The plugin name stays the one
+from `Log.init()`.
 
 ---
 

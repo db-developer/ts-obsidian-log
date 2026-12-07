@@ -69,9 +69,10 @@ export class Log {
    * creates the instance. Subsequent calls return this same object.
    *
    * ⚠️ Important:
-   * - The `pluginname` and initial `settings` are set **only once**.
+   * - The `pluginname` is set **only once**.
    * - Mutations to `settings` during runtime (e.g., via Obsidian plugin settings)
-   *   are still reflected in the singleton instance.
+   *   are still reflected in the singleton instance; the settings object
+   *   itself can be replaced with {@link Log.setSettings}.
    * - This field is private and should **never be accessed directly**.
    */
   private static singleton: Log;
@@ -98,9 +99,9 @@ export class Log {
    *
    * NOTE:
    * - The `settings` object serves as a vehicle for the desired initial
-   *   log level. While `settings` cannot be replaced after initialization,
-   *   its `loglevel` property may be mutated during runtime via Obsidian
-   *   plugin settings.
+   *   log level. Its `loglevel` property may be mutated during runtime via
+   *   Obsidian plugin settings. To replace the object itself (e.g. after
+   *   `loadSettings()` created a new one), call {@link Log.setSettings}.
    * - The `pluginname` is only applied once and prefixed to all log messages.
    *
    * @param pluginname
@@ -133,8 +134,9 @@ export class Log {
    * 
    * NOTE:
    * The provided `settings` object is a vehicle for the desired
-   * type of logging. While settings cannot be "re-set", the internal
-   * value of loglevel may be changed by Obsidian/Plugin settings
+   * type of logging. The internal value of loglevel may be changed by
+   * Obsidian/Plugin settings; the object itself is replaced only through
+   * {@link Log.setSettings}.
    * DO NOT clone or freeze settings! Use them as provided.
    *
    * @param pluginname
@@ -146,7 +148,39 @@ export class Log {
    * The constructor is private to enforce the use of the static `init`
    * method for proper initialization and validation.
    */  
-  private constructor(private readonly pluginname: string, private readonly settings: LogSettings) { }
+  private constructor(private readonly pluginname: string, private settings: LogSettings) { }
+
+  /**
+   * Replaces the settings object the logger reads its log level from.
+   *
+   * Use this when the plugin replaces its settings object, e.g. when
+   * `loadSettings()` creates a new one: `Log` keeps a reference to the object
+   * it received, so without this call it would keep reading the old one.
+   * After the call, mutations of the new object take effect immediately,
+   * mutations of the old one no longer do.
+   *
+   * The new object is validated like in {@link Log.init}:
+   * - An invalid `loglevel` is set to the default `"info"` in the given
+   *   object (the object is mutated, not copied).
+   * - Without settings (`null` or `undefined`), a new default settings
+   *   object `{ loglevel: "info" }` is used.
+   *
+   * The plugin name from {@link Log.init} stays unchanged.
+   *
+   * DO NOT clone or freeze settings! They are used as provided.
+   *
+   * @param settings
+   *   The new settings object.
+   *
+   * @example
+   * async loadSettings() {
+   *   this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+   *   this.log.setSettings(this.settings.log);
+   * }
+   */
+  public setSettings(settings: LogSettings): void {
+    this.settings = resolveSettings(settings);
+  }
 
   /**
    * Internal helper method that logs a message to the console if its level

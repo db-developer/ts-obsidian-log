@@ -10,6 +10,9 @@ All notable changes to this project will be documented in this file.
 
 - `LogLevels` (all log levels, from least to most verbose) and the type
   `NoticeLevel` (the level argument of `notice()`) are exported (#18).
+- `setSettings(settings)` replaces the settings object the logger reads its
+  log level from, e.g. after a plugin's `loadSettings()` created a new one.
+  It validates the object like `Log.init()` (#22).
 - `notice()` is no longer marked `@internal`, so it stays in the type
   declarations (#18).
 
