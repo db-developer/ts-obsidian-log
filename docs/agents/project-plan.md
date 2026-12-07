@@ -52,6 +52,8 @@ Decided by the developer on 2026-12-07:
 - This project does not use Grunt. Every command it needs runs directly
   and platform-independently as an npm script (`package.json`) or as a
   short command in `.config/env.ps1`.
+- The published `index.js` keeps its inline sourcemap, also in production
+  builds. The consuming plugin's Rollup build drops it anyway.
 
 ## Architecture
 
