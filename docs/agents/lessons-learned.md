@@ -19,3 +19,9 @@
 **Context:** Story #20 (`error()` and `notice()` accept `unknown`), red phase in `03.01` and `04.01`.
 **Insight:** When an assertion fails before `spy.mockRestore()`, the spy stays installed, and the next `vi.spyOn(console, ...)` returns the same spy with the old calls. Later tests in the red phase then show calls from earlier tests. ESLint (`@typescript-eslint/only-throw-error`) also forbids `throw "text"` in tests.
 **For future sessions:** Read red-phase failures with leftover calls as a side effect, not as a second defect (or restore spies in `afterEach`). To test a value caught in a `catch` block, declare it as `const caught: unknown = ...` instead of throwing a non-`Error`.
+
+### 2026-12-07 – npm needs minutes before a new version is visible
+
+**Context:** Release 2.0.0 through the GitHub release workflow.
+**Insight:** The workflow's `npm publish` succeeded (`+ ts-obsidian-log@2.0.0`, "Your package is being processed and may take a few minutes to become available"), but `npm view` showed only the old version for about two to three minutes, even with `--prefer-online`.
+**For future sessions:** Check the publish step's log first. If it ends with `+ <name>@<version>`, the release worked; poll `npm view <name>@<version> version --prefer-online` for a few minutes before suspecting a failure.
