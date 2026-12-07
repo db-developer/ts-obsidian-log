@@ -1,7 +1,7 @@
 import path from "path";
 import { defineConfig } from "vitest/config";
 
-const projectRoot = path.resolve(__dirname, "../..");
+const projectRoot = path.resolve(import.meta.dirname, "../..");
 
 export default defineConfig({
   test: {
