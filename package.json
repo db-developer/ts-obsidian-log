@@ -21,7 +21,8 @@
     "package": "npm run build && npm pack",
     "test": "vitest --config .config/vitest/vitest.config.ts",
     "test:watch": "vitest --watch --config .config/vitest/vitest.config.ts",
-    "test:ui": "vitest --ui --config .config/vitest/vitest.config.ts"
+    "test:ui": "vitest --ui --config .config/vitest/vitest.config.ts",
+    "typecheck": "tsc --project .config/tsc/tsconfig.json --noEmit"
   },
   "engines": {
     "node": ">=24"

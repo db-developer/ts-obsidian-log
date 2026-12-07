@@ -65,9 +65,11 @@ with the environment setup, in the same line, from the project root:
   locally for inspection or local installation; it is not a release)
 - Never run `npm test` without `--run`, and never run `test:watch` or
   `test:ui`: they do not terminate.
-- There is no `typecheck` or `lint` script yet; both are planned in
-  `docs/agents/project-plan.md`. Until they exist, do not invent replacements.
-  A `deploy` script does not apply to this library.
+- Type check: `npm run typecheck` (`tsc` with `.config/tsc/tsconfig.json`,
+  no output files)
+- There is no `lint` script yet; it is planned in
+  `docs/agents/project-plan.md`. Until it exists, do not invent a
+  replacement. A `deploy` script does not apply to this library.
 - Publishing to npm happens only through the GitHub release workflow
   (`.github/workflows/release.yml`), never manually. Never run `npm publish`.
 - The release workflow publishes with the repository secret `NPM_TOKEN`
@@ -86,8 +88,8 @@ with the environment setup, in the same line, from the project root:
   platform-independently as an npm script.
 - If a script does not exist, check the `"scripts"` section of
   `package.json` and tell me; do not invent a replacement.
-- A task is done only when build and tests pass (plus type check and lint,
-  once those scripts exist).
+- A task is done only when type check, build and tests pass (plus lint,
+  once that script exists).
 
 ---
 
@@ -185,8 +187,8 @@ with the environment setup, in the same line, from the project root:
 - Never commit to `main` or `master`.
 - Write commit messages in English, following Conventional Commits
   (`feat: ...`, `fix: ...`, `chore: ...`).
-- One commit per logical change. Do not commit while build or tests (or,
-  once they exist, type check or lint) are failing.
+- One commit per logical change. Do not commit while type check, build or
+  tests (or, once it exists, lint) are failing.
 - Never run `git push --force`, `git reset --hard` or `git clean`.
 
 ---

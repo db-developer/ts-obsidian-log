@@ -116,7 +116,9 @@ Decided by the developer on 2026-12-07:
   - #1 Move coverage reports to `build/coverage`
   - #11 Update CI and release workflows: Node 20 to the current LTS,
     `actions/checkout` v3 to a current version, add a lint step, guard
-    against repeated publishing through `workflow_dispatch`
+    against repeated publishing through `workflow_dispatch`; align the CI
+    steps with `ts-notes-tracking-diagram` (lint, type check, coverage,
+    build)
 - [ ] **M3 Complete the Obsidian mock** (analysis point 11)
   - Feature issue: #4
   - #12 Export `Notice` from the Obsidian mock, so tests no longer mock it
@@ -169,3 +171,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M2 – updated – #13 extended by the `.config/` layout (subfolder per tool)
 - 2026-12-07 – #13 – done – devDependencies updated, `jsdom` added, Prettier removed, `.config/` split into `tsc/`, `vitest/`, `rollup/`, `src/tsconfig.json` added
 - 2026-12-07 – #11 – partly done – workflows run on Node 24 (needed by `jsdom` 31 from #13); action versions, lint step and publish guard are still open
+- 2026-12-07 – #9 – done – `typecheck` script added, `moduleResolution` set to `bundler`, type errors in the tests fixed

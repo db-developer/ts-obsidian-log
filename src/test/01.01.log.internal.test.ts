@@ -14,6 +14,7 @@ vi.mock("obsidian", () => {
 import { fileURLToPath      } from "node:url";
 import   path                 from "node:path";
 import { DEBUG              } from "../lib/types";
+import type { LogSettings  } from "../lib/types";
 import { isEnabled, 
          isLogLevel, 
          getLogLevel, 
@@ -56,7 +57,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     });
 
     test("none must allow nothing", () => {
-      expect(isEnabled("none", "none")).toBe(false);
+      expect(isEnabled("none" as any, "none")).toBe(false);
       expect(isEnabled("error", "none")).toBe(false);
     });
 
@@ -124,11 +125,11 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     });
 
     test("returns 'info' for any input", () => {
-      expect(getLogLevel([])).toBe("info");
+      expect(getLogLevel([] as any)).toBe("info");
     });
 
     test("returns 'info' for empty string input", () => {
-      expect(getLogLevel("")).toBe("info");
+      expect(getLogLevel("" as any)).toBe("info");
     });
   });
 

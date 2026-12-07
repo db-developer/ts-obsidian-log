@@ -9,7 +9,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
 
     vi.mock("obsidian", () => ({
-      Notice: vi.fn(function (message: string) {
+      Notice: vi.fn(function (this: any, message: string) {
         this.messageEl = { addClass: vi.fn() };
       }),
     }));
@@ -36,7 +36,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
     vi.mock("obsidian", () => ({
-      Notice: vi.fn(function (message: string) {
+      Notice: vi.fn(function (this: any, message: string) {
         this.messageEl = { addClass: vi.fn() };
       }),
     }));
@@ -65,7 +65,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
 
     vi.mock("obsidian", () => ({
-      Notice: vi.fn(function (message: string) {
+      Notice: vi.fn(function (this: any, message: string) {
         this.messageEl = { addClass: vi.fn() };
       }),
     }));
@@ -92,7 +92,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
 
     vi.mock("obsidian", () => ({
-      Notice: vi.fn(function (message: string) {
+      Notice: vi.fn(function (this: any, message: string) {
         this.messageEl = { addClass: vi.fn() };
       }),
     }));
@@ -121,7 +121,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
     vi.mock("obsidian", () => ({
-      Notice: vi.fn(function (message: string) {
+      Notice: vi.fn(function (this: any, message: string) {
         this.messageEl = { addClass: vi.fn() };
       }),
     }));
@@ -147,7 +147,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
     vi.mock("obsidian", () => ({
-      Notice: vi.fn(function (message: string) {
+      Notice: vi.fn(function (this: any, message: string) {
         this.messageEl = { addClass: vi.fn() };
       }),
     }));
@@ -173,7 +173,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     const logSpy = vi.spyOn(console, "info").mockImplementation(() => {});
 
     vi.mock("obsidian", () => ({
-      Notice: vi.fn(function (message: string) {
+      Notice: vi.fn(function (this: any, message: string) {
         this.messageEl = { addClass: vi.fn() };
       }),
     }));
