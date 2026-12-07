@@ -105,7 +105,7 @@ Decided by the developer on 2026-12-07:
   - #8 Update `.config/env.ps1`: `push` targets `gitlab` although the only
     remote is `github`; `outdated` calls `grunt`, which is not installed;
     check the Node version
-- [ ] **M2 Tooling** (analysis points 9, 12)
+- [x] **M2 Tooling** (analysis points 9, 12)
   - Feature issue: #3
   - #13 Update devDependencies to the versions used in
     `ts-notes-tracking-diagram`; add the missing `jsdom` (used as the Vitest
@@ -181,3 +181,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – #10 – done – ESLint added like in `ts-notes-tracking-diagram` (`lint` and `lint:fix` scripts); markdownlint stays an external tool; `04.01` uses a typed, top-level `Notice` mock; `invalid<T>()` test helper replaces `as any`
 - 2026-12-07 – #1 – done – coverage reports go to `build/coverage`; `.gitignore` ignores `build/`; Codecov upload path in `ci.yml` updated
 - 2026-12-07 – #11 – done – workflows follow the knowledge-base templates: actions v7, lint and type check steps, release checks tag and npm version, `workflow_dispatch` removed from the release workflow
+- 2026-12-07 – M2 – done – feature issue #3 closed
