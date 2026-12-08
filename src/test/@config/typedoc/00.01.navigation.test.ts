@@ -14,7 +14,7 @@ import {
   LINT_DIRECTIVE, addNavigation, decorate, headingAnchors, isMarkdownPage, load, navigationLine,
 } from "../../../../.config/typedoc/navigation.mjs";
 import type { ApplicationLike, PageLike } from "../../../../.config/typedoc/navigation.mjs";
-import { invalid } from "../../helpers";
+import { defined, invalid } from "../../helpers";
 
 const LINKS = " • [\\[AGENTS\\]](../../AGENTS.md) • [\\[AI\\]](../../AI.md) • [\\[CHANGELOG\\]](../../CHANGELOG.md)"
             + " • [\\[LICENSE\\]](../../LICENSE) • [\\[README\\]](../../README.md) • [\\[ROADMAP\\]](../../ROADMAP.md)";
@@ -147,7 +147,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       const { app, listeners } = fakeApp();
       load(app);
       const page: PageLike = { filename: "docs/API/API.md", contents: "# Title\n\nText\n" };
-      listeners[0].callback(page);
+      defined(listeners[0], "the endPage listener").callback(page);
       expect(page.contents).toBe(decorate("# Title\n\nText\n"));
     });
 
@@ -155,7 +155,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       const { app, listeners } = fakeApp();
       load(app);
       const page: PageLike = { filename: "build/docs/index.html", contents: "<h1>Title</h1>" };
-      listeners[0].callback(page);
+      defined(listeners[0], "the endPage listener").callback(page);
       expect(page.contents).toBe("<h1>Title</h1>");
     });
   });
