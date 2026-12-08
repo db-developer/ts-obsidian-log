@@ -248,6 +248,11 @@ with the environment setup, in the same line, from the project root:
 - Never hardcode, print or log secrets (credentials, API keys, tokens,
   `.env` contents). Do not open `.env` files unless the task requires it.
   If you find a secret in the code, tell me; do not copy it anywhere.
+- Do not describe how security-relevant matters are handled (credentials,
+  tokens, their checks, renewal and scope) in public project files, issues,
+  pull requests or commit messages. This is documented only in the
+  knowledge-base vault (note `4. strict documentation conventions`,
+  "General Principles"); refer to it instead.
 - Never run destructive commands: recursive or forced deletes
   (`Remove-Item -Recurse`, `Remove-Item -Force`, `rm -r`, `rmdir /s`),
   formatting or disk commands. Destructive git commands: see section 7.
