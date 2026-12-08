@@ -4,15 +4,15 @@
   "description": "Unified console logging for obsidian plugins",
   "author": "Dirk Brenckmann <db.developer@gmx.de>",
   "license": "MIT",
-  "main": "index.js",
-  "module": "index.js",
-  "types": "index.d.ts",
+  "main": "dist/lib/index.js",
+  "module": "dist/lib/index.js",
+  "types": "dist/lib/index.d.ts",
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "import": "./index.js",
-      "types": "./index.d.ts"
+      "import": "./dist/lib/index.js",
+      "types": "./dist/lib/index.d.ts"
     }
   },
   "scripts": {
@@ -21,15 +21,15 @@
     "docs:api": "typedoc --options .config/typedoc/typedoc.json",
     "lint": "eslint --config .config/eslint/eslint.config.mjs --max-warnings 0 .",
     "lint:fix": "eslint --config .config/eslint/eslint.config.mjs --fix .",
-    "package": "npm run build && npm pack",
+    "package": "npm run build && npm pack --pack-destination dist",
     "test": "vitest --config .config/vitest/vitest.config.ts",
     "test:watch": "vitest --watch --config .config/vitest/vitest.config.ts",
     "test:ui": "vitest --ui --config .config/vitest/vitest.config.ts",
     "typecheck": "tsc --project .config/tsc/tsconfig.json --noEmit"
   },
   "files": [
-    "index.js",
-    "index.d.ts",
+    "dist/lib/index.js",
+    "dist/lib/index.d.ts",
     "CHANGELOG.md",
     "LICENSE",
     "README.md",

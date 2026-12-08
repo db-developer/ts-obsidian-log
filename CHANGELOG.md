@@ -6,6 +6,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- Build results moved out of the project root: the published code is now
+  `dist/lib/index.js` and `dist/lib/index.d.ts` (`main`, `module`, `types`,
+  `exports` and `files` in `package.json` updated), and `npm run package`
+  writes the `.tgz` to `dist/`. Imports of `ts-obsidian-log` are unchanged.
+
 ## [2.0.0] - 2026-12-07
 
 ### Added

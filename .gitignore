@@ -8,10 +8,6 @@
 # npm
 node_modules
 
-# Don't include the compiled main.js file in the repo.
-# They should be uploaded to GitHub releases instead.
-main.js
-
 # Exclude sourcemaps
 *.map
 
@@ -21,13 +17,11 @@ main.js
 # build (coverage report goes to build/coverage)
 build/
 
-# Built files
-index.js
-index.d.ts
-index.d.ts.map
-log.d.ts
-log.d.ts.map
+# Built library (dist/lib/) and packages (dist/*.tgz)
+dist/
 
 # Obsidian (project root is a vault)
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+# community plugin code is installed by Obsidian, not committed
+.obsidian/plugins/*/main.js
