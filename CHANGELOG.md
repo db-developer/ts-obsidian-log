@@ -32,6 +32,7 @@ All notable changes to this project will be documented in this file.
   - corrections: when the log level is read, the complete `notice()` level
     table, notices without plugin name, the project structure, the API
     badge; the logger is called `logger` throughout.
+- README: Obsidian badge with the minimum Obsidian version (#70).
 
 ### Fixed
 

@@ -250,6 +250,9 @@ Decided by the developer on 2026-12-08, after a senior developer review
   - #63 Remove unneeded devDependencies
   - #64 Notice options from the ROADMAP
   - #65 Child loggers or namespaces
+  - #69 Bug: the inline sourcemap points to sources outside the package
+  - #70 Add the Obsidian badge to the README
+  - #71 Add file and function documentation headers as defined in the knowledge base
 
 ## Open questions
 
@@ -321,3 +324,5 @@ Decided by the developer on 2026-12-08, after a senior developer review
 - 2026-12-08 – #58 – done – TSDoc comments of `src/lib/` revised file by file and after a review of the API documentation by a subagent (rating 11 of 15); TypeDoc: source order, `groupOrder`, HTML anchors, parameter types, version; Rollup banner kept by terser
 - 2026-12-08 – #57 – done – ESLint also lints `.config/`: `.mjs` scripts with the Node.js globals (new devDependency `globals`), `.ts` and `.d.mts` files with `tseslint.configs.recommended` (no type information); no findings beyond the missing globals
 - 2026-12-08 – #59 – done – README: esbuild examples (bundling, `__PLUGIN_NAME__`), section on testing consuming plugins (verified in a consumer project in the scratchpad: without `server.deps.inline` Vitest fails with `Cannot find package 'obsidian'`), corrections from the API review (A13), logger called `logger`; finding: the shipped inline sourcemap points to `../../src/lib/*.ts` outside the package, which Vite reports as a warning in consuming tests
+- 2026-12-08 – M7 – updated – #69 (sourcemap bug), #70 (Obsidian badge) and #71 (documentation headers) added; knowledge base: badge 3 may be jsdoc or TypeDoc, badge 8 only with `obsidian` in `package.json`; Vitest inline libraries, consumer instructions, API doc comments, linting `.config/` recorded; new note `10.7 typedoc (api documentation)`
+- 2026-12-08 – #70 – done – Obsidian badge (`>=1.8.7`) added to the README
