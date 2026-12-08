@@ -290,3 +290,4 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-08 – #44 – done – strict compiler options from the knowledge base enabled in `.config/tsc/tsconfig.json`; `src/lib/` needed no change; test helper `defined<T>()` added for values typed as possibly `undefined`
 - 2026-12-08 – #36 – done – logging methods are getters returning bound console functions; the caller's location is preserved; README and CHANGELOG (`[Unreleased]`, for 2.1.0) updated
 - 2026-12-08 – #37 – done – `docs/design-decisions.md` created: the decisions of 2026-12-08, the getters from #36, and that the file is not part of the npm package; sourcemap behavior checked with Rollup
+- 2026-12-08 – #39 – done – `"types"` is the first condition in `exports`; checked by `src/test/00.50.package.exports.test.ts`; M6 open: #41
