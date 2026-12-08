@@ -37,3 +37,9 @@
 **Context:** Moving the package extraction to `.config/dist/` with tests in `src/test/@config/dist/` (#29).
 **Insight:** The `.gitignore` entry `dist/` matches every folder named `dist` at any depth, so the new script and its tests did not show up in `git status` at all; only a missing `??` line revealed it. ESLint's flat config pattern `dist/**` matches the root folder only, so lint did not notice.
 **For future sessions:** Anchor ignore entries for root folders (`/dist/`, `/build/`), and check `git status` for every new file before committing; `git check-ignore -v <file>` shows which rule hides a file.
+
+### 2026-12-08 – Release: `--target` and npm tarball delay
+
+**Context:** Release 2.0.1 (#31) through the GitHub release workflow, first run of `npm publish ./dist`.
+**Insight:** `gh release create <tag> --target <short SHA>` fails with HTTP 422 ("Release.target_commitish is invalid"); `--target` needs a branch name or the full commit SHA. After publishing, `npm view` showed the new version within a minute, but `npm pack <name>@<version>` returned 404 for about four minutes.
+**For future sessions:** Use `--target master` (or the full SHA). To inspect a published tarball, poll `npm pack` for several minutes before suspecting a failed release.
