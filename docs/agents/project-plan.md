@@ -37,6 +37,8 @@ Decided by the developer on 2026-12-07:
 - Coverage reports move to `build/coverage` (GitHub issue #1).
 - Commit and branch rules are suspended until the project has been updated
   and work on the code begins.
+  Lifted on 2026-12-08 after release 2.0.0: new work follows issue, branch
+  and pull request again (`AGENTS.md` section 7).
 - `docs/analyse.md` is a temporary reminder. It is never committed and is
   dissolved into this plan and into issues.
 - The fixed, staged test order is intentional and stays (knowledge base,
@@ -228,3 +230,5 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – #21 – done – README: error output (console with stack, notice with message) clarified; new section "Styling notices" with class table and `styles.css` example (commit b819dfc)
 - 2026-12-07 – #22 – done – `setSettings(settings)` replaces the settings object, validated like `init()`; `null` and `undefined` give default settings (commit 18f28fe)
 - 2026-12-07 – M5 – done – release commit e7e7922 (version 2.0.0, `engines` removed, CHANGELOG dated); new `NPM_TOKEN` (scoped to this package) set by the developer; GitHub release `2.0.0` published, release workflow published `ts-obsidian-log@2.0.0` to npm (`latest`); feature issue #14 closed
+- 2026-12-08 – Decisions – lifted – commit and branch rules apply again; work goes through issue, branch and pull request
+- 2026-12-08 – #23 – created – mark API stabilization as done in the ROADMAP
