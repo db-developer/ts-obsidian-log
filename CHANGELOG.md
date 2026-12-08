@@ -1,10 +1,22 @@
-<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
+# Changelog
 
 [BOTTOM](#100---2026-01-01) [API](docs/API/API.md) [LICENSE](LICENSE) [ROADMAP](ROADMAP.md) [README](README.md)
 
-# Changelog
-
 All notable changes to this project will be documented in this file.
+
+## [Unreleased] - \<date\>
+
+### Added
+
+- No additions yet
+
+### Changed
+
+- No changes yet
+
+### Fixed
+
+- No fixes yet
 
 ## [2.0.1] - 2026-12-08
 
@@ -110,3 +122,5 @@ All notable changes to this project will be documented in this file.
 - Comprehensive unit test coverage for all public behavior
 
 [TOP](#changelog) [API](docs/API/API.md) [LICENSE](LICENSE) [ROADMAP](ROADMAP.md) [README](README.md)
+
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->

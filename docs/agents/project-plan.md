@@ -249,3 +249,5 @@ Decided by the developer on 2026-12-07:
 - 2026-12-08 – #27 – done – build results moved to `dist/lib/` and `dist/`; `package.json` entry points and `files` updated
 - 2026-12-08 – #29 – done – build into `build/`, extract the package into `dist/` (`npm run dist`, `.config/dist/`, tests in `src/test/@config/dist/`); release workflow publishes `./dist`; root `package.json` is `private`
 - 2026-12-08 – #31 – prepared – release 2.0.1: version raised, `repository`, `homepage` and `bugs` added, CHANGELOG dated
+- 2026-12-08 – #31 – done – release 2.0.1 published through the release workflow (`npm publish ./dist`), npm `latest` = 2.0.1
+- 2026-12-08 – #33 – done – CHANGELOG.md restructured as defined in the knowledge base: heading, navigation line, introduction, `[Unreleased]` section, releases, navigation line, MD024 comment
