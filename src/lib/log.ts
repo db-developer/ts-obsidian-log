@@ -37,6 +37,12 @@ const CONSOLE_FN: Record<ExclusiveLogLevel, (...args: unknown[]) => void> = {
 };
 
 /**
+ * The function the logging getters return for a disabled level: it accepts
+ * any arguments and does nothing.
+ */
+const NOOP: (...data: unknown[]) => void = () => {};
+
+/**
  * Logger class providing structured, level-based logging for plugins or applications.
  *
  * Supports multiple log levels, runtime validation of settings, and
@@ -152,8 +158,47 @@ export class Log {
    * @remarks
    * The constructor is private to enforce the use of the static `init`
    * method for proper initialization and validation.
-   */  
-  private constructor(private readonly pluginname: string, private settings: LogSettings) { }
+   */
+  private constructor(private readonly pluginname: string, private settings: LogSettings) {
+    this.bound = {
+      error: CONSOLE_FN.error.bind(console, pluginname),
+      warn:  CONSOLE_FN.warn.bind(console, pluginname),
+      debug: CONSOLE_FN.debug.bind(console, pluginname),
+      log:   CONSOLE_FN.log.bind(console, pluginname),
+      info:  CONSOLE_FN.info.bind(console, pluginname),
+    };
+  }
+
+  /**
+   * The console functions of {@link CONSOLE_FN}, bound once to `console` and
+   * the plugin name. The logging getters return them, so the caller itself
+   * calls the console function and the developer tools show the caller's
+   * file and line.
+   */
+  private readonly bound: Record<ExclusiveLogLevel, (...args: unknown[]) => void>;
+
+  /**
+   * Returns the bound console function for a level, or {@link NOOP} if the
+   * level is disabled by the current {@link LogSettings.loglevel}.
+   *
+   * Before the first enabled debug function is returned, the one-time debug
+   * warning is shown.
+   *
+   * @param msglvl
+   *   The log level of the requested function.
+   * @returns
+   *   The bound console function, or a function that does nothing.
+   */
+  private consoleFor(msglvl: ExclusiveLogLevel): (...args: unknown[]) => void {
+    if (!isEnabled(msglvl, this.settings.loglevel)) {
+      return NOOP;
+    }
+
+    // One-time warning before the very first debug output
+    Log.debugWarningShown = showDebugWarning(Log.debugWarningShown, msglvl, this.pluginname);
+
+    return this.bound[msglvl];
+  }
 
   /**
    * Replaces the settings object the logger reads its log level from.
@@ -201,9 +246,9 @@ export class Log {
    *   The message arguments to pass to the console method.
    *
    * @remarks
-   * This method should only be called internally by the public logging
-   * methods (`debug`, `log`, `info`, `warn`, `error`) to ensure consistent
-   * behavior and prefixing.
+   * This method is used by {@link Log.notice}. Its console output shows this
+   * line of the library as its source, not the caller's line; the logging
+   * getters (`debug`, `log`, `info`, `warn`, `error`) avoid that.
    *
    * @example
    * this.logger("debug", "Debugging value:", someVariable);
@@ -212,14 +257,7 @@ export class Log {
     msglvl: ExclusiveLogLevel,
     ...args: unknown[]
   ) {
-    if (!isEnabled(msglvl, this.settings.loglevel)) {
-      return;
-    }
-
-    // One-time warning before the very first debug output
-    Log.debugWarningShown = showDebugWarning(Log.debugWarningShown, msglvl, this.pluginname);
-
-    CONSOLE_FN[msglvl](this.pluginname, ...args);
+    this.consoleFor(msglvl)(...args);
   }
 
   /**
@@ -252,87 +290,117 @@ export class Log {
   }  
 
   /**
-   * Logs a debug-level message to the console.
+   * Logs a debug-level message to the console: `logger.debug(...data)`.
    *
    * The message will only be output if the current logger level is
    * "debug", the most verbose setting.
    *
-   * @param data
-   *   One or more values to log. These are forwarded directly to the
-   *   console.debug method, prefixed with the plugin name.
+   * This is a getter. It returns `console.debug`, bound to the plugin name,
+   * so the developer tools show the caller's file and line. If the level is
+   * disabled, it returns a function that does nothing. The level is checked
+   * when `logger.debug` is read, not when the returned function is called:
+   * a stored reference does not follow later changes of the log level.
+   * The one-time debug warning is shown at the first read while debug
+   * output is enabled.
+   *
+   * The returned function takes one or more values to log. They are
+   * forwarded directly to `console.debug`, prefixed with the plugin name.
    *
    * @example
    * logger.debug("Current state:", stateObject);
    */
-  public debug(...data: unknown[]) {
-    this.logger(DEBUG, ...data);
+  public get debug(): (...data: unknown[]) => void {
+    return this.consoleFor(DEBUG);
   }
 
   /**
-   * Logs a general message to the console at the "log" level.
+   * Logs a general message to the console at the "log" level:
+   * `logger.log(...data)`.
    *
    * The message will be output only if the current logger level
    * includes "log" or a more verbose setting ("debug").
    *
-   * @param data
-   *   One or more values to log. These are forwarded directly to the
-   *   console.log method, prefixed with the plugin name.
+   * This is a getter. It returns `console.log`, bound to the plugin name,
+   * so the developer tools show the caller's file and line. If the level is
+   * disabled, it returns a function that does nothing. The level is checked
+   * when `logger.log` is read, not when the returned function is called:
+   * a stored reference does not follow later changes of the log level.
+   *
+   * The returned function takes one or more values to log. They are
+   * forwarded directly to `console.log`, prefixed with the plugin name.
    *
    * @example
    * logger.log("Plugin loaded successfully");
    */
-  public log(...data: unknown[]) {
-    this.logger(LOG, ...data);
+  public get log(): (...data: unknown[]) => void {
+    return this.consoleFor(LOG);
   }
 
   /**
-   * Logs an informational message to the console at the "info" level.
+   * Logs an informational message to the console at the "info" level:
+   * `logger.info(...data)`.
    *
    * The message will be output if the current logger level is "info" or
    * more verbose ("log" or "debug").
    *
-   * @param data
-   *   One or more values to log. These are forwarded directly to the
-   *   console.info method, prefixed with the plugin name.
+   * This is a getter. It returns `console.info`, bound to the plugin name,
+   * so the developer tools show the caller's file and line. If the level is
+   * disabled, it returns a function that does nothing. The level is checked
+   * when `logger.info` is read, not when the returned function is called:
+   * a stored reference does not follow later changes of the log level.
+   *
+   * The returned function takes one or more values to log. They are
+   * forwarded directly to `console.info`, prefixed with the plugin name.
    *
    * @example
    * logger.info("Initialization complete");
    */
-  public info(...data: unknown[]) {
-    this.logger(INFO, ...data);
+  public get info(): (...data: unknown[]) => void {
+    return this.consoleFor(INFO);
   }
-  
+
   /**
-   * Logs a warning message to the console at the "warn" level.
+   * Logs a warning message to the console at the "warn" level:
+   * `logger.warn(...data)`.
    *
    * The message will be output if the current logger level is "warn" or more verbose
    * ("info", "log", or "debug").
    *
-   * @param data
-   *   One or more values to log. These are forwarded directly to the
-   *   console.warn method, prefixed with the plugin name.
+   * This is a getter. It returns `console.warn`, bound to the plugin name,
+   * so the developer tools show the caller's file and line. If the level is
+   * disabled, it returns a function that does nothing. The level is checked
+   * when `logger.warn` is read, not when the returned function is called:
+   * a stored reference does not follow later changes of the log level.
+   *
+   * The returned function takes one or more values to log. They are
+   * forwarded directly to `console.warn`, prefixed with the plugin name.
    *
    * @example
    * logger.warn("Configuration value is deprecated:", deprecatedValue);
    */
-  public warn(...data: unknown[]) {
-    this.logger(WARN, ...data);
+  public get warn(): (...data: unknown[]) => void {
+    return this.consoleFor(WARN);
   }
 
   /**
-   * Logs an error message to the console at the "error" level.
+   * Logs an error message to the console at the "error" level:
+   * `logger.error(error, ...data)`.
    *
    * The message will be output if the current logger level is "error" or more verbose
    * ("warn", "info", "log", or "debug"). The error is logged right after the
    * plugin name, followed by the additional data:
    * `console.error(pluginname, error, ...data)`.
    *
-   * @param error
-   *   The error to log. Accepts any value, so a value caught in a `catch`
-   *   block (type `unknown`) can be passed without a cast. It is passed to
-   *   the console unchanged, including `null` and `undefined`.
-   * @param data
-   *   Optional additional values to include in the log output.
+   * This is a getter. It returns `console.error`, bound to the plugin name,
+   * so the developer tools show the caller's file and line. If the level is
+   * disabled, it returns a function that does nothing. The level is checked
+   * when `logger.error` is read, not when the returned function is called:
+   * a stored reference does not follow later changes of the log level.
+   *
+   * The returned function takes the error to log first. It accepts any
+   * value, so a value caught in a `catch` block (type `unknown`) can be
+   * passed without a cast, and passes it to the console unchanged, including
+   * `null` and `undefined`. Optional additional values follow.
    *
    * @example
    * try {
@@ -341,8 +409,8 @@ export class Log {
    *   logger.error(e, "Failed to execute someFunction");
    * }
    */
-  public error( error: unknown, ...data: unknown[] ) {
-    this.logger(ERROR, error, ...data);
+  public get error(): (error: unknown, ...data: unknown[]) => void {
+    return this.consoleFor(ERROR);
   }
 
   /**

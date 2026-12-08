@@ -12,7 +12,20 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- No changes yet
+- The developer tools show the caller's file and line for console output,
+  not a line of this library. `debug`, `log`, `info`, `warn` and `error`
+  are now getters that return the console function bound to the plugin
+  name, or a function that does nothing if the level is disabled (#36).
+  - Calls stay the same: `log.info("message")`.
+  - The level is checked when the getter is read: a stored reference
+    (`const info = log.info`) does not follow later changes of the log
+    level. A detached reference now works; before, it lost `this`.
+  - The one-time debug warning appears at the first read of an enabled
+    `log.debug`, before the output.
+  - In the type definitions, these members are accessors instead of
+    methods. `vi.spyOn(log, "info")` no longer works; spy on the console
+    functions instead, created before the library is loaded.
+  - Console output of `notice()` still shows a line of this library.
 
 ### Fixed
 

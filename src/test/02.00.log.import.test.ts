@@ -26,14 +26,14 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(typeof Log.init).toBe("function");
   });
 
-  test("Log prototype exposes public logging methods", () => {
-    const proto = Log.prototype;
+  test("Log prototype exposes the logging functions as getters (#36)", () => {
+    for (const name of [ "debug", "log", "info", "warn", "error" ]) {
+      const descriptor = Object.getOwnPropertyDescriptor(Log.prototype, name);
+      expect(typeof descriptor?.get, name).toBe("function");
+    }
+  });
 
-    expect(typeof proto.debug).toBe("function");
-    expect(typeof proto.log).toBe("function");
-    expect(typeof proto.info).toBe("function");
-    expect(typeof proto.warn).toBe("function");
-    expect(typeof proto.error).toBe("function");
-    expect(typeof proto.notice).toBe("function");
+  test("Log prototype exposes notice as a method", () => {
+    expect(typeof Log.prototype.notice).toBe("function");
   });
 });

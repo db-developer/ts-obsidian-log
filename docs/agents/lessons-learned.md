@@ -49,3 +49,9 @@
 **Context:** A code review proposed an `engines` field and keeping the inline sourcemap out of production; both had already been decided against in the project plan.
 **Insight:** Review findings must be checked against the section "Decisions" of `docs/agents/project-plan.md`; otherwise they reopen settled questions.
 **For future sessions:** Before reviewing or rating the project, read the decisions in the project plan and mark findings that touch a decision as such.
+
+### 2026-12-08 – Vitest cannot spy on getters that return functions
+
+**Context:** #36 turned the logging methods into getters. The README first advised `vi.spyOn(log, "info", "get")` without checking it.
+**Insight:** `vi.spyOn(log, "info")` reads the getter without an instance and crashes. `vi.spyOn(log, "info", "get")` works at runtime, but Vitest's types reject it for function-valued properties. Tests spy on `console` before the library is loaded, since it captures the console functions at load time.
+**For future sessions:** Verify every testing advice in the documentation with a test that type-checks before writing it down.

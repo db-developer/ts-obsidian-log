@@ -103,6 +103,13 @@ Decided by the developer on 2026-12-08, after a code review:
   project documentation. Token handling is not published.
 - The `engines` decision above stands; no Node.js version matrix and no
   automated dependency updates (dependency versions follow Obsidian).
+- #36: `debug`, `log`, `info`, `warn` and `error` become getters that
+  return the console function bound to the plugin name (or a function that
+  does nothing), so the developer tools show the caller's location. The
+  console functions are still captured at module load. Released as 2.1.0,
+  not 3.0.0: calls stay the same, and no plugin uses the library yet; the
+  CHANGELOG explains the changed types. Console output of `notice()` keeps
+  showing the library's line.
 
 ## Architecture
 
@@ -281,3 +288,4 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-08 – #40 – done – init tests clear the shared console spies instead of restoring them and raise the log level through the settings object instead of the private field (also in `03.02`); German comments translated
 - 2026-12-08 – #38 – done – `Log.singleton` declared as `Log | undefined`; `Log.init()` declares its return type `Log`
 - 2026-12-08 – #44 – done – strict compiler options from the knowledge base enabled in `.config/tsc/tsconfig.json`; `src/lib/` needed no change; test helper `defined<T>()` added for values typed as possibly `undefined`
+- 2026-12-08 – #36 – done – logging methods are getters returning bound console functions; the caller's location is preserved; README and CHANGELOG (`[Unreleased]`, for 2.1.0) updated

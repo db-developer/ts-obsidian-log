@@ -7,5 +7,6 @@ import "./02.02.log.init.test";
 import "./03.01.log.public-methods.test";
 import "./03.02.log.debug-warning.test";
 import "./03.03.log.set-settings.test";
+import "./03.04.log.console-binding.test";
 import "./04.01.log.notice.test";
 import "./99.00.index.test";
