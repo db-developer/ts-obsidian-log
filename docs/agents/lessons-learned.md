@@ -98,3 +98,8 @@
 **Context:** #63, editing the issue text with `gh issue edit --body $b` in PowerShell.
 **Insight:** The output of `gh issue view ... -q .body` is an array of lines in PowerShell; passed to `--body`, every line becomes an argument, and a line starting with `- ` is read as a flag. The issue stays unchanged.
 **For future sessions:** Write issue and Pull Request texts to a file in the scratchpad (`Set-Content -Encoding utf8NoBOM`) and pass them with `--body-file`.
+
+### 2026-12-08 – Code style: alignment is intended, config commit after formatting
+**Context:** #61 added ESLint style rules (import-x, @stylistic).
+**Insight:** The code is aligned like a table on purpose, not only in import blocks (declarations, case branches, arguments); @stylistic/no-multi-spaces reports all of it, so the rule is not used. A configuration commit that adds lint rules fails lint until the code is formatted.
+**For future sessions:** Never enable rules or formatters that remove alignment (no-multi-spaces, Prettier). Commit the formatting before the rule change, so every commit passes lint.
