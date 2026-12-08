@@ -43,10 +43,9 @@ const BUILD_PREFIX = /^(\.\/)?build\//;
 /**
  * Names the type of a value for error messages.
  *
- * Issue: #29
- *
  * @param   {unknown} value
  * @returns {string}  type name for error messages
+ * @issues #29
  */
 function typeName( value ) {
   return value === null ? "null" : Array.isArray( value ) ? "array" : typeof value;
@@ -55,11 +54,10 @@ function typeName( value ) {
 /**
  * Removes a leading "build/" (or "./build/") from a path.
  *
- * Issue: #29
- *
  * @param   {string} file
  * @returns {string}    the path relative to dist/; other paths unchanged
  * @throws  {TypeError} if file is no string
+ * @issues #29
  */
 export function stripBuild( file ) {
   if ( typeof file !== "string" ) {
@@ -71,10 +69,9 @@ export function stripBuild( file ) {
 /**
  * Makes every path in a value relative to dist/.
  *
- * Issue: #29
- *
  * @param   {unknown} value  a path, a list of paths or an object of paths (exports)
  * @returns {unknown}        the same structure with paths relative to dist/
+ * @issues #29
  */
 function stripPaths( value ) {
   if ( typeof value === "string" ) { return stripBuild( value ); }
@@ -88,11 +85,10 @@ function stripPaths( value ) {
 /**
  * Returns the package.json for dist/. The given object is not changed.
  *
- * Issue: #29
- *
  * @param   {Record<string, unknown>} pkg  the project's package.json
  * @returns {Record<string, unknown>}      without devDependencies, scripts and private, paths relative to dist/
  * @throws  {TypeError}                    if pkg is no object
+ * @issues #29
  */
 export function distManifest( pkg ) {
   if ( pkg === null || typeof pkg !== "object" || Array.isArray( pkg )) {
@@ -110,12 +106,11 @@ export function distManifest( pkg ) {
 /**
  * Turns the "files" entries of the project's package.json into copy jobs.
  *
- * Issue: #29
- *
  * @param   {string[]} files
  * @returns {import("./extract.d.mts").Copy[]} source relative to the project root, target relative to dist/
  * @throws  {TypeError} if files is no array of strings
  * @throws  {Error}     if an entry leaves the project root
+ * @issues #29
  */
 export function distCopies( files ) {
   if ( !Array.isArray( files )) {
@@ -137,11 +132,10 @@ export function distCopies( files ) {
  * path segment of every target in a folder. Files directly in dist/ (and
  * packages built there) are kept.
  *
- * Issue: #29
- *
  * @param   {import("./extract.d.mts").Copy[]} copies
  * @returns {string[]} each folder once, in order of appearance
  * @throws  {TypeError} if copies is no array
+ * @issues #29
  */
 export function cleanTargets( copies ) {
   if ( !Array.isArray( copies )) {
@@ -154,11 +148,10 @@ export function cleanTargets( copies ) {
 /**
  * Extracts the package into <root>/dist/.
  *
- * Issue: #29
- *
  * @param   {string} root  the project root
  * @throws  {TypeError}    if root is no string
  * @throws  {Error}        if a file listed in "files" does not exist
+ * @issues #29
  */
 export function extract( root ) {
   if ( typeof root !== "string" ) {

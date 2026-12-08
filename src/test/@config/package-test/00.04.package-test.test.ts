@@ -32,11 +32,11 @@ import { defined, invalid } from "../../helpers";
 /** The public entry point of the library, three levels above this folder. */
 const INDEX_TS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../lib/index.ts");
 
-// Issues: #56
 /**
  * Returns the names exported by `src/lib/index.ts`.
  *
  * @returns The exported names, types included.
+ * @issues #56
  */
 function publicExports(): string[] {
   const source = fs.readFileSync(INDEX_TS, "utf8");
@@ -46,7 +46,6 @@ function publicExports(): string[] {
     .filter((name) => name.length > 0);
 }
 
-// Issues: #56
 /**
  * Parses a JSON file of the consumer project.
  *
@@ -54,6 +53,7 @@ function publicExports(): string[] {
  * @param name - The name of the JSON file.
  * @returns The parsed content.
  * @throws Error if the file is missing.
+ * @issues #56
  */
 function json(files: Record<string, string>, name: string): unknown {
   return JSON.parse(defined(files[name], name));

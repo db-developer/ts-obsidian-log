@@ -34,12 +34,11 @@ const PACKAGE_ROOT = "../";
  * Turns a source path of the sourcemap of build/lib/index.js into a path
  * that stays inside the package.
  *
- * Issue: #69
- *
  * @param   {string} relativeSourcePath  path relative to build/lib/, as Rollup passes it
  * @returns {string}    the path relative to lib/ in the package, with forward slashes
  * @throws  {TypeError} if relativeSourcePath is no string
  * @throws  {Error}     if the path would leave the package
+ * @issues #69
  */
 export function packageSourcePath( relativeSourcePath ) {
   if ( typeof relativeSourcePath !== "string" ) {

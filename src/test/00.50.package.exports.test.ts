@@ -30,18 +30,17 @@ import fs from "node:fs";
 /** Path of the project's package.json, two levels above this file. */
 const PACKAGE_JSON = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../package.json");
 
-// Issues: #39
 /**
  * Returns true for a plain object (not null, not an array).
  *
  * @param value - The value to check.
  * @returns `true` if `value` is a plain object.
+ * @issues #39
  */
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-// Issues: #39
 /**
  * Collects every condition object in an `exports` value, with its path.
  * An object whose keys start with "." maps subpaths; any other object maps
@@ -50,6 +49,7 @@ function isObject(value: unknown): value is Record<string, unknown> {
  * @param value - An `exports` value or a part of it.
  * @param where - The path of `value` inside `package.json`, for messages.
  * @returns Every condition object with its path.
+ * @issues #39
  */
 function conditionObjects(value: unknown, where: string): { where: string; conditions: Record<string, unknown> }[] {
   if (!isObject(value)) return [];

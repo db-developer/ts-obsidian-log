@@ -30,10 +30,9 @@ import { consumerFiles, consumerSteps, tarballName } from "./package-test.mjs";
 /**
  * Runs a step and throws if it fails.
  *
- * Issue: #56
- *
  * @param {import("./package-test.d.mts").Step} step
  * @param {string} cwd  the directory to run the step in
+ * @issues #56
  */
 function run( step, cwd ) {
   console.log( `\n> package test: ${ step.name }` );

@@ -34,12 +34,12 @@ import { invalid } from "./helpers";
 // notices created by the Log instance loaded in the current test
 let notices: readonly Notice[] = [];
 
-// Issues: #12
 /**
  * Loads a fresh `Log` together with the Obsidian mock it uses, and points
  * `notices` to the notices this `Log` creates.
  *
  * @returns The class `Log` of the freshly loaded module.
+ * @issues #12
  */
 async function loadLog() {
   const { Log }    = await import("../lib/log");
@@ -48,12 +48,12 @@ async function loadLog() {
   return Log;
 }
 
-// Issues: #10
 /**
  * Returns the most recently created notice; fails the test if there is none.
  *
  * @returns The last created notice.
  * @throws Error if no notice was created.
+ * @issues #10
  */
 function lastNotice(): Notice {
   const notice = notices.at(-1);

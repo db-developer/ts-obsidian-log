@@ -33,22 +33,22 @@ const WARNING_TEXT = "Debug output may not be visible";
 let warnSpy:  MockInstance<typeof console.warn>;
 let debugSpy: MockInstance<typeof console.debug>;
 
-// Issues: #17
 /**
  * Loads a fresh `Log` module, so its one-time debug warning is not shown yet.
  *
  * @returns The class `Log` of the freshly loaded module.
+ * @issues #17
  */
 async function loadLog() {
   const { Log } = await import("../lib/log");
   return Log;
 }
 
-// Issues: #17
 /**
  * Returns the calls of `console.warn` that carry the debug warning.
  *
  * @returns The arguments of each such call.
+ * @issues #17
  */
 function debugWarnings() {
   return warnSpy.mock.calls.filter(

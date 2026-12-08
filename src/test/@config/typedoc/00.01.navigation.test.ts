@@ -34,11 +34,11 @@ import { defined, invalid } from "../../helpers";
 const LINKS = " • [\\[AGENTS\\]](../../AGENTS.md) • [\\[AI\\]](../../AI.md) • [\\[CHANGELOG\\]](../../CHANGELOG.md)"
             + " • [\\[LICENSE\\]](../../LICENSE) • [\\[README\\]](../../README.md) • [\\[ROADMAP\\]](../../ROADMAP.md)";
 
-// Issues: #25
 /**
  * Records the listeners the plugin registers (stand-in for the TypeDoc application).
  *
  * @returns The stand-in application and the list of registered listeners.
+ * @issues #25
  */
 function fakeApp() {
   const listeners: { event: string; callback: (page: PageLike) => void }[] = [];

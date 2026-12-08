@@ -30,11 +30,11 @@ import { invalid } from "./helpers";
 let debugSpy: MockInstance<typeof console.debug>;
 let infoSpy:  MockInstance<typeof console.info>;
 
-// Issues: #22
 /**
  * Loads a fresh `Log` module, so `init()` creates a new singleton.
  *
  * @returns The class `Log` of the freshly loaded module.
+ * @issues #22
  */
 async function loadLog() {
   const { Log } = await import("../lib/log");

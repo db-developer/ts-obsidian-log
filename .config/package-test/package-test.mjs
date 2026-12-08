@@ -27,10 +27,9 @@
 /**
  * Names the type of a value for error messages.
  *
- * Issue: #56
- *
  * @param   {unknown} value
  * @returns {string}  type name for error messages
+ * @issues #56
  */
 function typeName( value ) {
   return value === null ? "null" : typeof value;
@@ -39,12 +38,11 @@ function typeName( value ) {
 /**
  * Checks that a parameter is a string.
  *
- * Issue: #56
- *
  * @param  {string}  fn     name of the checking function
  * @param  {string}  name   name of the parameter
  * @param  {unknown} value
  * @throws {TypeError}      if value is no string
+ * @issues #56
  */
 function requireString( fn, name, value ) {
   if ( typeof value !== "string" ) {
@@ -55,12 +53,11 @@ function requireString( fn, name, value ) {
 /**
  * Returns the file name "npm pack" gives the package.
  *
- * Issue: #56
- *
  * @param   {string} name     the package name, e.g. "ts-obsidian-log" or "@scope/example"
  * @param   {string} version  the package version
  * @returns {string}          e.g. "ts-obsidian-log-2.1.0.tgz", "scope-example-1.0.0.tgz"
  * @throws  {TypeError}       if name or version is no string
+ * @issues #56
  */
 export function tarballName( name, version ) {
   requireString( "tarballName", "name", name );
@@ -181,10 +178,9 @@ const SMOKE_MJS = [
 /**
  * Returns the tsconfig of the consumer project for one moduleResolution.
  *
- * Issue: #56
- *
  * @param   {"bundler" | "node16"} resolution  the moduleResolution to check with
  * @returns {string}                           tsconfig.<resolution>.json
+ * @issues #56
  */
 function tsconfig( resolution ) {
   return JSON.stringify({
@@ -203,11 +199,10 @@ function tsconfig( resolution ) {
 /**
  * Returns the files of the consumer project.
  *
- * Issue: #56
- *
  * @param   {string} tarball  path of the .tgz to install
  * @returns {Record<string, string>} file name (relative to the consumer project) → content
  * @throws  {TypeError}       if tarball is no string
+ * @issues #56
  */
 export function consumerFiles( tarball ) {
   requireString( "consumerFiles", "tarball", tarball );
@@ -233,13 +228,12 @@ export function consumerFiles( tarball ) {
  * Returns the steps of the package test, run in the consumer project. Every
  * step runs node, so no shell is needed.
  *
- * Issue: #56
- *
  * @param   {string} node    path of the node executable
  * @param   {string} npmCli  path of the npm CLI script (npm-cli.js)
  * @param   {string} tsc     path of the TypeScript compiler script (typescript/bin/tsc)
  * @returns {import("./package-test.d.mts").Step[]}
  * @throws  {TypeError}      if a parameter is no string
+ * @issues #56
  */
 export function consumerSteps( node, npmCli, tsc ) {
   requireString( "consumerSteps", "node", node );

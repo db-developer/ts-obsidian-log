@@ -36,22 +36,22 @@ let debugSpy: MockInstance<typeof console.debug>;
 let infoSpy:  MockInstance<typeof console.info>;
 let errorSpy: MockInstance<typeof console.error>;
 
-// Issues: #36
 /**
  * Loads a fresh `Log` module; it captures the console spies created before.
  *
  * @returns The class `Log` of the freshly loaded module.
+ * @issues #36
  */
 async function loadLog() {
   const { Log } = await import("../lib/log");
   return Log;
 }
 
-// Issues: #36
 /**
  * Returns the calls of `console.warn` that carry the debug warning.
  *
  * @returns The arguments of each such call.
+ * @issues #36
  */
 function debugWarnings() {
   return warnSpy.mock.calls.filter(

@@ -30,11 +30,11 @@ import os from "node:os";
 import { cleanTargets, distCopies, distManifest, extract, stripBuild } from "../../../../.config/dist/extract.mjs";
 import { invalid } from "../../helpers";
 
-// Issues: #29
 /**
  * Returns a package.json as in the project root: paths point to build/.
  *
  * @returns A new manifest object on every call.
+ * @issues #29
  */
 function projectManifest(): Record<string, unknown> {
   return {
@@ -53,13 +53,13 @@ function projectManifest(): Record<string, unknown> {
   };
 }
 
-// Issues: #29
 /**
  * Writes a file below root, creating its folders.
  *
  * @param root - The root folder.
  * @param file - The path of the file, relative to `root`.
  * @param contents - The text to write.
+ * @issues #29
  */
 function write(root: string, file: string, contents: string): void {
   fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });

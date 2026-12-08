@@ -23,11 +23,11 @@ import type { Mock } from "vitest";
 
 /** Mock of the Obsidian `Plugin`. */
 export class Plugin {
-  // Issues: none (initial implementation)
   /**
    * Stand-in for `Plugin.loadData()`: there is no stored plugin data.
    *
    * @returns A promise that resolves to `null`.
+   * @issues none (initial implementation)
    */
   async loadData(): Promise<any> {
     return null;
@@ -43,7 +43,7 @@ export class Plugin {
  * (`await import("./__mocks__/obsidian")`) to get the fresh `instances` list
  * of the newly loaded `Log`.
  *
- * Issue: #12 (export Notice from the Obsidian mock)
+ * @issues #12
  */
 export class Notice {
   static readonly instances: Notice[] = [];
@@ -51,11 +51,11 @@ export class Notice {
   readonly message:   string;
   readonly messageEl: { addClass: Mock<(cls: string) => void> } = { addClass: vi.fn() };
 
-  // Issues: #12
   /**
    * Creates the notice and records it in {@link Notice.instances}.
    *
    * @param message - The text the notice shows.
+   * @issues #12
    */
   constructor(message: string) {
     this.message = message;

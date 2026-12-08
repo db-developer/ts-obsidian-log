@@ -115,7 +115,6 @@ export class Log {
    */
   private static debugWarningShown = false;
 
-  // Issues: initial implementation, #38
   /**
    * Creates or returns the singleton {@link Log} instance.
    *
@@ -145,6 +144,7 @@ export class Log {
    * console.assert(logger === sameLogger); // true
    *
    * @since 1.0.0
+   * @issues initial implementation, #38
    */
   public static init(pluginname?: string, settings?: LogSettings): Log {
     if (! Log.singleton) {
@@ -154,7 +154,6 @@ export class Log {
     return Log.singleton;
   }
 
-  // Issues: initial implementation, #36
   /**
    * Creates the instance; called only by {@link Log.init}, which resolves
    * and validates the arguments. Binds the console functions once to the
@@ -167,6 +166,8 @@ export class Log {
    *   The plugin name, prefixed to all output.
    * @param settings
    *   The validated settings object.
+   *
+   * @issues initial implementation, #36
    */
   private constructor(private readonly pluginname: string, private settings: LogSettings) {
     this.bound = {
@@ -186,7 +187,6 @@ export class Log {
    */
   private readonly bound: Record<ExclusiveLogLevel, (...args: unknown[]) => void>;
 
-  // Issues: #36
   /**
    * Returns the bound console function for a level, or {@link NOOP} if the
    * level is disabled by the current {@link LogSettings.loglevel}.
@@ -198,6 +198,8 @@ export class Log {
    *   The log level of the requested function.
    * @returns
    *   The bound console function, or a function that does nothing.
+   *
+   * @issues #36
    */
   private consoleFor(msglvl: ExclusiveLogLevel): (...args: unknown[]) => void {
     if (!isEnabled(msglvl, this.settings.loglevel)) {
@@ -210,7 +212,6 @@ export class Log {
     return this.bound[msglvl];
   }
 
-  // Issues: #22
   /**
    * Replaces the settings object the logger reads its log level from.
    *
@@ -236,6 +237,8 @@ export class Log {
    * @param settings
    *   The new settings object.
    *
+   * @issues #22
+   *
    * @example
    * async loadSettings() {
    *   const data = await this.loadData();
@@ -251,7 +254,6 @@ export class Log {
     this.settings = resolveSettings(settings);
   }
 
-  // Issues: initial implementation, #36
   /**
    * Logs a message at the given level, if the level is enabled. Used by
    * {@link Log.notice}.
@@ -265,6 +267,8 @@ export class Log {
    * Its console output shows this line of the library as its source, not
    * the caller's line; the logging getters (`debug`, `log`, `info`, `warn`,
    * `error`) avoid that.
+   *
+   * @issues initial implementation, #36
    */
   private logger(
     msglvl: ExclusiveLogLevel,
@@ -273,7 +277,6 @@ export class Log {
     this.consoleFor(msglvl)(...args);
   }
 
-  // Issues: none (initial implementation)
   /**
    * Shows a Notice with the CSS class of the level: `notice-error`,
    * `notice-warn`, `notice-info` or `notice-success`; `"log"` adds no
@@ -282,6 +285,7 @@ export class Log {
    *
    * @param message - The message text to display.
    * @param level - The level that selects the CSS class.
+   * @issues none (initial implementation)
    */
   private note(message: string, level: ExclusiveLogLevel | "success") {
     const n = new Notice(message);
@@ -301,7 +305,6 @@ export class Log {
     if (cssClass) n.messageEl.addClass(cssClass);
   }  
 
-  // Issues: initial implementation, #36 (getter)
   /**
    * Logs a debug message: `logger.debug(...data)`.
    *
@@ -321,12 +324,12 @@ export class Log {
    * logger.debug("Current state:", stateObject);
    *
    * @since 1.0.0
+   * @issues initial implementation, #36 (getter)
    */
   public get debug(): (...data: unknown[]) => void {
     return this.consoleFor(DEBUG);
   }
 
-  // Issues: initial implementation, #36 (getter)
   /**
    * Logs a general message: `logger.log(...data)`.
    *
@@ -342,12 +345,12 @@ export class Log {
    * logger.log("Plugin loaded successfully");
    *
    * @since 1.0.0
+   * @issues initial implementation, #36 (getter)
    */
   public get log(): (...data: unknown[]) => void {
     return this.consoleFor(LOG);
   }
 
-  // Issues: initial implementation, #36 (getter)
   /**
    * Logs an informational message: `logger.info(...data)`.
    *
@@ -363,12 +366,12 @@ export class Log {
    * logger.info("Initialization complete");
    *
    * @since 1.0.0
+   * @issues initial implementation, #36 (getter)
    */
   public get info(): (...data: unknown[]) => void {
     return this.consoleFor(INFO);
   }
 
-  // Issues: initial implementation, #36 (getter)
   /**
    * Logs a warning: `logger.warn(...data)`.
    *
@@ -384,12 +387,12 @@ export class Log {
    * logger.warn("Configuration value is deprecated:", deprecatedValue);
    *
    * @since 1.0.0
+   * @issues initial implementation, #36 (getter)
    */
   public get warn(): (...data: unknown[]) => void {
     return this.consoleFor(WARN);
   }
 
-  // Issues: initial implementation, #20, #36 (getter)
   /**
    * Logs an error: `logger.error(error, ...data)`.
    *
@@ -414,12 +417,12 @@ export class Log {
    * }
    *
    * @since 1.0.0
+   * @issues initial implementation, #20, #36 (getter)
    */
   public get error(): (error: unknown, ...data: unknown[]) => void {
     return this.consoleFor(ERROR);
   }
 
-  // Issues: initial implementation, #18, #20
   /**
    * Shows an Obsidian Notice and logs the message to the console.
    *
@@ -464,9 +467,9 @@ export class Log {
    *   line of this library as its source, not the caller's line.
    *
    * @since 1.0.0
+   * @issues initial implementation, #18, #20
    */
   public notice(message: string, level?: NoticeLevel): void;
-  // Issues: #20
   /**
    * Shows an error Notice for a value caught in a `catch` block and logs it
    * to the console.
@@ -490,6 +493,7 @@ export class Log {
    *   value: logged as `"error"`, shown as an error Notice.
    *
    * @since 2.0.0
+   * @issues #20
    */
   public notice(message: string, error: unknown): void;
   public notice(message: string, level?: unknown): void {

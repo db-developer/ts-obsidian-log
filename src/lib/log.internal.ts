@@ -45,7 +45,6 @@ import { DEBUG,
  */
 declare const __PLUGIN_NAME__: string | undefined;
 
-// Issues: none (initial implementation)
 /**
  * Resolves the effective plugin name used for logging and diagnostics.
  *
@@ -60,6 +59,8 @@ declare const __PLUGIN_NAME__: string | undefined;
  *
  * @returns
  *   The resolved plugin name.
+ *
+ * @issues none (initial implementation)
  */
 export function resolvePluginName(pluginname?: string): string {
   if (pluginname) return pluginname;
@@ -91,7 +92,6 @@ const LOG_LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
   [LogLevels.DEBUG]: 50,
 };
 
-// Issues: initial implementation, #15
 /**
  * Determines whether a message with a given log level should be logged
  * based on the currently configured logger level.
@@ -109,13 +109,14 @@ const LOG_LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
  * @example
  * isEnabled("info", "debug"); // true
  * isEnabled("debug", "info"); // false
+ *
+ * @issues initial implementation, #15
  */
 export function isEnabled( msglvl: ExclusiveLogLevel, setlvl: LogLevel): boolean {
   if (setlvl === NONE) return false;
   else return LOG_LEVEL_ORDER[msglvl] <= LOG_LEVEL_ORDER[setlvl];
 }
 
-// Issues: none (initial implementation)
 /**
  * Runtime type guard to check whether a value is a valid {@link LogLevel}.
  *
@@ -133,6 +134,8 @@ export function isEnabled( msglvl: ExclusiveLogLevel, setlvl: LogLevel): boolean
  * @example
  * isLogLevel("debug"); // true
  * isLogLevel("verbose"); // false
+ *
+ * @issues none (initial implementation)
  */
 export function isLogLevel(value: unknown): value is LogLevel {
   return typeof value === "string" && LOG_LEVEL_SET.has(value);
@@ -149,7 +152,6 @@ const NOTICE_LEVEL_SET: ReadonlySet<string> = new Set<string>([
   SUCCESS,
 ]);
 
-// Issues: #20
 /**
  * Runtime type guard to check whether a value is a valid {@link NoticeLevel}.
  *
@@ -157,12 +159,13 @@ const NOTICE_LEVEL_SET: ReadonlySet<string> = new Set<string>([
  *   The value to check.
  * @returns
  *   `true` if the value is one of the notice level strings, `false` otherwise.
+ *
+ * @issues #20
  */
 function isNoticeLevel(value: unknown): value is NoticeLevel {
   return typeof value === "string" && NOTICE_LEVEL_SET.has(value);
 }
 
-// Issues: initial implementation, #20
 /**
  * Maps the second argument of {@link Log.notice} to the log level of its
  * console output. Whether a Notice is shown is decided by `notice()`.
@@ -182,6 +185,7 @@ function isNoticeLevel(value: unknown): value is NoticeLevel {
  * @param level - The second argument of `notice()`: a notice level, no
  *   level, or a caught error value.
  * @returns The log level of the console output.
+ * @issues initial implementation, #20
  */
 export function getLogLevel(level?: unknown): ExclusiveLogLevel {
   if (level === undefined || level === null) {
@@ -196,7 +200,6 @@ export function getLogLevel(level?: unknown): ExclusiveLogLevel {
   else return level; // error, warn, info or log
 }
 
-// Issues: #20
 /**
  * Describes a caught error value as text for a Notice.
  *
@@ -210,6 +213,8 @@ export function getLogLevel(level?: unknown): ExclusiveLogLevel {
  *   The caught error value.
  * @returns
  *   A text describing the value.
+ *
+ * @issues #20
  */
 export function describeError(value: unknown): string {
   if (value instanceof Error) return value.toString();
@@ -217,7 +222,6 @@ export function describeError(value: unknown): string {
   return String(value);
 }
 
-// Issues: none (initial implementation)
 /**
  * Resolves and normalizes logger settings.
  *
@@ -233,6 +237,8 @@ export function describeError(value: unknown): string {
  *   Optional logger settings provided by the caller.
  * @returns
  *   A valid {@link LogSettings} object: the given one or a new default.
+ *
+ * @issues none (initial implementation)
  */
 export function resolveSettings(settings?: LogSettings): LogSettings {
   if (!settings) {
@@ -256,7 +262,6 @@ export function resolveSettings(settings?: LogSettings): LogSettings {
  */
 const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are set to 'Verbose'." as const;
 
-// Issues: initial implementation, #17
 /**
  * Conditionally displays a one-time debug warning to the console.
  *
@@ -282,6 +287,8 @@ const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are
  * let debugWarningShown = false;
  * debugWarningShown = showDebugWarning(debugWarningShown, DEBUG, "MyPlugin");
  * // warning printed, debugWarningShown is now true
+ *
+ * @issues initial implementation, #17
  */
 export function showDebugWarning(shown: boolean, msglvl: LogLevel, pluginname: string): boolean {
   if (shown) return shown;

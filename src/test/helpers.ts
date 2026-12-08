@@ -18,7 +18,6 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-// Issues: #10
 /**
  * Returns `value` typed as `T`, so a test can pass a deliberately invalid
  * value (wrong type, unknown level, `null`, ...) to a typed parameter
@@ -26,13 +25,13 @@
  *
  * @param value - The invalid value to pass on.
  * @returns The same value, typed as the parameter type `T` expected at the call site.
+ * @issues #10
  */
 export function invalid<T>(value: unknown): T {
   // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- tests pass invalid input on purpose
   return value as T;
 }
 
-// Issues: #44
 /**
  * Returns `value` if it is defined and throws otherwise, so a test can use a
  * value that the compiler types as possibly `undefined` (for example an
@@ -44,6 +43,7 @@ export function invalid<T>(value: unknown): T {
  * @param what - Describes the value for the error message, e.g. "the first listener".
  * @returns The same value, typed without `undefined`.
  * @throws Error if `value` is `undefined`.
+ * @issues #44
  */
 export function defined<T>(value: T | undefined, what: string): T {
   if (value === undefined) throw new Error(`expected ${what} to be defined`);
