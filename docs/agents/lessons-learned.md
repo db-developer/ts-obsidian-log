@@ -43,3 +43,9 @@
 **Context:** Release 2.0.1 (#31) through the GitHub release workflow, first run of `npm publish ./dist`.
 **Insight:** `gh release create <tag> --target <short SHA>` fails with HTTP 422 ("Release.target_commitish is invalid"); `--target` needs a branch name or the full commit SHA. After publishing, `npm view` showed the new version within a minute, but `npm pack <name>@<version>` returned 404 for about four minutes.
 **For future sessions:** Use `--target master` (or the full SHA). To inspect a published tarball, poll `npm pack` for several minutes before suspecting a failed release.
+
+### 2026-12-08 – Read the decisions before a review
+
+**Context:** A code review proposed an `engines` field and keeping the inline sourcemap out of production; both had already been decided against in the project plan.
+**Insight:** Review findings must be checked against the section "Decisions" of `docs/agents/project-plan.md`; otherwise they reopen settled questions.
+**For future sessions:** Before reviewing or rating the project, read the decisions in the project plan and mark findings that touch a decision as such.
