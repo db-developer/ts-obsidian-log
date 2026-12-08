@@ -164,6 +164,25 @@ arguments go to the console unchanged. The README section "What This
 Package Is Not" and the ROADMAP's non-goals say so; plugins that need more
 use a logging framework.
 
+## Code style is checked by ESLint, not formatted by Prettier
+
+**Context:** The code style was inconsistent and not checked (#61). The
+code is aligned like a table on purpose: import blocks, declarations,
+`case` branches and arguments, so it can be read at a glance. Imports
+follow a fixed order: platform modules, then third-party libraries, then
+the project.
+
+**Decision:** No formatter is used: Prettier removes the alignment.
+ESLint checks the style instead: `import-x/order` the order of imports,
+`@stylistic` rules semicolons, double quotes, trailing whitespace and
+spaces after unary operators. No rule forbids multiple spaces, because they
+align the code. The alignment itself is not checked by any rule.
+
+**Consequences:** `npm run lint` reports style errors, and
+`npm run lint:fix` fixes them; the alignment is kept by hand. The
+conventions apply to all projects and are described in the knowledge-base
+vault.
+
 ## This file is not part of the npm package
 
 **Context:** These decisions explain the code to reviewers of the
