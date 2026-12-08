@@ -55,3 +55,9 @@
 **Context:** #36 turned the logging methods into getters. The README first advised `vi.spyOn(log, "info", "get")` without checking it.
 **Insight:** `vi.spyOn(log, "info")` reads the getter without an instance and crashes. `vi.spyOn(log, "info", "get")` works at runtime, but Vitest's types reject it for function-valued properties. Tests spy on `console` before the library is loaded, since it captures the console functions at load time.
 **For future sessions:** Verify every testing advice in the documentation with a test that type-checks before writing it down.
+
+### 2026-12-08 – Release: npm view can also lag behind
+
+**Context:** Release 2.1.0 (#52). The release workflow had published the package.
+**Insight:** Unlike for 2.0.1, `npm view ts-obsidian-log@2.1.0` also returned 404 right after the workflow finished, and `dist-tags` still showed the old version; `npm pack` succeeded after about two and a half minutes, then `npm view` showed 2.1.0 as `latest`.
+**For future sessions:** After a release, poll `npm pack` (and `npm view`) for several minutes; a 404 or an old `latest` right after a green release workflow is not yet a failure. The log line `+ <name>@<version>` of the step "Publish to npm" confirms the upload.
