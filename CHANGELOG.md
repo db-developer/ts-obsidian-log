@@ -6,7 +6,17 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.0.1] - 2026-12-08
+
+### Added
+
+- The package ships the HTML API documentation in `docs/`. It is not part
+  of the package's interface; its paths may change in any release (#29).
+- The repository contains the API documentation as Markdown in
+  `docs/API/API.md`, generated from the code comments with TypeDoc
+  (`npm run docs:api`) (#25).
+- `repository`, `homepage` and `bugs` in `package.json`, so npm links the
+  repository (#31).
 
 ### Changed
 
@@ -15,7 +25,8 @@ All notable changes to this project will be documented in this file.
   `lib/index.js`, `lib/index.d.ts`, the HTML API documentation in `docs/`
   (shipped, but not part of the package's interface) and a `package.json`
   without `devDependencies` and `scripts`. Imports of `ts-obsidian-log` are
-  unchanged.
+  unchanged (#27, #29).
+- Revised TSDoc comments in the type declarations (#25).
 
 ## [2.0.0] - 2026-12-07
 
@@ -98,4 +109,4 @@ All notable changes to this project will be documented in this file.
 - Designed for Rollup-based integration into Obsidian plugins
 - Comprehensive unit test coverage for all public behavior
 
-[TOP](#changelog) [LICENSE](LICENSE) [ROADMAP](ROADMAP.md) [README](README.md)
+[TOP](#changelog) [API](docs/API/API.md) [LICENSE](LICENSE) [ROADMAP](ROADMAP.md) [README](README.md)

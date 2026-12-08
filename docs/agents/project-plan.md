@@ -248,3 +248,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-08 – #25 – done – TypeDoc generates `docs/API/API.md` and `build/docs/` (`npm run docs:api`); navigation plugin in `.config/typedoc/`, tests in `src/test/@config/typedoc/` (Pull Request #26)
 - 2026-12-08 – #27 – done – build results moved to `dist/lib/` and `dist/`; `package.json` entry points and `files` updated
 - 2026-12-08 – #29 – done – build into `build/`, extract the package into `dist/` (`npm run dist`, `.config/dist/`, tests in `src/test/@config/dist/`); release workflow publishes `./dist`; root `package.json` is `private`
+- 2026-12-08 – #31 – prepared – release 2.0.1: version raised, `repository`, `homepage` and `bugs` added, CHANGELOG dated
