@@ -293,3 +293,4 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-08 – #39 – done – `"types"` is the first condition in `exports`; checked by `src/test/00.50.package.exports.test.ts`; M6 open: #41
 - 2026-12-08 – #41 – done – both workflows install with `npm ci`; knowledge-base notes 10.6, 10.6.01 and 10.6.02 updated
 - 2026-12-08 – M6 – done – all stories merged (#36–#41, #44)
+- 2026-12-08 – #52 – prepared – release 2.1.0: version raised, CHANGELOG dated, new `[Unreleased]` section
