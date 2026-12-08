@@ -5,7 +5,7 @@ const projectRoot = path.resolve(import.meta.dirname, "../..");
 
 export default defineConfig({
   test: {
-    environment: "jsdom",
+    environment: "node", // no DOM needed: the Obsidian API is mocked
     globals: true,
 
     // project root: two levels above .config/vitest

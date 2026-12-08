@@ -17,6 +17,10 @@ All notable changes to this project will be documented in this file.
   non-goals (#65).
 - ROADMAP: the per-call opt-out for notices is rejected; a call without a
   notice is a logging call (#64).
+- Removed unneeded devDependencies `@rollup/plugin-commonjs`,
+  `@rollup/plugin-node-resolve`, `@vitest/ui` (with the script `test:ui`)
+  and `jsdom`; the tests run in the `node` environment. The package is
+  unchanged (#63).
 - `index.js` starts with a banner: package name, version, license and
   repository URL (#58).
 - Revised TSDoc comments and API documentation (#58):
