@@ -24,11 +24,15 @@
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { fileURLToPath } from "node:url";
-import path from "node:path";
-import fs from "node:fs";
-import os from "node:os";
-import { cleanTargets, distCopies, distManifest, extract, stripBuild } from "../../../../.config/dist/extract.mjs";
-import { invalid } from "../../helpers";
+import   path            from "node:path";
+import   fs              from "node:fs";
+import   os              from "node:os";
+import { cleanTargets,
+         distCopies,
+         distManifest,
+         extract,
+         stripBuild    } from "../../../../.config/dist/extract.mjs";
+import { invalid       } from "../../helpers";
 
 /**
  * Returns a package.json as in the project root: paths point to build/.

@@ -3,10 +3,10 @@
 // 2. the type declarations build/lib/index.d.ts (rollup-plugin-dts)
 // obsidian is a peer dependency: both entries keep it external, it is never
 // bundled.
-import   typescript    from "@rollup/plugin-typescript";
-import   terser        from "@rollup/plugin-terser";
-import   dts           from "rollup-plugin-dts";
-import { readFileSync } from "node:fs";
+import { readFileSync      } from "node:fs";
+import   typescript          from "@rollup/plugin-typescript";
+import   terser              from "@rollup/plugin-terser";
+import   dts                 from "rollup-plugin-dts";
 import { packageSourcePath } from "./sourcemap.mjs";
 
 const isProd = ( process.env.BUILD === "production" );
@@ -52,9 +52,9 @@ export default [
   },
   {
     input: "src/lib/index.ts",
-    output: { 
-      file: "build/lib/index.d.ts", 
-      format: "es" 
+    output: {
+      file: "build/lib/index.d.ts",
+      format: "es"
     },
     plugins: [dts()],
     external: ["obsidian"]

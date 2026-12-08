@@ -23,13 +23,19 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath } from "node:url";
-import path from "node:path";
-import {
-  LINT_DIRECTIVE, addNavigation, decorate, headingAnchors, isMarkdownPage, load, navigationLine,
-} from "../../../../.config/typedoc/navigation.mjs";
-import type { ApplicationLike, PageLike } from "../../../../.config/typedoc/navigation.mjs";
-import { defined, invalid } from "../../helpers";
+import { fileURLToPath  } from "node:url";
+import   path             from "node:path";
+import { LINT_DIRECTIVE,
+         addNavigation,
+         decorate,
+         headingAnchors,
+         isMarkdownPage,
+         load,
+         navigationLine } from "../../../../.config/typedoc/navigation.mjs";
+import type { ApplicationLike,
+              PageLike  } from "../../../../.config/typedoc/navigation.mjs";
+import { defined,
+         invalid        } from "../../helpers";
 
 const LINKS = " • [\\[AGENTS\\]](../../AGENTS.md) • [\\[AI\\]](../../AI.md) • [\\[CHANGELOG\\]](../../CHANGELOG.md)"
             + " • [\\[LICENSE\\]](../../LICENSE) • [\\[README\\]](../../README.md) • [\\[ROADMAP\\]](../../ROADMAP.md)";

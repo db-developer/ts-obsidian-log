@@ -24,8 +24,8 @@
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { fileURLToPath } from "node:url";
-import path from "node:path";
-import fs from "node:fs";
+import   path            from "node:path";
+import   fs              from "node:fs";
 
 /** Path of the project's package.json, two levels above this file. */
 const PACKAGE_JSON = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../package.json");

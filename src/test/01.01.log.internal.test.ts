@@ -32,18 +32,18 @@
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 // imports
-import { fileURLToPath      } from "node:url";
-import   path                 from "node:path";
-import { DEBUG              } from "../lib/types";
-import type { LogSettings  } from "../lib/types";
-import { invalid            } from "./helpers";
+import { fileURLToPath    } from "node:url";
+import   path               from "node:path";
+import { DEBUG            } from "../lib/types";
+import type { LogSettings } from "../lib/types";
+import { invalid          } from "./helpers";
 import { describeError,
          isEnabled,
          isLogLevel,
          getLogLevel,
          resolvePluginName,
          resolveSettings,
-         showDebugWarning   } from "../lib/log.internal";
+         showDebugWarning } from "../lib/log.internal";
 
 describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
 

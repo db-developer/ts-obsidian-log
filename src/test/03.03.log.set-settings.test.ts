@@ -21,11 +21,11 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath } from "node:url";
-import path from "node:path";
+import { fileURLToPath     } from "node:url";
+import   path                from "node:path";
 import type { MockInstance } from "vitest";
-import type { LogSettings } from "../lib/types";
-import { invalid } from "./helpers";
+import type { LogSettings  } from "../lib/types";
+import { invalid           } from "./helpers";
 
 let debugSpy: MockInstance<typeof console.debug>;
 let infoSpy:  MockInstance<typeof console.info>;

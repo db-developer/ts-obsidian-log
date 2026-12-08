@@ -22,8 +22,8 @@
  */
 // imports
 import { fileURLToPath } from "node:url";
-import path from "node:path";
-import { Log } from "../lib/log";
+import   path            from "node:path";
+import { Log           } from "../lib/log";
 
 /**
  * Purpose of this test suite:

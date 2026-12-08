@@ -21,6 +21,11 @@ All notable changes to this project will be documented in this file.
   `@rollup/plugin-node-resolve`, `@vitest/ui` (with the script `test:ui`)
   and `jsdom`; the tests run in the `node` environment. The package is
   unchanged (#63).
+- ESLint checks the code style: the order of imports (platform, third-party
+  libraries, project), semicolons, double quotes, trailing whitespace and
+  spaces after unary operators. `eslint-config-prettier` is replaced by
+  `eslint-plugin-import-x` and `@stylistic/eslint-plugin`; the code is
+  reformatted without content changes. The package is unchanged (#61).
 - `index.js` starts with a banner: package name, version, license and
   repository URL (#58).
 - Revised TSDoc comments and API documentation (#58):

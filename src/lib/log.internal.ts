@@ -33,7 +33,7 @@ import { DEBUG,
          LogLevel,
          LogLevels,
          LogSettings,
-         NoticeLevel        } from "./types"
+         NoticeLevel } from "./types";
 
 /**
  * Plugin name injected at build time.
