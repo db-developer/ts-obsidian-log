@@ -2,6 +2,7 @@
 import "./@config/typedoc/00.01.navigation.test";
 import "./@config/dist/00.02.extract.test";
 import "./@config/rollup/00.03.sourcemap.test";
+import "./@config/package-test/00.04.package-test.test";
 import "./00.50.package.exports.test";
 import "./01.01.log.internal.test";
 import "./02.00.log.import.test";
