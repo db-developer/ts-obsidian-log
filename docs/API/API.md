@@ -33,56 +33,66 @@ logger.info("Plugin initialized");
 logger.error(new Error("Something went wrong"));
 ```
 
-### Methods
+### Accessors
 
-#### debug()
+#### debug
 
-> **debug**(...`data`): `void`
+##### Get Signature
 
-Logs a debug-level message to the console.
+> **get** **debug**(): (...`data`) => `void`
+
+Logs a debug-level message to the console: `logger.debug(...data)`.
 
 The message will only be output if the current logger level is
 "debug", the most verbose setting.
 
-##### Parameters
+This is a getter. It returns `console.debug`, bound to the plugin name,
+so the developer tools show the caller's file and line. If the level is
+disabled, it returns a function that does nothing. The level is checked
+when `logger.debug` is read, not when the returned function is called:
+a stored reference does not follow later changes of the log level.
+The one-time debug warning is shown at the first read while debug
+output is enabled.
 
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| ...`data` | `unknown`[] | One or more values to log. These are forwarded directly to the console.debug method, prefixed with the plugin name. |
+The returned function takes one or more values to log. They are
+forwarded directly to `console.debug`, prefixed with the plugin name.
 
-##### Returns
-
-`void`
-
-##### Example
+###### Example
 
 ```ts
 logger.debug("Current state:", stateObject);
 ```
 
-#### error()
+###### Returns
 
-> **error**(`error`, ...`data`): `void`
+(...`data`) => `void`
 
-Logs an error message to the console at the "error" level.
+#### error
+
+##### Get Signature
+
+> **get** **error**(): (`error`, ...`data`) => `void`
+
+Logs an error message to the console at the "error" level:
+`logger.error(error, ...data)`.
 
 The message will be output if the current logger level is "error" or more verbose
 ("warn", "info", "log", or "debug"). The error is logged right after the
 plugin name, followed by the additional data:
 `console.error(pluginname, error, ...data)`.
 
-##### Parameters
+This is a getter. It returns `console.error`, bound to the plugin name,
+so the developer tools show the caller's file and line. If the level is
+disabled, it returns a function that does nothing. The level is checked
+when `logger.error` is read, not when the returned function is called:
+a stored reference does not follow later changes of the log level.
 
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `error` | `unknown` | The error to log. Accepts any value, so a value caught in a `catch` block (type `unknown`) can be passed without a cast. It is passed to the console unchanged, including `null` and `undefined`. |
-| ...`data` | `unknown`[] | Optional additional values to include in the log output. |
+The returned function takes the error to log first. It accepts any
+value, so a value caught in a `catch` block (type `unknown`) can be
+passed without a cast, and passes it to the console unchanged, including
+`null` and `undefined`. Optional additional values follow.
 
-##### Returns
-
-`void`
-
-##### Example
+###### Example
 
 ```ts
 try {
@@ -92,55 +102,104 @@ try {
 }
 ```
 
-#### info()
+###### Returns
 
-> **info**(...`data`): `void`
+(`error`, ...`data`) => `void`
 
-Logs an informational message to the console at the "info" level.
+#### info
+
+##### Get Signature
+
+> **get** **info**(): (...`data`) => `void`
+
+Logs an informational message to the console at the "info" level:
+`logger.info(...data)`.
 
 The message will be output if the current logger level is "info" or
 more verbose ("log" or "debug").
 
-##### Parameters
+This is a getter. It returns `console.info`, bound to the plugin name,
+so the developer tools show the caller's file and line. If the level is
+disabled, it returns a function that does nothing. The level is checked
+when `logger.info` is read, not when the returned function is called:
+a stored reference does not follow later changes of the log level.
 
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| ...`data` | `unknown`[] | One or more values to log. These are forwarded directly to the console.info method, prefixed with the plugin name. |
+The returned function takes one or more values to log. They are
+forwarded directly to `console.info`, prefixed with the plugin name.
 
-##### Returns
-
-`void`
-
-##### Example
+###### Example
 
 ```ts
 logger.info("Initialization complete");
 ```
 
-#### log()
+###### Returns
 
-> **log**(...`data`): `void`
+(...`data`) => `void`
 
-Logs a general message to the console at the "log" level.
+#### log
+
+##### Get Signature
+
+> **get** **log**(): (...`data`) => `void`
+
+Logs a general message to the console at the "log" level:
+`logger.log(...data)`.
 
 The message will be output only if the current logger level
 includes "log" or a more verbose setting ("debug").
 
-##### Parameters
+This is a getter. It returns `console.log`, bound to the plugin name,
+so the developer tools show the caller's file and line. If the level is
+disabled, it returns a function that does nothing. The level is checked
+when `logger.log` is read, not when the returned function is called:
+a stored reference does not follow later changes of the log level.
 
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| ...`data` | `unknown`[] | One or more values to log. These are forwarded directly to the console.log method, prefixed with the plugin name. |
+The returned function takes one or more values to log. They are
+forwarded directly to `console.log`, prefixed with the plugin name.
 
-##### Returns
-
-`void`
-
-##### Example
+###### Example
 
 ```ts
 logger.log("Plugin loaded successfully");
 ```
+
+###### Returns
+
+(...`data`) => `void`
+
+#### warn
+
+##### Get Signature
+
+> **get** **warn**(): (...`data`) => `void`
+
+Logs a warning message to the console at the "warn" level:
+`logger.warn(...data)`.
+
+The message will be output if the current logger level is "warn" or more verbose
+("info", "log", or "debug").
+
+This is a getter. It returns `console.warn`, bound to the plugin name,
+so the developer tools show the caller's file and line. If the level is
+disabled, it returns a function that does nothing. The level is checked
+when `logger.warn` is read, not when the returned function is called:
+a stored reference does not follow later changes of the log level.
+
+The returned function takes one or more values to log. They are
+forwarded directly to `console.warn`, prefixed with the plugin name.
+
+###### Example
+
+```ts
+logger.warn("Configuration value is deprecated:", deprecatedValue);
+```
+
+###### Returns
+
+(...`data`) => `void`
+
+### Methods
 
 #### notice()
 
@@ -266,31 +325,6 @@ async loadSettings() {
   this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
   this.log.setSettings(this.settings.log);
 }
-```
-
-#### warn()
-
-> **warn**(...`data`): `void`
-
-Logs a warning message to the console at the "warn" level.
-
-The message will be output if the current logger level is "warn" or more verbose
-("info", "log", or "debug").
-
-##### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| ...`data` | `unknown`[] | One or more values to log. These are forwarded directly to the console.warn method, prefixed with the plugin name. |
-
-##### Returns
-
-`void`
-
-##### Example
-
-```ts
-logger.warn("Configuration value is deprecated:", deprecatedValue);
 ```
 
 #### init()

@@ -151,6 +151,19 @@ log.log("Neutral log message");
 
 Output depends on the configured log level.
 
+The developer tools show the line of your plugin that called `log.info(...)`
+as the source of the message, not a line of this library: `debug`, `log`,
+`info`, `warn` and `error` are getters that return the console function
+bound to the plugin name, or a function that does nothing if the level is
+disabled. The level is checked when you read `log.info`, so a stored
+reference (`const info = log.info`) does not follow later changes of the
+log level; call `log.info(...)` directly.
+
+In tests, spy on the console functions (`vi.spyOn(console, "info")`), and
+create the spies before this library is loaded: it captures the console
+functions when it is loaded. `vi.spyOn(log, "info")` does not work, because
+`info` is a getter.
+
 `error()` accepts any value, so a value caught in a `catch` block can be
 passed without a cast. The error comes right after the plugin name, followed
 by any additional data:
@@ -165,7 +178,7 @@ try {
 
 ⚠️ Note for Debug Output:
 
-Before the **first debug output** (the first `log.debug()` call, or a
+Before the **first debug output** (the first read of `log.debug`, or a
 `log.notice()` with level `"debug"` or `"success"`, while the log level is
 `debug`), you see a console warning like:
 
