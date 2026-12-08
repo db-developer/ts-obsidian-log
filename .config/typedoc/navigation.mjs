@@ -1,5 +1,5 @@
 /**
- *  Licensed under the MIT license.
+ *  .config/typedoc/navigation.mjs: ts-obsidian-log
  *
  *  TypeDoc plugin for the generated Markdown API documentation (docs/API/).
  *  It adds the navigation line of the root files (README.md, ROADMAP.md, ...)
@@ -7,10 +7,22 @@
  *  directive: generated pages repeat headings such as "Parameters" and
  *  "Returns" once per method, and contain HTML anchors.
  *
- *  Issue: #25 (generate the API documentation with TypeDoc)
- *
  *  All functions except load() are pure; load() only binds decorate() to
  *  TypeDoc's page event, so the plugin can be tested without TypeDoc.
+ *
+ *//*
+ *  Issues:
+ *  - #25 Generate the API documentation with TypeDoc
+ *  - #58 Clean up outdated and repetitive code comments
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 
 /** Root files linked by the navigation line, in the order of the other root files. */
@@ -33,6 +45,10 @@ const HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
 const FENCE   = /^\s*(```|~~~)/;
 
 /**
+ * Checks that a parameter is a string.
+ *
+ * Issue: #25
+ *
  * @param   {unknown} value
  * @param   {string}  name   parameter name for the error message
  * @returns {asserts value is string}
@@ -45,6 +61,10 @@ function assertString( value, name ) {
 }
 
 /**
+ * Returns the headings of a Markdown page.
+ *
+ * Issue: #25
+ *
  * @param   {string} markdown
  * @returns {{ level: number, text: string, line: number }[]} headings outside fenced code blocks
  */
@@ -61,6 +81,10 @@ function headings( markdown ) {
 }
 
 /**
+ * Turns a heading text into its GitHub anchor.
+ *
+ * Issue: #25
+ *
  * @param   {string} text  heading text
  * @returns {string}       GitHub anchor without duplicate suffix
  */
@@ -71,6 +95,8 @@ function slug( text ) {
 /**
  * Returns the GitHub anchors of all headings outside fenced code blocks, in
  * order. Repeated headings get the suffixes "-1", "-2", ... like on GitHub.
+ *
+ * Issue: #25
  *
  * @param   {string}   markdown
  * @returns {string[]}
@@ -89,6 +115,10 @@ export function headingAnchors( markdown ) {
 }
 
 /**
+ * Returns a navigation line: the jump link, then the links to the root files.
+ *
+ * Issue: #25
+ *
  * @param   {string} jump  the "[\[TOP\]](...)" or "[\[BOTTOM\]](...)" link
  * @returns {string}       jump link, then links to the root files
  * @throws  {TypeError}    if jump is no string
@@ -102,6 +132,8 @@ export function navigationLine( jump ) {
 /**
  * Adds the navigation line with "[BOTTOM]" below the first level 1 heading
  * and the one with "[TOP]" at the end of the page.
+ *
+ * Issue: #25
  *
  * @param   {string} markdown
  * @returns {string}
@@ -126,6 +158,11 @@ export function addNavigation( markdown ) {
 }
 
 /**
+ * Decorates a generated Markdown page: the markdownlint directive first,
+ * then the page with its navigation lines.
+ *
+ * Issue: #25
+ *
  * @param   {string} markdown
  * @returns {string}    the page with markdownlint directive and navigation lines
  * @throws  {TypeError} if markdown is no string
@@ -136,6 +173,10 @@ export function decorate( markdown ) {
 }
 
 /**
+ * Tells whether a generated page is a Markdown page.
+ *
+ * Issue: #25
+ *
  * @param   {unknown} filename
  * @returns {boolean} true for a Markdown page, false otherwise (also for no string)
  */
@@ -145,6 +186,8 @@ export function isMarkdownPage( filename ) {
 
 /**
  * Registers the plugin with TypeDoc.
+ *
+ * Issue: #25
  *
  * @param   {import("./navigation.d.mts").ApplicationLike} app  the TypeDoc application
  * @throws  {TypeError} if app is no object

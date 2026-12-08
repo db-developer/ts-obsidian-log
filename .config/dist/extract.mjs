@@ -1,5 +1,5 @@
 /**
- *  Licensed under the MIT license.
+ *  .config/dist/extract.mjs: ts-obsidian-log
  *
  *  Extracts the package from build/ into dist/ (knowledge base, note
  *  "5. strict project structure conventions", section "Build and
@@ -13,10 +13,21 @@
  *  package.json without devDependencies, scripts and private, with all
  *  paths relative to dist/.
  *
- *  Issue: #29 (build into build/ and extract the package into dist/)
- *
  *  stripBuild(), distManifest(), distCopies() and cleanTargets() are pure;
  *  extract() only adds the file system access.
+ *
+ *//*
+ *  Issues:
+ *  - #29 Build into build/ and extract the package into dist/
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import fs   from "node:fs";
 import path from "node:path";
@@ -30,6 +41,10 @@ const PATH_FIELDS = [ "main", "module", "types", "exports", "files" ];
 const BUILD_PREFIX = /^(\.\/)?build\//;
 
 /**
+ * Names the type of a value for error messages.
+ *
+ * Issue: #29
+ *
  * @param   {unknown} value
  * @returns {string}  type name for error messages
  */
@@ -39,6 +54,8 @@ function typeName( value ) {
 
 /**
  * Removes a leading "build/" (or "./build/") from a path.
+ *
+ * Issue: #29
  *
  * @param   {string} file
  * @returns {string}    the path relative to dist/; other paths unchanged
@@ -52,6 +69,10 @@ export function stripBuild( file ) {
 }
 
 /**
+ * Makes every path in a value relative to dist/.
+ *
+ * Issue: #29
+ *
  * @param   {unknown} value  a path, a list of paths or an object of paths (exports)
  * @returns {unknown}        the same structure with paths relative to dist/
  */
@@ -66,6 +87,8 @@ function stripPaths( value ) {
 
 /**
  * Returns the package.json for dist/. The given object is not changed.
+ *
+ * Issue: #29
  *
  * @param   {Record<string, unknown>} pkg  the project's package.json
  * @returns {Record<string, unknown>}      without devDependencies, scripts and private, paths relative to dist/
@@ -86,6 +109,8 @@ export function distManifest( pkg ) {
 
 /**
  * Turns the "files" entries of the project's package.json into copy jobs.
+ *
+ * Issue: #29
  *
  * @param   {string[]} files
  * @returns {import("./extract.d.mts").Copy[]} source relative to the project root, target relative to dist/
@@ -112,6 +137,8 @@ export function distCopies( files ) {
  * path segment of every target in a folder. Files directly in dist/ (and
  * packages built there) are kept.
  *
+ * Issue: #29
+ *
  * @param   {import("./extract.d.mts").Copy[]} copies
  * @returns {string[]} each folder once, in order of appearance
  * @throws  {TypeError} if copies is no array
@@ -126,6 +153,8 @@ export function cleanTargets( copies ) {
 
 /**
  * Extracts the package into <root>/dist/.
+ *
+ * Issue: #29
  *
  * @param   {string} root  the project root
  * @throws  {TypeError}    if root is no string
