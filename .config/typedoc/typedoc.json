@@ -3,7 +3,6 @@
   "entryPoints": ["../../src/lib/index.ts"],
   "tsconfig": "../tsc/tsconfig.build.json",
   "excludeInternal": true,
-  "intentionallyNotExported": ["ExclusiveLogLevel", "SUCCESS"],
   "disableSources": true,
   "readme": "none",
   "plugin": ["typedoc-plugin-markdown", "./navigation.mjs"],
@@ -16,5 +15,10 @@
   "hidePageHeader": true,
   "hideBreadcrumbs": true,
   "parametersFormat": "table",
-  "hideGroupHeadings": true
+  "hideGroupHeadings": true,
+  "sort": ["source-order"],
+  "groupOrder": ["Classes", "Variables", "Type Aliases", "Interfaces", "Constructors", "Methods", "Accessors", "*"],
+  "useHTMLAnchors": true,
+  "expandParameters": true,
+  "includeVersion": true
 }

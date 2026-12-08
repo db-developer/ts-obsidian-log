@@ -12,11 +12,22 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- No changes yet
+- `index.js` starts with a banner: package name, version, license and
+  repository URL (#58).
+- Revised TSDoc comments and API documentation (#58):
+  - outdated and repeated text removed, missing facts added (one `Log`
+    instance per plugin, console functions captured at load, format
+    specifiers, behavior after an invalid `loglevel`, mistyped notice
+    levels), `@returns` and `@since` on every public member;
+  - `docs/API/API.md` shows the package version and an index of the
+    exports, lists members in source order with methods before getters,
+    shows parameter types in signatures and uses HTML anchors, so its
+    in-page links work on GitHub.
 
 ### Fixed
 
-- No fixes yet
+- README: the `loadSettings()` example no longer shares
+  `DEFAULT_SETTINGS.log` through a shallow merge (#58).
 
 ## [2.1.0] - 2026-12-08
 
