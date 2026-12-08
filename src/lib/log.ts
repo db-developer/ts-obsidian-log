@@ -76,8 +76,9 @@ export class Log {
    *   are still reflected in the singleton instance; the settings object
    *   itself can be replaced with {@link Log.setSettings}.
    * - This field is private and should **never be accessed directly**.
+   * - The field is `undefined` until the first call to {@link Log.init}.
    */
-  private static singleton: Log;
+  private static singleton: Log | undefined;
 
   /**
    * Tracks whether the initial debug warning has been displayed.
@@ -122,7 +123,7 @@ export class Log {
    * const logger2 = Log.init("OtherPlugin", { loglevel: "error" });
    * console.assert(logger1 === logger2); // ✅ true
    */
-  public static init(pluginname?: string, settings?: LogSettings) {
+  public static init(pluginname?: string, settings?: LogSettings): Log {
     if (! Log.singleton) {
       Log.singleton = new Log(resolvePluginName(pluginname), 
                               resolveSettings(settings));
