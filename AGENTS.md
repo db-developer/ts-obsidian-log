@@ -21,10 +21,13 @@ unified console logging, and user-facing notices, for Obsidian plugins.
 
 - It is published to npm as `ts-obsidian-log`. Obsidian plugins import it, and
   their Rollup build bundles it directly into the plugin's `main.js`.
-- The build produces `dist/lib/index.js` (ES module) and
-  `dist/lib/index.d.ts`. These are the only code files in the published
-  package. `npm run package` writes the `.tgz` to `dist/`. No build results
-  belong in the project root.
+- Every tool builds into `build/`: Rollup writes `build/lib/index.js` (ES
+  module) and `build/lib/index.d.ts`, the only code files of the package.
+  `npm run dist` then extracts the package into `dist/` (`.config/dist/`):
+  `dist/lib/`, `dist/docs/` (HTML API documentation, shipped but not part of
+  the package's interface), the documentation files of the root and a
+  `dist/package.json` without `devDependencies` and `scripts`. `dist/` is the
+  package root. No build results belong in the project root.
 - `obsidian` is a peer dependency only. It is never bundled into `index.js`;
   the consuming plugin provides it.
 - Sources live in `src/lib/`, tests in `src/test/`.
@@ -58,12 +61,14 @@ with the environment setup, in the same line, from the project root:
 
 `. .\.config\env.ps1; <command>`
 
-- Build: `npm run build` (Rollup; writes `dist/lib/index.js` and `dist/lib/index.d.ts`)
+- Build: `npm run build` (Rollup; writes `build/lib/index.js` and `build/lib/index.d.ts`)
+- Distribution: `npm run dist` (build, `docs:api`, then extracts the package
+  into `dist/`; the paths come from `files` in `package.json`)
 - Tests (run once): `npm test -- --run`
 - Single test files are not run on their own. All tests run in the staged
   order through `src/test/00.00.sequence.of.test.ts` (see section 6).
 - Coverage: `npm run coverage` (reports in `build/coverage`)
-- Package: `npm run package` (build plus `npm pack`; produces the `.tgz` in `dist/`
+- Package: `npm run package` (`dist` plus `npm pack ./dist`; produces the `.tgz` in `dist/`
   locally for inspection or local installation; it is not a release)
 - Never run `npm test` without `--run`, and never run `test:watch` or
   `test:ui`: they do not terminate.
@@ -80,7 +85,9 @@ with the environment setup, in the same line, from the project root:
   commit `docs/API/` together with the code change.
 - A `deploy` script does not apply to this library.
 - Publishing to npm happens only through the GitHub release workflow
-  (`.github/workflows/release.yml`), never manually. Never run `npm publish`.
+  (`.github/workflows/release.yml`, `npm publish ./dist`), never manually.
+  Never run `npm publish`. The root `package.json` is `private`, so npm
+  refuses to publish the project root.
 - The release workflow publishes with the repository secret `NPM_TOKEN`
   (an npm access token). npm tokens expire quickly, and an expired token
   makes `npm publish` fail. Before every release (publishing a GitHub

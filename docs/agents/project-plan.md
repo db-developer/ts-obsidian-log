@@ -92,10 +92,15 @@ Decided by the developer on 2026-12-07:
 - TypeScript library, not an Obsidian plugin. Consuming plugins import it from
   npm, and their Rollup build bundles it into their `main.js`.
 - Build: Rollup (`.config/rollup/rollup.config.mjs`) produces
-  `dist/lib/index.js` (ES module); `rollup-plugin-dts` produces
-  `dist/lib/index.d.ts`, using `.config/tsc/tsconfig.build.json`
-  (`stripInternal` is enabled). `npm run package` writes the `.tgz` to
-  `dist/`. No build results live in the project root.
+  `build/lib/index.js` (ES module); `rollup-plugin-dts` produces
+  `build/lib/index.d.ts`, using `.config/tsc/tsconfig.build.json`
+  (`stripInternal` is enabled). No build results live in the project root.
+- Distribution: `npm run dist` extracts the package from `build/` into
+  `dist/` (`.config/dist/extract.mjs`, driven by `files` in `package.json`):
+  `lib/`, `docs/` (HTML, shipped but not part of the interface), the
+  documentation files and a `package.json` without `devDependencies`,
+  `scripts` and `private`. `npm run package` packs `dist/` into a `.tgz` in
+  `dist/`; the root `package.json` is `private`.
 - API documentation: TypeDoc (`.config/typedoc/typedoc.json`, `npm run
   docs:api`) writes Markdown to `docs/API/API.md` (committed) and HTML to
   `build/docs/`; the plugin `.config/typedoc/navigation.mjs` adds the
@@ -129,7 +134,8 @@ Decided by the developer on 2026-12-07:
   - `.github/workflows/release.yml` publishes to npm when a GitHub release
     is published. It first checks that the release tag matches the version
     in `package.json` and that this version is not on npm yet, then repeats
-    lint, type check, tests and build. It has no `workflow_dispatch`.
+    lint, type check and tests, runs `npm run dist` and publishes with
+    `npm publish ./dist`. It has no `workflow_dispatch`.
 
 ## Milestones
 
@@ -241,3 +247,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-08 – #23 – done – two API stabilization items ticked in the ROADMAP (Pull Request #24)
 - 2026-12-08 – #25 – done – TypeDoc generates `docs/API/API.md` and `build/docs/` (`npm run docs:api`); navigation plugin in `.config/typedoc/`, tests in `src/test/@config/typedoc/` (Pull Request #26)
 - 2026-12-08 – #27 – done – build results moved to `dist/lib/` and `dist/`; `package.json` entry points and `files` updated
+- 2026-12-08 – #29 – done – build into `build/`, extract the package into `dist/` (`npm run dist`, `.config/dist/`, tests in `src/test/@config/dist/`); release workflow publishes `./dist`; root `package.json` is `private`
