@@ -116,6 +116,15 @@ there is one instance per plugin. Later calls of `Log.init()` return the
 same instance and ignore their arguments; other modules of your plugin get
 it with `Log.init()` without arguments.
 
+This behavior is by design:
+
+- The plugin name is fixed for the lifetime of the plugin. A plugin does not
+  change its name, so there is no reason to initialize the logger again.
+- A second call of `Log.init()` is a silent no-op: it neither fails nor
+  changes anything. To change the log level at runtime, change the settings
+  object (see below).
+- There is no method to reset the singleton.
+
 ### Changing the log level at runtime
 
 `Log` keeps a reference to the `LogSettings` object passed to `Log.init()`
@@ -399,6 +408,11 @@ Resolution order:
 ---
 
 ## Testing plugins that use ts-obsidian-log
+
+Your plugin's tests test your plugin's code, not this library:
+ts-obsidian-log is tested before every release. Mocking the library, or
+spying on the console, is usually enough. The steps below are needed only
+when your tests run the real library.
 
 The following applies to Vitest; other test runners need the same three
 steps in their own form.
