@@ -72,6 +72,10 @@ with the environment setup, in the same line, from the project root:
   itself
 - Markdown is linted with markdownlint, which runs outside the project (it
   is not an npm script).
+- API documentation: `npm run docs:api` (TypeDoc with
+  `.config/typedoc/typedoc.json`; Markdown to `docs/API/API.md`, HTML to
+  `build/docs/`). Run it whenever code comments in `src/lib/` change, and
+  commit `docs/API/` together with the code change.
 - A `deploy` script does not apply to this library.
 - Publishing to npm happens only through the GitHub release workflow
   (`.github/workflows/release.yml`), never manually. Never run `npm publish`.
