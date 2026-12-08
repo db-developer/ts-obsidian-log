@@ -1,7 +1,7 @@
 /**
- * Tests of the package test helpers `.config/package-test/package-test.mjs`.
+ * src/test/@config/package-test/00.04.package-test.test.ts: ts-obsidian-log
  *
- * Issue: #56 (test the packed package as a consumer)
+ * Tests of the package test helpers `.config/package-test/package-test.mjs`.
  *
  * Covers: `null` / `undefined` parameter checks, the file name of the
  * packed package, the files of the consumer project (manifest, both
@@ -9,6 +9,19 @@
  * `obsidian` stub and its registration, the runtime checks), and the steps
  * of the package test. The steps themselves run in `npm run test:package`
  * (`.config/package-test/run.mjs`), not here.
+ *
+ *//*
+ *  Issues:
+ *  - #56 Test the packed package as a consumer
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -19,7 +32,12 @@ import { defined, invalid } from "../../helpers";
 /** The public entry point of the library, three levels above this folder. */
 const INDEX_TS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../lib/index.ts");
 
-/** Returns the names exported by `src/lib/index.ts`. */
+// Issues: #56
+/**
+ * Returns the names exported by `src/lib/index.ts`.
+ *
+ * @returns The exported names, types included.
+ */
 function publicExports(): string[] {
   const source = fs.readFileSync(INDEX_TS, "utf8");
   return [ ...source.matchAll(/^export (?:type )?\{([^}]*)\}/gm) ]
@@ -28,7 +46,15 @@ function publicExports(): string[] {
     .filter((name) => name.length > 0);
 }
 
-/** Parses a JSON file of the consumer project. */
+// Issues: #56
+/**
+ * Parses a JSON file of the consumer project.
+ *
+ * @param files - The files of the consumer project (name → content).
+ * @param name - The name of the JSON file.
+ * @returns The parsed content.
+ * @throws Error if the file is missing.
+ */
 function json(files: Record<string, string>, name: string): unknown {
   return JSON.parse(defined(files[name], name));
 }

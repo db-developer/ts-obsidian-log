@@ -1,14 +1,27 @@
 /**
+ * src/test/00.50.package.exports.test.ts: ts-obsidian-log
+ *
  * Tests of the project's `package.json` (outside the project code, so it
  * runs with the `00.<nn>` prefix; `00.50` leaves room for tests of further
  * tools before it).
- *
- * Issue: #39 (put the types condition first in exports)
  *
  * Covers: `"types"` is the first condition in every conditional `exports`
  * entry. Conditions are matched in order, and TypeScript requires `"types"`
  * to come first. `distManifest()` keeps the key order (tested in
  * `@config/dist/00.02.extract.test.ts`), so `dist/package.json` follows.
+ *
+ *//*
+ *  Issues:
+ *  - #39 Put the types condition first in exports
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -17,15 +30,26 @@ import fs from "node:fs";
 /** Path of the project's package.json, two levels above this file. */
 const PACKAGE_JSON = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../package.json");
 
-/** Returns true for a plain object (not null, not an array). */
+// Issues: #39
+/**
+ * Returns true for a plain object (not null, not an array).
+ *
+ * @param value - The value to check.
+ * @returns `true` if `value` is a plain object.
+ */
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+// Issues: #39
 /**
  * Collects every condition object in an `exports` value, with its path.
  * An object whose keys start with "." maps subpaths; any other object maps
  * conditions.
+ *
+ * @param value - An `exports` value or a part of it.
+ * @param where - The path of `value` inside `package.json`, for messages.
+ * @returns Every condition object with its path.
  */
 function conditionObjects(value: unknown, where: string): { where: string; conditions: Record<string, unknown> }[] {
   if (!isObject(value)) return [];

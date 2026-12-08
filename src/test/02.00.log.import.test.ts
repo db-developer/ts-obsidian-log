@@ -1,3 +1,25 @@
+/**
+ * src/test/02.00.log.import.test.ts: ts-obsidian-log
+ *
+ * Import and existence checks of `src/lib/log.ts`; the kinds of test cases
+ * are listed in the block before the test suite.
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #10 Add linting
+ *  - #12 Export Notice from the Obsidian mock
+ *  - #36 Preserve the caller's location in console output
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
 // imports
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -14,15 +36,15 @@ import { Log } from "../lib/log";
  */
 describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
 
-  test("module can be imported without throwing", () => {
+  test("module can be imported without throwing (initial implementation)", () => {
     expect(Log).toBeDefined();
   });
 
-  test("default export is a class (function)", () => {
+  test("default export is a class (function) (initial implementation)", () => {
     expect(typeof Log).toBe("function");
   });
 
-  test("Log exposes static init method", () => {
+  test("Log exposes static init method (initial implementation)", () => {
     expect(typeof Log.init).toBe("function");
   });
 
@@ -33,7 +55,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     }
   });
 
-  test("Log prototype exposes notice as a method", () => {
+  test("Log prototype exposes notice as a method (#36)", () => {
     expect(typeof Log.prototype.notice).toBe("function");
   });
 });

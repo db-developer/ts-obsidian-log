@@ -1,12 +1,27 @@
 /**
- * Tests of the TypeDoc navigation plugin `.config/typedoc/navigation.mjs`.
+ * src/test/@config/typedoc/00.01.navigation.test.ts: ts-obsidian-log
  *
- * Issue: #25 (generate the API documentation with TypeDoc)
+ * Tests of the TypeDoc navigation plugin `.config/typedoc/navigation.mjs`.
  *
  * Covers: `null` / `undefined` parameter checks, GitHub heading anchors
  * (formatting, duplicates, code blocks), the navigation line, placing the
  * navigation lines on a page, the markdownlint directive, and the
  * registration with TypeDoc through a minimal stand-in for the application.
+ *
+ *//*
+ *  Issues:
+ *  - #25 Generate the API documentation with TypeDoc
+ *  - #44 Enable the additional strict compiler options from the knowledge base
+ *  - #58 Clean up outdated and repetitive code comments
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -19,7 +34,12 @@ import { defined, invalid } from "../../helpers";
 const LINKS = " • [\\[AGENTS\\]](../../AGENTS.md) • [\\[AI\\]](../../AI.md) • [\\[CHANGELOG\\]](../../CHANGELOG.md)"
             + " • [\\[LICENSE\\]](../../LICENSE) • [\\[README\\]](../../README.md) • [\\[ROADMAP\\]](../../ROADMAP.md)";
 
-/** Records the listeners the plugin registers (stand-in for the TypeDoc application). */
+// Issues: #25
+/**
+ * Records the listeners the plugin registers (stand-in for the TypeDoc application).
+ *
+ * @returns The stand-in application and the list of registered listeners.
+ */
 function fakeApp() {
   const listeners: { event: string; callback: (page: PageLike) => void }[] = [];
   const app: ApplicationLike = { renderer: { on: (event, callback) => { listeners.push({ event, callback }); } } };

@@ -1,9 +1,28 @@
 /**
+ * src/test/helpers.ts: ts-obsidian-log
+ *
+ * Helpers for the tests: pass deliberately invalid arguments to typed
+ * parameters, and use possibly undefined values without casts.
+ *
+ *//*
+ *  Issues:
+ *  - #10 Add linting
+ *  - #44 Enable the additional strict compiler options from the knowledge base
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+// Issues: #10
+/**
  * Returns `value` typed as `T`, so a test can pass a deliberately invalid
  * value (wrong type, unknown level, `null`, ...) to a typed parameter
  * (AGENTS.md section 6). Use it in tests only.
- *
- * Issue: #10 (linting without unsafe `any` casts in tests)
  *
  * @param value - The invalid value to pass on.
  * @returns The same value, typed as the parameter type `T` expected at the call site.
@@ -13,14 +32,13 @@ export function invalid<T>(value: unknown): T {
   return value as T;
 }
 
+// Issues: #44
 /**
  * Returns `value` if it is defined and throws otherwise, so a test can use a
  * value that the compiler types as possibly `undefined` (for example an
  * array element under `noUncheckedIndexedAccess`) without a non-null
  * assertion or a cast. A missing value fails the test with a clear message
  * instead of a `TypeError`. Use it in tests only.
- *
- * Issue: #44 (strict compiler options from the knowledge base)
  *
  * @param value - The value to check.
  * @param what - Describes the value for the error message, e.g. "the first listener".

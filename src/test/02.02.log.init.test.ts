@@ -1,3 +1,30 @@
+/**
+ * src/test/02.02.log.init.test.ts: ts-obsidian-log
+ *
+ * Tests of `Log.init()` and the singleton.
+ *
+ * Covers: later calls return the first instance and keep its plugin name,
+ * the log level of the settings controls the output, an invalid log level
+ * in a later call changes nothing, and a change of `loglevel` at runtime
+ * takes effect.
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #10 Add linting
+ *  - #12 Export Notice from the Obsidian mock
+ *  - #15 Swap info and debug in the level order
+ *  - #40 Clean up the console spies and private access in the init tests
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -26,12 +53,12 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
   const settings: LogSettings = { loglevel: "log" };
   const initialLog = Log.init("plugin-A", settings);
 
-  test("Log.init returns the same singleton instance", () => {
+  test("Log.init returns the same singleton instance (initial implementation)", () => {
     const secondLog = Log.init("plugin-B", { loglevel: "debug" });
     expect(secondLog).toBe(initialLog);
   });
 
-  test("pluginname is taken from first init", () => {
+  test("pluginname is taken from first init (initial implementation)", () => {
     const log = Log.init("ignored-pluginname", { loglevel: "debug" });
     log.info("hello");
 
@@ -39,7 +66,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(infoSpy).toHaveBeenCalledWith("plugin-A", "hello");
   });
 
-  test("loglevel controls which messages are emitted", () => {
+  test("loglevel controls which messages are emitted (initial implementation)", () => {
     const log = Log.init("level-test", { loglevel: "debug" }); // ignored, singleton already initialized
 
     // singleton exists → loglevel stays 'log' from the first init
@@ -50,7 +77,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(debugSpy).not.toHaveBeenCalled();
   });
 
-  test("invalid loglevel on subsequent init does not change singleton", () => {
+  test("invalid loglevel on subsequent init does not change singleton (initial implementation)", () => {
     const log = Log.init("fallback-test", { loglevel: invalid<LogSettings["loglevel"]>("INVALID") });
 
     // singleton exists → loglevel stays 'log' from the first init
@@ -61,7 +88,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(debugSpy).not.toHaveBeenCalled();
   });
 
-  test("settings.loglevel can be mutated at runtime (increased)", () => {
+  test("settings.loglevel can be mutated at runtime (increased) (initial implementation)", () => {
     const log = initialLog;
 
     // info is below log → logged

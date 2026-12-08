@@ -1,7 +1,34 @@
+/**
+ * src/test/__mocks__/obsidian.ts: ts-obsidian-log
+ *
+ * Mock of the `obsidian` module for the tests: the parts of the Obsidian
+ * API that the library uses. The Vitest alias maps `obsidian` to this file.
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #12 Export Notice from the Obsidian mock
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
 import { vi } from "vitest";
 import type { Mock } from "vitest";
 
+/** Mock of the Obsidian `Plugin`. */
 export class Plugin {
+  // Issues: none (initial implementation)
+  /**
+   * Stand-in for `Plugin.loadData()`: there is no stored plugin data.
+   *
+   * @returns A promise that resolves to `null`.
+   */
   async loadData(): Promise<any> {
     return null;
   }
@@ -24,7 +51,10 @@ export class Notice {
   readonly message:   string;
   readonly messageEl: { addClass: Mock<(cls: string) => void> } = { addClass: vi.fn() };
 
+  // Issues: #12
   /**
+   * Creates the notice and records it in {@link Notice.instances}.
+   *
    * @param message - The text the notice shows.
    */
   constructor(message: string) {
