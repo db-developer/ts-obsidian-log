@@ -1,13 +1,27 @@
 /**
- * Tests of the extraction script `.config/dist/extract.mjs`.
+ * src/test/@config/dist/00.02.extract.test.ts: ts-obsidian-log
  *
- * Issue: #29 (build into build/ and extract the package into dist/)
+ * Tests of the extraction script `.config/dist/extract.mjs`.
  *
  * Covers: `null` / `undefined` parameter checks, the `package.json` for
  * `dist/` (removed fields, paths relative to `dist/`, no mutation), copy jobs
  * from the `files` entries (including rejected paths), the folders emptied
  * before copying, and the extraction itself in a temporary directory that
  * each test creates and removes (file system boundary).
+ *
+ *//*
+ *  Issues:
+ *  - #29 Build into build/ and extract the package into dist/
+ *  - #39 Put the types condition first in exports
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -16,7 +30,12 @@ import os from "node:os";
 import { cleanTargets, distCopies, distManifest, extract, stripBuild } from "../../../../.config/dist/extract.mjs";
 import { invalid } from "../../helpers";
 
-/** A package.json as in the project root: paths point to build/. */
+/**
+ * Returns a package.json as in the project root: paths point to build/.
+ *
+ * @returns A new manifest object on every call.
+ * @issues #29
+ */
 function projectManifest(): Record<string, unknown> {
   return {
     name:    "example",
@@ -34,7 +53,14 @@ function projectManifest(): Record<string, unknown> {
   };
 }
 
-/** Writes a file below root, creating its folders. */
+/**
+ * Writes a file below root, creating its folders.
+ *
+ * @param root - The root folder.
+ * @param file - The path of the file, relative to `root`.
+ * @param contents - The text to write.
+ * @issues #29
+ */
 function write(root: string, file: string, contents: string): void {
   fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
   fs.writeFileSync(path.join(root, file), contents);

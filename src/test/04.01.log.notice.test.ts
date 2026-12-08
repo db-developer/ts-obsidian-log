@@ -1,3 +1,30 @@
+/**
+ * src/test/04.01.log.notice.test.ts: ts-obsidian-log
+ *
+ * Tests of `Log.notice()` with the Obsidian mock of `Notice`.
+ *
+ * Covers: each notice level (console output, Notice and its CSS class; no
+ * Notice for `"debug"`), no level and `null`, and caught error values
+ * (`Error`, strings that are no level, objects), which are logged as errors
+ * and shown as error notices.
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #9 Add typecheck script and fix type errors
+ *  - #10 Add linting
+ *  - #12 Export Notice from the Obsidian mock
+ *  - #20 Accept unknown errors in error() and notice()
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import type { NoticeLevel } from "../lib/types";
@@ -10,6 +37,9 @@ let notices: readonly Notice[] = [];
 /**
  * Loads a fresh `Log` together with the Obsidian mock it uses, and points
  * `notices` to the notices this `Log` creates.
+ *
+ * @returns The class `Log` of the freshly loaded module.
+ * @issues #12
  */
 async function loadLog() {
   const { Log }    = await import("../lib/log");
@@ -18,7 +48,13 @@ async function loadLog() {
   return Log;
 }
 
-/** Returns the most recently created notice; fails the test if there is none. */
+/**
+ * Returns the most recently created notice; fails the test if there is none.
+ *
+ * @returns The last created notice.
+ * @throws Error if no notice was created.
+ * @issues #10
+ */
 function lastNotice(): Notice {
   const notice = notices.at(-1);
   if (!notice) throw new Error("expected a Notice to be created, but none was");
@@ -31,7 +67,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.resetModules();
   });
 
-  test("notice() with undefined level logs info and shows info notice", async () => {
+  test("notice() with undefined level logs info and shows info notice (initial implementation)", async () => {
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
 
     const Log = await loadLog();
@@ -45,7 +81,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     infoSpy.mockRestore();
   });
 
-  test("notice() with Error logs error and shows error notice with stack", async () => {
+  test("notice() with Error logs error and shows error notice with stack (initial implementation)", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
     const Log = await loadLog();
@@ -62,7 +98,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     errorSpy.mockRestore();
   });
 
-  test("notice() with a caught string shows an error notice", async () => {
+  test("notice() with a caught string shows an error notice (#20)", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
     const Log = await loadLog();
@@ -81,7 +117,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     errorSpy.mockRestore();
   });
 
-  test("notice() with a caught object shows an error notice", async () => {
+  test("notice() with a caught object shows an error notice (#20)", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
     const Log = await loadLog();
@@ -98,7 +134,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     errorSpy.mockRestore();
   });
 
-  test("notice() with null level behaves like undefined (info notice)", async () => {
+  test("notice() with null level behaves like undefined (info notice) (#20)", async () => {
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
 
     const Log = await loadLog();
@@ -113,7 +149,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     infoSpy.mockRestore();
   });
 
-  test('notice() with "success" shows success notice and logs as debug', async () => {
+  test('notice() with "success" shows success notice and logs as debug (initial implementation)', async () => {
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
 
     const Log = await loadLog();
@@ -127,7 +163,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     debugSpy.mockRestore();
   });
 
-  test("notice() with debug does log but does not show a notice", async () => {
+  test("notice() with debug does log but does not show a notice (initial implementation)", async () => {
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
 
     const Log = await loadLog();
@@ -145,7 +181,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     debugSpy.mockRestore();
   });
 
-  test("notice() with log level shows neutral notice", async () => {
+  test("notice() with log level shows neutral notice (initial implementation)", async () => {
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
     const Log = await loadLog();
@@ -159,7 +195,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     logSpy.mockRestore();
   });
 
-  test("notice() with warn level shows warning notice", async () => {
+  test("notice() with warn level shows warning notice (initial implementation)", async () => {
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
     const Log = await loadLog();
@@ -175,7 +211,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
   // Since 2.0.0 (#20), a value that is not a notice level is a caught error
   // value; before, it fell back to an info notice.
-  test("notice() with a string that is not a level shows an error notice", async () => {
+  test("notice() with a string that is not a level shows an error notice (#20)", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
     const Log = await loadLog();

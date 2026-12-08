@@ -1,5 +1,5 @@
 /**
- *  Licensed under the MIT license.
+ *  .config/dist/extract.mjs: ts-obsidian-log
  *
  *  Extracts the package from build/ into dist/ (knowledge base, note
  *  "5. strict project structure conventions", section "Build and
@@ -13,10 +13,21 @@
  *  package.json without devDependencies, scripts and private, with all
  *  paths relative to dist/.
  *
- *  Issue: #29 (build into build/ and extract the package into dist/)
- *
  *  stripBuild(), distManifest(), distCopies() and cleanTargets() are pure;
  *  extract() only adds the file system access.
+ *
+ *//*
+ *  Issues:
+ *  - #29 Build into build/ and extract the package into dist/
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import fs   from "node:fs";
 import path from "node:path";
@@ -30,8 +41,11 @@ const PATH_FIELDS = [ "main", "module", "types", "exports", "files" ];
 const BUILD_PREFIX = /^(\.\/)?build\//;
 
 /**
+ * Names the type of a value for error messages.
+ *
  * @param   {unknown} value
  * @returns {string}  type name for error messages
+ * @issues #29
  */
 function typeName( value ) {
   return value === null ? "null" : Array.isArray( value ) ? "array" : typeof value;
@@ -43,6 +57,7 @@ function typeName( value ) {
  * @param   {string} file
  * @returns {string}    the path relative to dist/; other paths unchanged
  * @throws  {TypeError} if file is no string
+ * @issues #29
  */
 export function stripBuild( file ) {
   if ( typeof file !== "string" ) {
@@ -52,8 +67,11 @@ export function stripBuild( file ) {
 }
 
 /**
+ * Makes every path in a value relative to dist/.
+ *
  * @param   {unknown} value  a path, a list of paths or an object of paths (exports)
  * @returns {unknown}        the same structure with paths relative to dist/
+ * @issues #29
  */
 function stripPaths( value ) {
   if ( typeof value === "string" ) { return stripBuild( value ); }
@@ -70,6 +88,7 @@ function stripPaths( value ) {
  * @param   {Record<string, unknown>} pkg  the project's package.json
  * @returns {Record<string, unknown>}      without devDependencies, scripts and private, paths relative to dist/
  * @throws  {TypeError}                    if pkg is no object
+ * @issues #29
  */
 export function distManifest( pkg ) {
   if ( pkg === null || typeof pkg !== "object" || Array.isArray( pkg )) {
@@ -91,6 +110,7 @@ export function distManifest( pkg ) {
  * @returns {import("./extract.d.mts").Copy[]} source relative to the project root, target relative to dist/
  * @throws  {TypeError} if files is no array of strings
  * @throws  {Error}     if an entry leaves the project root
+ * @issues #29
  */
 export function distCopies( files ) {
   if ( !Array.isArray( files )) {
@@ -115,6 +135,7 @@ export function distCopies( files ) {
  * @param   {import("./extract.d.mts").Copy[]} copies
  * @returns {string[]} each folder once, in order of appearance
  * @throws  {TypeError} if copies is no array
+ * @issues #29
  */
 export function cleanTargets( copies ) {
   if ( !Array.isArray( copies )) {
@@ -130,6 +151,7 @@ export function cleanTargets( copies ) {
  * @param   {string} root  the project root
  * @throws  {TypeError}    if root is no string
  * @throws  {Error}        if a file listed in "files" does not exist
+ * @issues #29
  */
 export function extract( root ) {
   if ( typeof root !== "string" ) {

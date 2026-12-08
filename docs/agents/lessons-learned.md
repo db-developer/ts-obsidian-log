@@ -75,6 +75,13 @@
 **For future sessions:** Check testing instructions for consumers in a small consumer project (install the `.tgz` from `npm run package`), with and without the suggested option, before documenting them.
 
 ### 2026-12-08 – Run npm from a Node script without a shell
+
 **Context:** `.config/package-test/run.mjs` (#56) runs `npm install` in a temporary consumer project with `spawnSync`.
 **Insight:** On Windows, `npm` is `npm.cmd`; `spawnSync("npm", ...)` fails without `shell: true`. Inside an npm script, `process.env.npm_execpath` is the path of `npm-cli.js`, so `spawnSync(process.execPath, [ npm_execpath, ... ])` works on every platform without a shell. To run `run.mjs` directly (e.g. for a negative proof on a modified `dist/`), set `npm_execpath` by hand.
 **For future sessions:** Start npm, tsc and other Node CLIs from scripts as `node <script>`, not through a shell.
+
+### 2026-12-08 – sed -i in Git Bash drops CRLF line endings
+
+**Context:** #71 changed many CRLF source files with shell scripts.
+**Insight:** `sed -i` in Git Bash rewrites a CRLF file with LF line endings; perl with `-i` and `:raw` I/O keeps them. A pattern such as `^ \*/` for the end of a doc comment also matches the `*//*` line of the file headers.
+**For future sessions:** Edit CRLF files with the Edit tool or perl, not `sed -i`; check line endings with `file` after bulk edits.

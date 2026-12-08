@@ -1,5 +1,5 @@
 /**
- *  Licensed under the MIT license.
+ *  .config/package-test/run.mjs: ts-obsidian-log
  *
  *  Command line entry of the package test ("npm run test:package", after
  *  "npm run package"): lints dist/ with publint, then installs the .tgz
@@ -8,7 +8,18 @@
  *  step fails. The files and steps come from package-test.mjs, which is
  *  tested.
  *
- *  Issue: #56 (test the packed package as a consumer)
+ *//*
+ *  Issues:
+ *  - #56 Test the packed package as a consumer
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import fs            from "node:fs";
 import os            from "node:os";
@@ -21,6 +32,7 @@ import { consumerFiles, consumerSteps, tarballName } from "./package-test.mjs";
  *
  * @param {import("./package-test.d.mts").Step} step
  * @param {string} cwd  the directory to run the step in
+ * @issues #56
  */
 function run( step, cwd ) {
   console.log( `\n> package test: ${ step.name }` );

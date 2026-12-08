@@ -1,3 +1,33 @@
+/**
+ * src/lib/log.ts: ts-obsidian-log
+ *
+ * The logger class {@link Log}: level-based console logging and Obsidian
+ * notices for a plugin.
+ *
+ * @module ts-obsidian-log/log
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #10 Add linting
+ *  - #15 Swap info and debug in the level order
+ *  - #18 Export NoticeLevel and LogLevels, make notice() public
+ *  - #20 Accept unknown errors in error() and notice()
+ *  - #22 Add setSettings() to replace the logger settings
+ *  - #25 Generate the API documentation with TypeDoc
+ *  - #36 Preserve the caller's location in console output
+ *  - #38 Declare the Log singleton field as possibly undefined
+ *  - #58 Clean up outdated and repetitive code comments
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
 import { Notice             } from "obsidian";
 import { DEBUG, 
          ERROR, 
@@ -114,6 +144,7 @@ export class Log {
    * console.assert(logger === sameLogger); // true
    *
    * @since 1.0.0
+   * @issues initial implementation, #38
    */
   public static init(pluginname?: string, settings?: LogSettings): Log {
     if (! Log.singleton) {
@@ -135,6 +166,8 @@ export class Log {
    *   The plugin name, prefixed to all output.
    * @param settings
    *   The validated settings object.
+   *
+   * @issues initial implementation, #36
    */
   private constructor(private readonly pluginname: string, private settings: LogSettings) {
     this.bound = {
@@ -165,6 +198,8 @@ export class Log {
    *   The log level of the requested function.
    * @returns
    *   The bound console function, or a function that does nothing.
+   *
+   * @issues #36
    */
   private consoleFor(msglvl: ExclusiveLogLevel): (...args: unknown[]) => void {
     if (!isEnabled(msglvl, this.settings.loglevel)) {
@@ -202,6 +237,8 @@ export class Log {
    * @param settings
    *   The new settings object.
    *
+   * @issues #22
+   *
    * @example
    * async loadSettings() {
    *   const data = await this.loadData();
@@ -230,6 +267,8 @@ export class Log {
    * Its console output shows this line of the library as its source, not
    * the caller's line; the logging getters (`debug`, `log`, `info`, `warn`,
    * `error`) avoid that.
+   *
+   * @issues initial implementation, #36
    */
   private logger(
     msglvl: ExclusiveLogLevel,
@@ -246,6 +285,7 @@ export class Log {
    *
    * @param message - The message text to display.
    * @param level - The level that selects the CSS class.
+   * @issues none (initial implementation)
    */
   private note(message: string, level: ExclusiveLogLevel | "success") {
     const n = new Notice(message);
@@ -284,6 +324,7 @@ export class Log {
    * logger.debug("Current state:", stateObject);
    *
    * @since 1.0.0
+   * @issues initial implementation, #36 (getter)
    */
   public get debug(): (...data: unknown[]) => void {
     return this.consoleFor(DEBUG);
@@ -304,6 +345,7 @@ export class Log {
    * logger.log("Plugin loaded successfully");
    *
    * @since 1.0.0
+   * @issues initial implementation, #36 (getter)
    */
   public get log(): (...data: unknown[]) => void {
     return this.consoleFor(LOG);
@@ -324,6 +366,7 @@ export class Log {
    * logger.info("Initialization complete");
    *
    * @since 1.0.0
+   * @issues initial implementation, #36 (getter)
    */
   public get info(): (...data: unknown[]) => void {
     return this.consoleFor(INFO);
@@ -344,6 +387,7 @@ export class Log {
    * logger.warn("Configuration value is deprecated:", deprecatedValue);
    *
    * @since 1.0.0
+   * @issues initial implementation, #36 (getter)
    */
   public get warn(): (...data: unknown[]) => void {
     return this.consoleFor(WARN);
@@ -373,6 +417,7 @@ export class Log {
    * }
    *
    * @since 1.0.0
+   * @issues initial implementation, #20, #36 (getter)
    */
   public get error(): (error: unknown, ...data: unknown[]) => void {
     return this.consoleFor(ERROR);
@@ -422,6 +467,7 @@ export class Log {
    *   line of this library as its source, not the caller's line.
    *
    * @since 1.0.0
+   * @issues initial implementation, #18, #20
    */
   public notice(message: string, level?: NoticeLevel): void;
   /**
@@ -447,6 +493,7 @@ export class Log {
    *   value: logged as `"error"`, shown as an error Notice.
    *
    * @since 2.0.0
+   * @issues #20
    */
   public notice(message: string, error: unknown): void;
   public notice(message: string, level?: unknown): void {

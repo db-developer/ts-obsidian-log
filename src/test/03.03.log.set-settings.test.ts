@@ -1,3 +1,26 @@
+/**
+ * src/test/03.03.log.set-settings.test.ts: ts-obsidian-log
+ *
+ * Tests of `Log.setSettings()`.
+ *
+ * Covers: the method exists, the new settings object replaces the old one
+ * (new log level, mutations of the new object apply, those of the old one
+ * do not), an invalid log level falls back to `"info"`, the plugin name
+ * stays, and `null` / `undefined` use the default settings.
+ *
+ *//*
+ *  Issues:
+ *  - #22 Add setSettings() to replace the logger settings
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import type { MockInstance } from "vitest";
@@ -7,7 +30,12 @@ import { invalid } from "./helpers";
 let debugSpy: MockInstance<typeof console.debug>;
 let infoSpy:  MockInstance<typeof console.info>;
 
-/** Loads a fresh `Log` module, so `init()` creates a new singleton. */
+/**
+ * Loads a fresh `Log` module, so `init()` creates a new singleton.
+ *
+ * @returns The class `Log` of the freshly loaded module.
+ * @issues #22
+ */
 async function loadLog() {
   const { Log } = await import("../lib/log");
   return Log;
@@ -26,14 +54,14 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.restoreAllMocks();
   });
 
-  test("Log instance exposes setSettings method", async () => {
+  test("Log instance exposes setSettings method (#22)", async () => {
     const Log = await loadLog();
     const log = Log.init("plugin", { loglevel: "info" });
 
     expect(typeof log.setSettings).toBe("function");
   });
 
-  test("setSettings() replaces the settings: the new loglevel takes effect", async () => {
+  test("setSettings() replaces the settings: the new loglevel takes effect (#22)", async () => {
     const Log = await loadLog();
     const log = Log.init("plugin", { loglevel: "info" });
 
@@ -46,7 +74,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(debugSpy).toHaveBeenCalledWith("plugin", "visible");
   });
 
-  test("after setSettings(), mutations of the new object apply, those of the old one do not", async () => {
+  test("after setSettings(), mutations of the new object apply, those of the old one do not (#22)", async () => {
     const Log = await loadLog();
     const oldSettings: LogSettings = { loglevel: "info" };
     const newSettings: LogSettings = { loglevel: "info" };
@@ -64,7 +92,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(debugSpy).toHaveBeenCalledTimes(1);
   });
 
-  test("setSettings() with an invalid loglevel falls back to info and corrects the object", async () => {
+  test("setSettings() with an invalid loglevel falls back to info and corrects the object (#22)", async () => {
     const Log = await loadLog();
     const log = Log.init("plugin", { loglevel: "debug" });
     const settings = { loglevel: invalid<LogSettings["loglevel"]>("INVALID") };
@@ -79,7 +107,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(debugSpy).not.toHaveBeenCalled();
   });
 
-  test("setSettings() keeps the plugin name from init()", async () => {
+  test("setSettings() keeps the plugin name from init() (#22)", async () => {
     const Log = await loadLog();
     const log = Log.init("plugin", { loglevel: "info" });
 
@@ -89,7 +117,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(infoSpy).toHaveBeenCalledWith("plugin", "hello");
   });
 
-  test("setSettings(null) uses default settings (info), like init() without settings", async () => {
+  test("setSettings(null) uses default settings (info), like init() without settings (#22)", async () => {
     const Log = await loadLog();
     const oldSettings: LogSettings = { loglevel: "debug" };
     const log = Log.init("plugin", oldSettings);
@@ -102,7 +130,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(debugSpy).not.toHaveBeenCalled();
   });
 
-  test("setSettings(undefined) uses default settings (info), like init() without settings", async () => {
+  test("setSettings(undefined) uses default settings (info), like init() without settings (#22)", async () => {
     const Log = await loadLog();
     const oldSettings: LogSettings = { loglevel: "debug" };
     const log = Log.init("plugin", oldSettings);

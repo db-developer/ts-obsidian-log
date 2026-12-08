@@ -1,3 +1,28 @@
+/**
+ * src/lib/types.ts: ts-obsidian-log
+ *
+ * The log levels and the types of the public API: {@link LogLevels},
+ * {@link LogLevel}, {@link NoticeLevel} and {@link LogSettings}.
+ *
+ * @module ts-obsidian-log/types
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #15 Swap info and debug in the level order
+ *  - #18 Export NoticeLevel and LogLevels, make notice() public
+ *  - #25 Generate the API documentation with TypeDoc
+ *  - #58 Clean up outdated and repetitive code comments
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
 // String constants of the levels, for use inside the library. Code outside
 // the library uses `LogLevels`.
 export const NONE = "none" as const;

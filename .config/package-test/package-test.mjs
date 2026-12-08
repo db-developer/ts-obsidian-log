@@ -1,5 +1,5 @@
 /**
- *  Licensed under the MIT license.
+ *  .config/package-test/package-test.mjs: ts-obsidian-log
  *
  *  Tests the packed package as a consumer would use it ("npm run
  *  test:package"): a temporary consumer project installs the .tgz from
@@ -7,25 +7,42 @@
  *  and runs the library in Node with a stub of "obsidian". The runtime
  *  check also verifies the banner and the inline sourcemap of index.js.
  *
- *  Issue: #56 (test the packed package as a consumer)
- *
  *  tarballName(), consumerFiles() and consumerSteps() are pure; run.mjs
  *  only adds the file system access and runs the steps.
+ *
+ *//*
+ *  Issues:
+ *  - #56 Test the packed package as a consumer
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 
 /**
+ * Names the type of a value for error messages.
+ *
  * @param   {unknown} value
  * @returns {string}  type name for error messages
+ * @issues #56
  */
 function typeName( value ) {
   return value === null ? "null" : typeof value;
 }
 
 /**
+ * Checks that a parameter is a string.
+ *
  * @param  {string}  fn     name of the checking function
  * @param  {string}  name   name of the parameter
  * @param  {unknown} value
  * @throws {TypeError}      if value is no string
+ * @issues #56
  */
 function requireString( fn, name, value ) {
   if ( typeof value !== "string" ) {
@@ -40,6 +57,7 @@ function requireString( fn, name, value ) {
  * @param   {string} version  the package version
  * @returns {string}          e.g. "ts-obsidian-log-2.1.0.tgz", "scope-example-1.0.0.tgz"
  * @throws  {TypeError}       if name or version is no string
+ * @issues #56
  */
 export function tarballName( name, version ) {
   requireString( "tarballName", "name", name );
@@ -158,8 +176,11 @@ const SMOKE_MJS = [
 ].join( "\n" );
 
 /**
+ * Returns the tsconfig of the consumer project for one moduleResolution.
+ *
  * @param   {"bundler" | "node16"} resolution  the moduleResolution to check with
  * @returns {string}                           tsconfig.<resolution>.json
+ * @issues #56
  */
 function tsconfig( resolution ) {
   return JSON.stringify({
@@ -181,6 +202,7 @@ function tsconfig( resolution ) {
  * @param   {string} tarball  path of the .tgz to install
  * @returns {Record<string, string>} file name (relative to the consumer project) → content
  * @throws  {TypeError}       if tarball is no string
+ * @issues #56
  */
 export function consumerFiles( tarball ) {
   requireString( "consumerFiles", "tarball", tarball );
@@ -211,6 +233,7 @@ export function consumerFiles( tarball ) {
  * @param   {string} tsc     path of the TypeScript compiler script (typescript/bin/tsc)
  * @returns {import("./package-test.d.mts").Step[]}
  * @throws  {TypeError}      if a parameter is no string
+ * @issues #56
  */
 export function consumerSteps( node, npmCli, tsc ) {
   requireString( "consumerSteps", "node", node );

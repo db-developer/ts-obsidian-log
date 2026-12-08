@@ -1,12 +1,25 @@
 /**
- * Tests of the sourcemap helpers `.config/rollup/sourcemap.mjs`.
+ * src/test/@config/rollup/00.03.sourcemap.test.ts: ts-obsidian-log
  *
- * Issue: #69 (the inline sourcemap points to sources outside the package)
+ * Tests of the sourcemap helpers `.config/rollup/sourcemap.mjs`.
  *
  * Covers: `null` / `undefined` parameter checks, the conversion of source
  * paths from the repository layout (`build/lib/` → `../../src/...`) to the
  * package layout (`lib/` → `../src/...`), Windows path separators, paths
  * that stay unchanged, and paths that would leave the package.
+ *
+ *//*
+ *  Issues:
+ *  - #69 Bug: the inline sourcemap points to sources outside the package
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { fileURLToPath } from "node:url";
 import path from "node:path";

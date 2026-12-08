@@ -1,8 +1,28 @@
 /**
+ * src/lib/log.internal.ts: ts-obsidian-log
+ *
  * Internal helpers of {@link Log}. They are not part of the public API:
  * `index.ts` does not export them.
  *
- * @packageDocumentation
+ * @module ts-obsidian-log/log.internal
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #10 Add linting
+ *  - #15 Swap info and debug in the level order
+ *  - #17 Debug warning is never shown
+ *  - #20 Accept unknown errors in error() and notice()
+ *  - #58 Clean up outdated and repetitive code comments
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { DEBUG,
          ERROR,
@@ -39,6 +59,8 @@ declare const __PLUGIN_NAME__: string | undefined;
  *
  * @returns
  *   The resolved plugin name.
+ *
+ * @issues none (initial implementation)
  */
 export function resolvePluginName(pluginname?: string): string {
   if (pluginname) return pluginname;
@@ -87,6 +109,8 @@ const LOG_LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
  * @example
  * isEnabled("info", "debug"); // true
  * isEnabled("debug", "info"); // false
+ *
+ * @issues initial implementation, #15
  */
 export function isEnabled( msglvl: ExclusiveLogLevel, setlvl: LogLevel): boolean {
   if (setlvl === NONE) return false;
@@ -110,6 +134,8 @@ export function isEnabled( msglvl: ExclusiveLogLevel, setlvl: LogLevel): boolean
  * @example
  * isLogLevel("debug"); // true
  * isLogLevel("verbose"); // false
+ *
+ * @issues none (initial implementation)
  */
 export function isLogLevel(value: unknown): value is LogLevel {
   return typeof value === "string" && LOG_LEVEL_SET.has(value);
@@ -133,6 +159,8 @@ const NOTICE_LEVEL_SET: ReadonlySet<string> = new Set<string>([
  *   The value to check.
  * @returns
  *   `true` if the value is one of the notice level strings, `false` otherwise.
+ *
+ * @issues #20
  */
 function isNoticeLevel(value: unknown): value is NoticeLevel {
   return typeof value === "string" && NOTICE_LEVEL_SET.has(value);
@@ -157,6 +185,7 @@ function isNoticeLevel(value: unknown): value is NoticeLevel {
  * @param level - The second argument of `notice()`: a notice level, no
  *   level, or a caught error value.
  * @returns The log level of the console output.
+ * @issues initial implementation, #20
  */
 export function getLogLevel(level?: unknown): ExclusiveLogLevel {
   if (level === undefined || level === null) {
@@ -184,6 +213,8 @@ export function getLogLevel(level?: unknown): ExclusiveLogLevel {
  *   The caught error value.
  * @returns
  *   A text describing the value.
+ *
+ * @issues #20
  */
 export function describeError(value: unknown): string {
   if (value instanceof Error) return value.toString();
@@ -206,6 +237,8 @@ export function describeError(value: unknown): string {
  *   Optional logger settings provided by the caller.
  * @returns
  *   A valid {@link LogSettings} object: the given one or a new default.
+ *
+ * @issues none (initial implementation)
  */
 export function resolveSettings(settings?: LogSettings): LogSettings {
   if (!settings) {
@@ -254,6 +287,8 @@ const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are
  * let debugWarningShown = false;
  * debugWarningShown = showDebugWarning(debugWarningShown, DEBUG, "MyPlugin");
  * // warning printed, debugWarningShown is now true
+ *
+ * @issues initial implementation, #17
  */
 export function showDebugWarning(shown: boolean, msglvl: LogLevel, pluginname: string): boolean {
   if (shown) return shown;

@@ -1,8 +1,21 @@
 /**
+ * .config/dist/extract.d.mts: ts-obsidian-log
+ *
  * Types of the extraction script (`extract.mjs`), so the tests in
  * `src/test/@config/dist/` can import it with type checking.
  *
- * Issue: #29 (build into build/ and extract the package into dist/)
+ *//*
+ *  Issues:
+ *  - #29 Build into build/ and extract the package into dist/
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 
 /** A copy job: source relative to the project root, target relative to `dist/`. */

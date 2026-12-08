@@ -1,8 +1,21 @@
 /**
+ * .config/typedoc/navigation.d.mts: ts-obsidian-log
+ *
  * Types of the TypeDoc navigation plugin (`navigation.mjs`), so the tests in
  * `src/test/@config/typedoc/` can import it with type checking.
  *
- * Issue: #25 (generate the API documentation with TypeDoc)
+ *//*
+ *  Issues:
+ *  - #25 Generate the API documentation with TypeDoc
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 
 /** The markdownlint directive placed at the top of every generated page. */

@@ -1,7 +1,7 @@
 /**
- * Tests of the console functions that `Log` returns from its getters.
+ * src/test/03.04.log.console-binding.test.ts: ts-obsidian-log
  *
- * Issue: #36 (preserve the caller's location in console output)
+ * Tests of the console functions that `Log` returns from its getters.
  *
  * `debug`, `log`, `info`, `warn` and `error` are getters. They return the
  * console function bound to the plugin name when the level is enabled, and
@@ -10,6 +10,19 @@
  * location itself cannot be observed in Vitest; these tests cover the
  * observable behavior: binding, prefix, arguments, level check at access
  * time, `setSettings()` and the one-time debug warning.
+ *
+ *//*
+ *  Issues:
+ *  - #36 Preserve the caller's location in console output
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -23,13 +36,23 @@ let debugSpy: MockInstance<typeof console.debug>;
 let infoSpy:  MockInstance<typeof console.info>;
 let errorSpy: MockInstance<typeof console.error>;
 
-/** Loads a fresh `Log` module; it captures the console spies created before. */
+/**
+ * Loads a fresh `Log` module; it captures the console spies created before.
+ *
+ * @returns The class `Log` of the freshly loaded module.
+ * @issues #36
+ */
 async function loadLog() {
   const { Log } = await import("../lib/log");
   return Log;
 }
 
-/** Returns the calls of `console.warn` that carry the debug warning. */
+/**
+ * Returns the calls of `console.warn` that carry the debug warning.
+ *
+ * @returns The arguments of each such call.
+ * @issues #36
+ */
 function debugWarnings() {
   return warnSpy.mock.calls.filter(
     (args) => typeof args[1] === "string" && args[1].includes(WARNING_TEXT)

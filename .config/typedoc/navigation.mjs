@@ -1,5 +1,5 @@
 /**
- *  Licensed under the MIT license.
+ *  .config/typedoc/navigation.mjs: ts-obsidian-log
  *
  *  TypeDoc plugin for the generated Markdown API documentation (docs/API/).
  *  It adds the navigation line of the root files (README.md, ROADMAP.md, ...)
@@ -7,10 +7,22 @@
  *  directive: generated pages repeat headings such as "Parameters" and
  *  "Returns" once per method, and contain HTML anchors.
  *
- *  Issue: #25 (generate the API documentation with TypeDoc)
- *
  *  All functions except load() are pure; load() only binds decorate() to
  *  TypeDoc's page event, so the plugin can be tested without TypeDoc.
+ *
+ *//*
+ *  Issues:
+ *  - #25 Generate the API documentation with TypeDoc
+ *  - #58 Clean up outdated and repetitive code comments
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 
 /** Root files linked by the navigation line, in the order of the other root files. */
@@ -33,10 +45,13 @@ const HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
 const FENCE   = /^\s*(```|~~~)/;
 
 /**
+ * Checks that a parameter is a string.
+ *
  * @param   {unknown} value
  * @param   {string}  name   parameter name for the error message
  * @returns {asserts value is string}
  * @throws  {TypeError}      if value is no string
+ * @issues #25
  */
 function assertString( value, name ) {
   if ( typeof value !== "string" ) {
@@ -45,8 +60,11 @@ function assertString( value, name ) {
 }
 
 /**
+ * Returns the headings of a Markdown page.
+ *
  * @param   {string} markdown
  * @returns {{ level: number, text: string, line: number }[]} headings outside fenced code blocks
+ * @issues #25
  */
 function headings( markdown ) {
   /** @type {{ level: number, text: string, line: number }[]} */
@@ -61,8 +79,11 @@ function headings( markdown ) {
 }
 
 /**
+ * Turns a heading text into its GitHub anchor.
+ *
  * @param   {string} text  heading text
  * @returns {string}       GitHub anchor without duplicate suffix
+ * @issues #25
  */
 function slug( text ) {
   return text.toLowerCase().replace( /[^\p{L}\p{N}\s_-]/gu, "" ).trim().replace( /\s/g, "-" );
@@ -75,6 +96,7 @@ function slug( text ) {
  * @param   {string}   markdown
  * @returns {string[]}
  * @throws  {TypeError} if markdown is no string
+ * @issues #25
  */
 export function headingAnchors( markdown ) {
   assertString( markdown, "markdown" );
@@ -89,9 +111,12 @@ export function headingAnchors( markdown ) {
 }
 
 /**
+ * Returns a navigation line: the jump link, then the links to the root files.
+ *
  * @param   {string} jump  the "[\[TOP\]](...)" or "[\[BOTTOM\]](...)" link
  * @returns {string}       jump link, then links to the root files
  * @throws  {TypeError}    if jump is no string
+ * @issues #25
  */
 export function navigationLine( jump ) {
   assertString( jump, "jump" );
@@ -107,6 +132,7 @@ export function navigationLine( jump ) {
  * @returns {string}
  * @throws  {TypeError} if markdown is no string
  * @throws  {Error}     if the page has no level 1 heading
+ * @issues #25
  */
 export function addNavigation( markdown ) {
   assertString( markdown, "markdown" );
@@ -126,18 +152,25 @@ export function addNavigation( markdown ) {
 }
 
 /**
+ * Decorates a generated Markdown page: the markdownlint directive first,
+ * then the page with its navigation lines.
+ *
  * @param   {string} markdown
  * @returns {string}    the page with markdownlint directive and navigation lines
  * @throws  {TypeError} if markdown is no string
  * @throws  {Error}     if the page has no level 1 heading
+ * @issues #25
  */
 export function decorate( markdown ) {
   return `${ LINT_DIRECTIVE }\n\n${ addNavigation( markdown ) }`;
 }
 
 /**
+ * Tells whether a generated page is a Markdown page.
+ *
  * @param   {unknown} filename
  * @returns {boolean} true for a Markdown page, false otherwise (also for no string)
+ * @issues #25
  */
 export function isMarkdownPage( filename ) {
   return typeof filename === "string" && filename.endsWith( ".md" );
@@ -148,6 +181,7 @@ export function isMarkdownPage( filename ) {
  *
  * @param   {import("./navigation.d.mts").ApplicationLike} app  the TypeDoc application
  * @throws  {TypeError} if app is no object
+ * @issues #25
  */
 export function load( app ) {
   if ( app === null || typeof app !== "object" ) {

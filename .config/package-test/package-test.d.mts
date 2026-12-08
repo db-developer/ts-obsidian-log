@@ -1,8 +1,21 @@
 /**
+ * .config/package-test/package-test.d.mts: ts-obsidian-log
+ *
  * Types of the package test helpers (`package-test.mjs`), so the tests in
  * `src/test/@config/package-test/` can import them with type checking.
  *
- * Issue: #56 (test the packed package as a consumer)
+ *//*
+ *  Issues:
+ *  - #56 Test the packed package as a consumer
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 
 /** A step of the package test: a command run in the consumer project. */

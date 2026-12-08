@@ -1,9 +1,35 @@
+/**
+ * src/test/03.01.log.public-methods.test.ts: ts-obsidian-log
+ *
+ * Tests of the logging getters `debug`, `log`, `info`, `warn` and `error`.
+ *
+ * Covers: each level logs through its console function with the plugin name
+ * as prefix, a less verbose log level suppresses the output, and `error`
+ * takes caught values of any type, including `null` and `undefined`.
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #10 Add linting
+ *  - #12 Export Notice from the Obsidian mock
+ *  - #15 Swap info and debug in the level order
+ *  - #20 Accept unknown errors in error() and notice()
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
 
-  test("debug() logs via console.debug when loglevel allows it", async () => {
+  test("debug() logs via console.debug when loglevel allows it (initial implementation)", async () => {
     vi.resetModules();
 
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
@@ -18,7 +44,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     debugSpy.mockRestore();
   });
 
-  test("debug() does not log when loglevel is less verbose (info)", async () => {
+  test("debug() does not log when loglevel is less verbose (info) (#15)", async () => {
     vi.resetModules();
 
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
@@ -33,7 +59,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     debugSpy.mockRestore();
   });
 
-  test("debug() does not log when loglevel is lower (warn)", async () => {
+  test("debug() does not log when loglevel is lower (warn) (initial implementation)", async () => {
     vi.resetModules();
 
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
@@ -48,7 +74,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     debugSpy.mockRestore();
   });
 
-  test("info() logs via console.info", async () => {
+  test("info() logs via console.info (initial implementation)", async () => {
     vi.resetModules();
 
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
@@ -63,7 +89,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     infoSpy.mockRestore();
   });
 
-  test("warn() logs via console.warn", async () => {
+  test("warn() logs via console.warn (initial implementation)", async () => {
     vi.resetModules();
 
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -78,7 +104,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     warnSpy.mockRestore();
   });
 
-  test("log() logs via console.log", async () => {
+  test("log() logs via console.log (initial implementation)", async () => {
     vi.resetModules();
 
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
@@ -95,7 +121,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
   // Since 2.0.0 (#20), the error comes right after the plugin name;
   // before, it was appended after the additional data.
-  test("error() logs via console.error with the Error right after the plugin name", async () => {
+  test("error() logs via console.error with the Error right after the plugin name (#20)", async () => {
     vi.resetModules();
 
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -112,7 +138,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     errorSpy.mockRestore();
   });
 
-  test("error() accepts caught values that are not an Error", async () => {
+  test("error() accepts caught values that are not an Error (#20)", async () => {
     vi.resetModules();
 
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -134,7 +160,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     errorSpy.mockRestore();
   });
 
-  test("error() passes null and undefined through unchanged", async () => {
+  test("error() passes null and undefined through unchanged (#20)", async () => {
     vi.resetModules();
 
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});

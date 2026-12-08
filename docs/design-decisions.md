@@ -112,6 +112,40 @@ sources and with paths outside the package, Vite warned for every source;
 with the sources included, it does not (checked in a consumer project on
 2026-12-08). The sources make `index.js` about 50 KB instead of 10 KB.
 
+## Issue references are a doc comment tag `@issues`
+
+**Context:** The knowledge base requires every function to name the issue
+that created it and the issues that changed its behavior, and every file
+to list all issues implemented in it. A second comment per function only
+for the issue would double the comments, and issue numbers in the
+generated API documentation are of no use to its readers.
+
+**Decision:**
+
+- Each file lists its issues in its header, after `*//*` in a plain
+  comment, which TypeDoc does not read. Copyright, license and
+  contributors stand there too.
+- Each function and method names its issues with the custom tag
+  `@issues` as the last tag of its doc comment, e.g.
+  `@issues initial implementation, #36`. `initial implementation` marks
+  code from before issues were tracked.
+- `.config/tsc/tsdoc.json` defines the tag, so TypeDoc knows it, and
+  `excludeTags` in `.config/typedoc/typedoc.json` keeps it out of the API
+  documentation. `excludeTags` replaces TypeDoc's default list, so the
+  default tags are listed with it.
+
+**Consequences:**
+
+- One doc comment per function, and the API documentation shows neither
+  issues nor copyright.
+- `@issues` is not a TSDoc or JSDoc standard tag. A tool that does not
+  know it warns (TypeDoc without `tsdoc.json`) or shows it.
+- The type definitions (`build/lib/index.d.ts`) keep the doc comments, so
+  an editor shows `@issues` in the tooltip of a member. The issue numbers
+  are public on GitHub; this is accepted.
+- Test names end with the issue they verify, e.g. `(#36)` or
+  `(initial implementation)`, so the test output shows it.
+
 ## This file is not part of the npm package
 
 **Context:** These decisions explain the code to reviewers of the
