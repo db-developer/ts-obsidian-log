@@ -42,7 +42,9 @@ The roadmap is intentionally lightweight and pragmatic.
 ### 4. Notice Customization
 
 - Optional configuration for notice duration
-- Optional opt-out for automatic notices per call
+- ✘ ~~Optional opt-out for automatic notices per call~~ rejected: a call
+  without a notice is a logging call, e.g. `logger.info(...)` instead of
+  `logger.notice(...)` (#64)
 
 ---
 
@@ -55,9 +57,9 @@ The roadmap is intentionally lightweight and pragmatic.
 
 ### 6. Advanced Logging
 
-- Structured logging (key/value metadata)
-- Optional log grouping or namespaces
-- Logging to files
+- ✘ ~~Structured logging (key/value metadata)~~ rejected, see [Non-Goals](#non-goals)
+- ✘ ~~Optional log grouping or namespaces~~ rejected, see [Non-Goals](#non-goals)
+- ✘ ~~Logging to files~~ rejected, see [Non-Goals](#non-goals)
 
 ---
 
@@ -69,6 +71,13 @@ The following are explicitly out of scope:
 - Network-based logging or telemetry
 - External configuration files
 - Heavy logging frameworks
+- Child loggers, log grouping or namespaces (#65)
+- Structured logging (key/value metadata) (#65)
+- Logging to files (#65)
+
+This package wraps the console functions and makes them switchable through
+the plugin settings; it is not a logging framework (see
+[What This Package Is Not](README.md#what-this-package-is-not)).
 
 ---
 

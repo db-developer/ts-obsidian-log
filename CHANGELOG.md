@@ -12,6 +12,11 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- README: new section "What This Package Is Not"; child loggers,
+  namespaces, structured logging and logging to files are ROADMAP
+  non-goals (#65).
+- ROADMAP: the per-call opt-out for notices is rejected; a call without a
+  notice is a logging call (#64).
 - `index.js` starts with a banner: package name, version, license and
   repository URL (#58).
 - Revised TSDoc comments and API documentation (#58):

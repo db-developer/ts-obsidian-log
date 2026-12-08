@@ -12,7 +12,7 @@
 
 [\[BOTTOM\]](#project-structure) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
 
-[Motivation](#motivation) • [Features](#features) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Testing](#testing-plugins-that-use-ts-obsidian-log) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
+[Motivation](#motivation) • [Features](#features) • [Not a Framework](#what-this-package-is-not) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Testing](#testing-plugins-that-use-ts-obsidian-log) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
 
 ---
 
@@ -49,6 +49,24 @@ This module is therefore designed to:
 - User-facing notices via Obsidian’s `Notice`
 - Clear separation between logging severity and notice display
 - Fully type-safe (TypeScript)
+
+---
+
+## What This Package Is Not
+
+`ts-obsidian-log` is a thin wrapper around `console.debug`, `log`, `info`,
+`warn` and `error` that a plugin's settings can switch on and off, plus
+Obsidian notices. It is not a logging framework like log4j or winston:
+
+- no child loggers, categories or namespaces: every message carries the
+  plugin name only
+- no appenders: no log files, no network logging, no telemetry
+- no formatters or structured (key/value) logging: the arguments go to the
+  console unchanged
+- no configuration besides the log level in the plugin settings
+
+If your plugin needs any of this, use a logging framework instead. The
+ROADMAP lists these items as [non-goals](ROADMAP.md#non-goals).
 
 ---
 

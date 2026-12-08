@@ -85,3 +85,10 @@
 **Context:** #71 changed many CRLF source files with shell scripts.
 **Insight:** `sed -i` in Git Bash rewrites a CRLF file with LF line endings; perl with `-i` and `:raw` I/O keeps them. A pattern such as `^ \*/` for the end of a doc comment also matches the `*//*` line of the file headers.
 **For future sessions:** Edit CRLF files with the Edit tool or perl, not `sed -i`; check line endings with `file` after bulk edits.
+
+
+### 2026-12-08 – Issue numbers at the start of a wrapped Markdown line
+
+**Context:** #65, a new entry in `docs/design-decisions.md`.
+**Insight:** A wrapped paragraph line that starts with `#65` is read as a heading without a space (markdownlint MD018).
+**For future sessions:** When wrapping Markdown, never start a line with an issue number; write `Issue #65` or move the break.
