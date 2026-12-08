@@ -28,22 +28,22 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { Notice             } from "obsidian";
-import { DEBUG, 
-         ERROR, 
+import { Notice           } from "obsidian";
+import { DEBUG,
+         ERROR,
          INFO,
          LOG,
          SUCCESS,
          WARN,
          ExclusiveLogLevel,
          LogSettings,
-         NoticeLevel        } from "./types"
+         NoticeLevel      } from "./types";
 import { describeError,
          isEnabled,
          getLogLevel,
          resolvePluginName,
          resolveSettings,
-         showDebugWarning   } from "./log.internal"
+         showDebugWarning } from "./log.internal";
 
 /**
  * The console functions per level, captured when this module loads (see
@@ -147,8 +147,8 @@ export class Log {
    * @issues initial implementation, #38
    */
   public static init(pluginname?: string, settings?: LogSettings): Log {
-    if (! Log.singleton) {
-      Log.singleton = new Log(resolvePluginName(pluginname), 
+    if (!Log.singleton) {
+      Log.singleton = new Log(resolvePluginName(pluginname),
                               resolveSettings(settings));
     }
     return Log.singleton;
@@ -303,7 +303,7 @@ export class Log {
     })();
     // messageEl needs Obsidian 1.8.7 (see peerDependencies)
     if (cssClass) n.messageEl.addClass(cssClass);
-  }  
+  }
 
   /**
    * Logs a debug message: `logger.debug(...data)`.

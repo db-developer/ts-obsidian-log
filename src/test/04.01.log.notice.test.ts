@@ -25,11 +25,11 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath } from "node:url";
-import path from "node:path";
+import { fileURLToPath    } from "node:url";
+import   path               from "node:path";
 import type { NoticeLevel } from "../lib/types";
-import type { Notice } from "./__mocks__/obsidian";
-import { invalid } from "./helpers";
+import type { Notice      } from "./__mocks__/obsidian";
+import { invalid          } from "./helpers";
 
 // notices created by the Log instance loaded in the current test
 let notices: readonly Notice[] = [];

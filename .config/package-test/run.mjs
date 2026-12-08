@@ -21,11 +21,13 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import fs            from "node:fs";
-import os            from "node:os";
-import path          from "node:path";
-import { spawnSync } from "node:child_process";
-import { consumerFiles, consumerSteps, tarballName } from "./package-test.mjs";
+import   fs            from "node:fs";
+import   os            from "node:os";
+import   path          from "node:path";
+import { spawnSync   } from "node:child_process";
+import { consumerFiles,
+         consumerSteps,
+         tarballName } from "./package-test.mjs";
 
 /**
  * Runs a step and throws if it fails.

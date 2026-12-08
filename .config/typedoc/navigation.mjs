@@ -39,7 +39,7 @@ const END_PAGE = "endPage";
  * design (MD024, e.g. overloads), and they contain HTML anchors (MD033,
  * option useHTMLAnchors).
  */
-export const LINT_DIRECTIVE = '<!-- markdownlint-disable MD024 MD033 -->';
+export const LINT_DIRECTIVE = "<!-- markdownlint-disable MD024 MD033 -->";
 
 const HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
 const FENCE   = /^\s*(```|~~~)/;

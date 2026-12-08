@@ -29,8 +29,8 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import fs   from "node:fs";
-import path from "node:path";
+import   fs     from "node:fs";
+import   path   from "node:path";
 
 /** Fields of the project's package.json that are not distributed. */
 const REMOVED_FIELDS = [ "devDependencies", "scripts", "private" ];

@@ -18,7 +18,7 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { vi } from "vitest";
+import { vi        } from "vitest";
 import type { Mock } from "vitest";
 
 /** Mock of the Obsidian `Plugin`. */

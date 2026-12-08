@@ -24,10 +24,13 @@
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { fileURLToPath } from "node:url";
-import path from "node:path";
-import fs from "node:fs";
-import { consumerFiles, consumerSteps, tarballName } from "../../../../.config/package-test/package-test.mjs";
-import { defined, invalid } from "../../helpers";
+import   path            from "node:path";
+import   fs              from "node:fs";
+import { consumerFiles,
+         consumerSteps,
+         tarballName   } from "../../../../.config/package-test/package-test.mjs";
+import { defined,
+         invalid       } from "../../helpers";
 
 /** The public entry point of the library, three levels above this folder. */
 const INDEX_TS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../lib/index.ts");

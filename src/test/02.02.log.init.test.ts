@@ -25,18 +25,18 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath } from "node:url";
-import path from "node:path";
+import { fileURLToPath    } from "node:url";
+import   path               from "node:path";
+import type { LogSettings } from "../lib/types";
+import { invalid          } from "./helpers";
 
-vi.resetModules()
+vi.resetModules();
 
 const infoSpy  = vi.spyOn(console, "info" ).mockImplementation(() => {});
 const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
 
 // dynamic import after vi.resetModules(), so the Log singleton is fresh
 const { Log } = await import("../lib/log");
-import type { LogSettings } from "../lib/types";
-import { invalid } from "./helpers";
 
 describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
   beforeEach(() => {
