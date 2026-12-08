@@ -17,8 +17,8 @@ node_modules
 # build (coverage report goes to build/coverage)
 build/
 
-# Built library (dist/lib/) and packages (dist/*.tgz)
-dist/
+# The package extracted from build/ (only the dist/ folder in the project root)
+/dist/
 
 # Obsidian (project root is a vault)
 .obsidian/workspace.json
