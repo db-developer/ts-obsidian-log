@@ -87,6 +87,23 @@ Decided by the developer on 2026-12-07:
   Node.js at runtime; Node 24 is required only for development, and
   `.config/env.ps1` and the workflows pin it.
 
+Decided by the developer on 2026-12-08, after a code review:
+
+- Console functions captured at module load, the singleton and the mapping
+  of `success` to the `debug` level stay. The library is bundled into
+  exactly one plugin, and it exists to encapsulate the console calls.
+  `success` confirms what is normal and matters only when someone watches
+  for it on purpose, so it is debug output. These decisions, the inline
+  sourcemap and the behavior for an invalid `loglevel` set after validation
+  are recorded in `docs/design-decisions.md` (not in the README).
+- `invalid<T>()` is the cross-project answer to passing `null`,
+  `undefined` and invalid values in tests without `any`.
+- npm security recommendations for publishing are not evaluated by this
+  project; it follows them. This belongs to the knowledge base, not to the
+  project documentation. Token handling is not published.
+- The `engines` decision above stands; no Node.js version matrix and no
+  automated dependency updates (dependency versions follow Obsidian).
+
 ## Architecture
 
 - TypeScript library, not an Obsidian plugin. Consuming plugins import it from
@@ -197,6 +214,14 @@ Decided by the developer on 2026-12-07:
     workflow. Before the release, check `NPM_TOKEN` (`gh secret list`, last
     update) and get the developer's confirmation that the token is still
     valid, as described in `AGENTS.md` section 3
+- [ ] **M6 Follow-ups from the code review of 2026-12-08** (see decisions)
+  - Feature issue: #35
+  - #36 Preserve the caller's location in console output (possibly 3.0.0)
+  - #37 Record the design decisions in `docs/design-decisions.md`
+  - #38 Declare the `Log` singleton field as possibly undefined
+  - #39 Bug: put the `types` condition first in `exports`
+  - #40 Clean up the console spies and private access in the init tests
+  - #41 Install dependencies with `npm ci` in the workflows
 
 ## Open questions
 
@@ -251,3 +276,4 @@ Decided by the developer on 2026-12-07:
 - 2026-12-08 – #31 – prepared – release 2.0.1: version raised, `repository`, `homepage` and `bugs` added, CHANGELOG dated
 - 2026-12-08 – #31 – done – release 2.0.1 published through the release workflow (`npm publish ./dist`), npm `latest` = 2.0.1
 - 2026-12-08 – #33 – done – CHANGELOG.md restructured as defined in the knowledge base: heading, navigation line, introduction, `[Unreleased]` section, releases, navigation line, MD024 comment
+- 2026-12-08 – M6 – created – code review; decisions recorded; feature issue #35 with #36–#41 created
