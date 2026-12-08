@@ -16,17 +16,9 @@ import { describeError,
          showDebugWarning   } from "./log.internal"
 
 /**
- * Maps each enabled {@link LogLevel} (excluding "none") to the corresponding
- * console method used to output messages.
- *
- * This mapping allows the logger to call the correct console function
- * dynamically based on the message's log level.
- *
- * The "none" level is excluded because it disables all logging.
- *
- * @example
- * CONSOLE_FN["error"]("This is an error message");
- * CONSOLE_FN["info"]("This is an informational message");
+ * The console functions per level, captured when this module loads (see
+ * `docs/design-decisions.md`). The constructor of {@link Log} binds them
+ * once to `console` and the plugin name.
  */
 const CONSOLE_FN: Record<ExclusiveLogLevel, (...args: unknown[]) => void> = {
   error: console.error,
@@ -43,23 +35,29 @@ const CONSOLE_FN: Record<ExclusiveLogLevel, (...args: unknown[]) => void> = {
 const NOOP: (...data: unknown[]) => void = () => {};
 
 /**
- * Logger class providing structured, level-based logging for plugins or applications.
+ * Level-based console logging and Obsidian notices for a plugin.
  *
- * Supports multiple log levels, runtime validation of settings, and
- * safe console output. Each logger instance is tied to a specific
- * plugin or module name, which is prefixed to all log messages.
+ * `Log` is a singleton: {@link Log.init} creates the instance on its first
+ * call and returns it on every later call. Every plugin bundles its own
+ * copy of the library, so there is one instance per plugin. It cannot be
+ * reset, and its plugin name cannot be changed later. Other modules of the
+ * plugin get the instance with `Log.init()` without arguments.
  *
- * Features:
+ * Every console output is prefixed with the plugin name; a Notice shows
+ * the message as given.
  *
- * - Log levels: "none", "error", "warn", "info", "log", "debug"
- * - Runtime validation of log level settings
- * - Conditional logging based on configured level
- * - Convenience methods for all standard console methods
- * - Optional integration with UI notices (e.g., Obsidian)
+ * **Logging getters:** `debug`, `log`, `info`, `warn` and `error` are
+ * getters. Each returns the matching console function, bound to `console`
+ * and the plugin name, so the developer tools show the caller's file and
+ * line. If the level of the getter is disabled by
+ * {@link LogSettings.loglevel}, it returns a function that does nothing.
  *
- * @remarks
- * This class may be extended in the future to support logging to files,
- * allowing log persistence beyond console output.
+ * The level is checked when the getter is read, not when the returned
+ * function is called. Calls such as `logger.info("message")` therefore
+ * always follow the current log level; a stored reference
+ * (`const info = logger.info`) does not follow later changes.
+ *
+ * {@link Log.notice} logs a message and also shows an Obsidian `Notice`.
  *
  * @example
  * ```ts
@@ -67,67 +65,55 @@ const NOOP: (...data: unknown[]) => void = () => {};
  * logger.info("Plugin initialized");
  * logger.error(new Error("Something went wrong"));
  * ```
+ *
+ * @remarks
+ * - The console functions are captured when the library is loaded. If the
+ *   console is replaced later (e.g. by test spies or another plugin), the
+ *   logger keeps using the original functions.
+ * - The plugin name is the first argument of every console call, so format
+ *   specifiers such as `%c`, `%o` or `%s` in a message have no effect.
+ *
+ * @since 1.0.0
  */
 export class Log {
-  /**
-   * Holds the single instance of the {@link Log} class.
-   *
-   * This implements the singleton pattern: only the first call to {@link Log.init}
-   * creates the instance. Subsequent calls return this same object.
-   *
-   * ⚠️ Important:
-   *
-   * - The `pluginname` is set **only once**.
-   * - Mutations to `settings` during runtime (e.g., via Obsidian plugin settings)
-   *   are still reflected in the singleton instance; the settings object
-   *   itself can be replaced with {@link Log.setSettings}.
-   * - This field is private and should **never be accessed directly**.
-   * - The field is `undefined` until the first call to {@link Log.init}.
-   */
+  /** The single instance; `undefined` until the first {@link Log.init}. */
   private static singleton: Log | undefined;
 
   /**
-   * Tracks whether the initial debug warning has been displayed.
-   *
-   * This flag ensures that the warning about Chrome DevTools verbosity
-   * is logged only once, before the first debug-level message is emitted.
-   *
-   * @internal
+   * Whether the one-time debug warning has been shown (see
+   * `showDebugWarning` in `log.internal.ts`).
    */
   private static debugWarningShown = false;
-  
+
   /**
    * Creates or returns the singleton {@link Log} instance.
    *
-   * This method implements the singleton pattern:
-   *
-   * - The **first call** to `init()` creates a new `Log` instance using
-   *   the provided `pluginname` and `settings`.
-   * - **Subsequent calls** return the existing instance; new values for
-   *   `pluginname` or `settings` are ignored, though the internal
-   *   `loglevel` of the `settings` object may still change at runtime.
-   *
-   * NOTE:
-   *
-   * - The `settings` object serves as a vehicle for the desired initial
-   *   log level. Its `loglevel` property may be mutated during runtime via
-   *   Obsidian plugin settings. To replace the object itself (e.g. after
-   *   `loadSettings()` created a new one), call {@link Log.setSettings}.
-   * - The `pluginname` is only applied once and prefixed to all log messages.
+   * - The **first call** creates the instance with the given `pluginname`
+   *   and `settings`.
+   * - **Later calls** return the same instance and ignore their arguments.
+   *   To replace the settings object, call {@link Log.setSettings}.
    *
    * @param pluginname
-   *   A short identifier for the plugin or module using the logger.
-   *   Only the first value provided is applied.
+   *   A short identifier for the plugin, prefixed to all console output. If
+   *   it is missing or empty, the name injected at build time
+   *   (`__PLUGIN_NAME__`) is used, otherwise `"unknown-plugin"`.
    * @param settings
-   *   Optional configuration object controlling the logger behavior.
-   *   If omitted or invalid, defaults to `{ loglevel: "info" }`.
+   *   The settings object the logger reads its log level from (see
+   *   {@link LogSettings}). Without settings (also `null` at runtime, e.g.
+   *   from stored plugin data), `{ loglevel: "info" }` is used; an invalid
+   *   `loglevel` is set to `"info"` in the given object.
    * @returns
    *   The singleton {@link Log} instance. Always returns the same object.
    *
    * @example
-   * const logger1 = Log.init("MyPlugin", { loglevel: "debug" });
-   * const logger2 = Log.init("OtherPlugin", { loglevel: "error" });
-   * console.assert(logger1 === logger2); // ✅ true
+   * // main.ts
+   * const logger = Log.init("MyPlugin", { loglevel: "debug" });
+   *
+   * // another module of the same plugin: the same instance
+   * const sameLogger = Log.init();
+   * console.assert(logger === sameLogger); // true
+   *
+   * @since 1.0.0
    */
   public static init(pluginname?: string, settings?: LogSettings): Log {
     if (! Log.singleton) {
@@ -138,26 +124,17 @@ export class Log {
   }
 
   /**
-   * Private constructor for the {@link Log} class.
+   * Creates the instance; called only by {@link Log.init}, which resolves
+   * and validates the arguments. Binds the console functions once to the
+   * plugin name.
    *
-   * Instances should be created via {@link Log.init} to ensure proper
-   * runtime validation of settings.
-   * 
-   * NOTE:
-   * The provided `settings` object is a vehicle for the desired
-   * type of logging. The internal value of loglevel may be changed by
-   * Obsidian/Plugin settings; the object itself is replaced only through
-   * {@link Log.setSettings}.
-   * DO NOT clone or freeze settings! Use them as provided.
+   * The settings object is used as provided, not cloned or frozen, so
+   * changes of its `loglevel` take effect.
    *
    * @param pluginname
-   *   The name of the plugin or module, used as a prefix for all log messages.
+   *   The plugin name, prefixed to all output.
    * @param settings
-   *   The validated {@link LogSettings} object controlling log behavior.
-   *
-   * @remarks
-   * The constructor is private to enforce the use of the static `init`
-   * method for proper initialization and validation.
+   *   The validated settings object.
    */
   private constructor(private readonly pluginname: string, private settings: LogSettings) {
     this.bound = {
@@ -206,52 +183,53 @@ export class Log {
    * Use this when the plugin replaces its settings object, e.g. when
    * `loadSettings()` creates a new one: `Log` keeps a reference to the object
    * it received, so without this call it would keep reading the old one.
-   * After the call, mutations of the new object take effect immediately,
-   * mutations of the old one no longer do.
+   * After the call, mutations of the new object take effect at the next
+   * read of a logging getter; mutations of the old one no longer do.
    *
-   * The new object is validated like in {@link Log.init}:
+   * The new object is validated like in {@link Log.init} and used as
+   * provided, not cloned or frozen:
    *
    * - An invalid `loglevel` is set to the default `"info"` in the given
-   *   object (the object is mutated, not copied).
-   * - Without settings (`null` or `undefined`), a new default settings
-   *   object `{ loglevel: "info" }` is used.
+   *   object.
+   * - If the settings are missing at runtime (`null` or `undefined`, e.g.
+   *   when the plugin's stored data has no `log` entry), a new default
+   *   settings object `{ loglevel: "info" }` is used. The plugin cannot
+   *   reach that object, so give `setSettings()` an object of its own
+   *   settings, as in the example.
    *
    * The plugin name from {@link Log.init} stays unchanged.
-   *
-   * DO NOT clone or freeze settings! They are used as provided.
    *
    * @param settings
    *   The new settings object.
    *
    * @example
    * async loadSettings() {
-   *   this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
-   *   this.log.setSettings(this.settings.log);
+   *   const data = await this.loadData();
+   *   // merge log separately: a shallow merge would share DEFAULT_SETTINGS.log
+   *   this.settings = { ...DEFAULT_SETTINGS, ...data,
+   *                     log: { ...DEFAULT_SETTINGS.log, ...data?.log } };
+   *   this.logger.setSettings(this.settings.log);
    * }
+   *
+   * @since 2.0.0
    */
   public setSettings(settings: LogSettings): void {
     this.settings = resolveSettings(settings);
   }
 
   /**
-   * Internal helper method that logs a message to the console if its level
-   * is enabled according to the current {@link LogSettings.loglevel}.
-   *
-   * This method handles the core logic for level-based logging and
-   * automatically prefixes messages with the plugin name.
+   * Logs a message at the given level, if the level is enabled. Used by
+   * {@link Log.notice}.
    *
    * @param msglvl
-   *   The log level of the message. "none" is excluded since it disables logging.
+   *   The log level of the message.
    * @param args
-   *   The message arguments to pass to the console method.
+   *   The values to log after the plugin name.
    *
    * @remarks
-   * This method is used by {@link Log.notice}. Its console output shows this
-   * line of the library as its source, not the caller's line; the logging
-   * getters (`debug`, `log`, `info`, `warn`, `error`) avoid that.
-   *
-   * @example
-   * this.logger("debug", "Debugging value:", someVariable);
+   * Its console output shows this line of the library as its source, not
+   * the caller's line; the logging getters (`debug`, `log`, `info`, `warn`,
+   * `error`) avoid that.
    */
   private logger(
     msglvl: ExclusiveLogLevel,
@@ -261,15 +239,13 @@ export class Log {
   }
 
   /**
-   * Private helper to show a Notice in Obsidian.
+   * Shows a Notice with the CSS class of the level: `notice-error`,
+   * `notice-warn`, `notice-info` or `notice-success`; `"log"` adds no
+   * class. The classes only color the Notice if the consuming plugin
+   * defines them.
    *
    * @param message - The message text to display.
-   * @param level - Determines the CSS class applied for coloring:
-   *   - "error" → red
-   *   - "warn" → yellow
-   *   - "info" → blue
-   *   - "log" → neutral / default
-   *   - "success" → green
+   * @param level - The level that selects the CSS class.
    */
   private note(message: string, level: ExclusiveLogLevel | "success") {
     const n = new Notice(message);
@@ -285,122 +261,109 @@ export class Log {
         default:      return "";
       }
     })();
-    // was: noticeEl (deprecated since 0.9.7) => messageEl
+    // messageEl needs Obsidian 1.8.7 (see peerDependencies)
     if (cssClass) n.messageEl.addClass(cssClass);
   }  
 
   /**
-   * Logs a debug-level message to the console: `logger.debug(...data)`.
+   * Logs a debug message: `logger.debug(...data)`.
    *
-   * The message will only be output if the current logger level is
-   * "debug", the most verbose setting.
+   * Outputs only at the level `"debug"`, the most verbose setting. A
+   * one-time warning says that the console of the developer tools must be
+   * set to "Verbose" to show debug output. It appears at the first read of
+   * an enabled `debug` getter, even if the returned function is not called,
+   * or at the first debug-level {@link Log.notice}, whichever comes first.
    *
-   * This is a getter. It returns `console.debug`, bound to the plugin name,
-   * so the developer tools show the caller's file and line. If the level is
-   * disabled, it returns a function that does nothing. The level is checked
-   * when `logger.debug` is read, not when the returned function is called:
-   * a stored reference does not follow later changes of the log level.
-   * The one-time debug warning is shown at the first read while debug
-   * output is enabled.
+   * A getter since 2.1.0; see "Logging getters" at {@link Log}.
    *
-   * The returned function takes one or more values to log. They are
-   * forwarded directly to `console.debug`, prefixed with the plugin name.
+   * @returns
+   *   `console.debug`, bound to the plugin name, or a function that does
+   *   nothing.
    *
    * @example
    * logger.debug("Current state:", stateObject);
+   *
+   * @since 1.0.0
    */
   public get debug(): (...data: unknown[]) => void {
     return this.consoleFor(DEBUG);
   }
 
   /**
-   * Logs a general message to the console at the "log" level:
-   * `logger.log(...data)`.
+   * Logs a general message: `logger.log(...data)`.
    *
-   * The message will be output only if the current logger level
-   * includes "log" or a more verbose setting ("debug").
+   * Outputs at the levels `"log"` and `"debug"`.
    *
-   * This is a getter. It returns `console.log`, bound to the plugin name,
-   * so the developer tools show the caller's file and line. If the level is
-   * disabled, it returns a function that does nothing. The level is checked
-   * when `logger.log` is read, not when the returned function is called:
-   * a stored reference does not follow later changes of the log level.
+   * A getter since 2.1.0; see "Logging getters" at {@link Log}.
    *
-   * The returned function takes one or more values to log. They are
-   * forwarded directly to `console.log`, prefixed with the plugin name.
+   * @returns
+   *   `console.log`, bound to the plugin name, or a function that does
+   *   nothing.
    *
    * @example
    * logger.log("Plugin loaded successfully");
+   *
+   * @since 1.0.0
    */
   public get log(): (...data: unknown[]) => void {
     return this.consoleFor(LOG);
   }
 
   /**
-   * Logs an informational message to the console at the "info" level:
-   * `logger.info(...data)`.
+   * Logs an informational message: `logger.info(...data)`.
    *
-   * The message will be output if the current logger level is "info" or
-   * more verbose ("log" or "debug").
+   * Outputs at the levels `"info"`, `"log"` and `"debug"`.
    *
-   * This is a getter. It returns `console.info`, bound to the plugin name,
-   * so the developer tools show the caller's file and line. If the level is
-   * disabled, it returns a function that does nothing. The level is checked
-   * when `logger.info` is read, not when the returned function is called:
-   * a stored reference does not follow later changes of the log level.
+   * A getter since 2.1.0; see "Logging getters" at {@link Log}.
    *
-   * The returned function takes one or more values to log. They are
-   * forwarded directly to `console.info`, prefixed with the plugin name.
+   * @returns
+   *   `console.info`, bound to the plugin name, or a function that does
+   *   nothing.
    *
    * @example
    * logger.info("Initialization complete");
+   *
+   * @since 1.0.0
    */
   public get info(): (...data: unknown[]) => void {
     return this.consoleFor(INFO);
   }
 
   /**
-   * Logs a warning message to the console at the "warn" level:
-   * `logger.warn(...data)`.
+   * Logs a warning: `logger.warn(...data)`.
    *
-   * The message will be output if the current logger level is "warn" or more verbose
-   * ("info", "log", or "debug").
+   * Outputs at the levels `"warn"`, `"info"`, `"log"` and `"debug"`.
    *
-   * This is a getter. It returns `console.warn`, bound to the plugin name,
-   * so the developer tools show the caller's file and line. If the level is
-   * disabled, it returns a function that does nothing. The level is checked
-   * when `logger.warn` is read, not when the returned function is called:
-   * a stored reference does not follow later changes of the log level.
+   * A getter since 2.1.0; see "Logging getters" at {@link Log}.
    *
-   * The returned function takes one or more values to log. They are
-   * forwarded directly to `console.warn`, prefixed with the plugin name.
+   * @returns
+   *   `console.warn`, bound to the plugin name, or a function that does
+   *   nothing.
    *
    * @example
    * logger.warn("Configuration value is deprecated:", deprecatedValue);
+   *
+   * @since 1.0.0
    */
   public get warn(): (...data: unknown[]) => void {
     return this.consoleFor(WARN);
   }
 
   /**
-   * Logs an error message to the console at the "error" level:
-   * `logger.error(error, ...data)`.
+   * Logs an error: `logger.error(error, ...data)`.
    *
-   * The message will be output if the current logger level is "error" or more verbose
-   * ("warn", "info", "log", or "debug"). The error is logged right after the
-   * plugin name, followed by the additional data:
-   * `console.error(pluginname, error, ...data)`.
+   * Outputs at every level except `"none"`. The error comes right after
+   * the plugin name, followed by the additional data:
+   * `console.error(pluginname, error, ...data)`. The error may be any
+   * value, so a value caught in a `catch` block (type `unknown`) needs no
+   * cast; it is passed to the console unchanged, including `null` and
+   * `undefined`.
    *
-   * This is a getter. It returns `console.error`, bound to the plugin name,
-   * so the developer tools show the caller's file and line. If the level is
-   * disabled, it returns a function that does nothing. The level is checked
-   * when `logger.error` is read, not when the returned function is called:
-   * a stored reference does not follow later changes of the log level.
+   * A getter since 2.1.0; see "Logging getters" at {@link Log}.
    *
-   * The returned function takes the error to log first. It accepts any
-   * value, so a value caught in a `catch` block (type `unknown`) can be
-   * passed without a cast, and passes it to the console unchanged, including
-   * `null` and `undefined`. Optional additional values follow.
+   * @returns
+   *   `console.error`, bound to the plugin name, or a function that does
+   *   nothing.
    *
    * @example
    * try {
@@ -408,39 +371,35 @@ export class Log {
    * } catch (e) {
    *   logger.error(e, "Failed to execute someFunction");
    * }
+   *
+   * @since 1.0.0
    */
   public get error(): (error: unknown, ...data: unknown[]) => void {
     return this.consoleFor(ERROR);
   }
 
   /**
-   * Displays a notice in Obsidian and optionally logs it to the console.
+   * Shows an Obsidian Notice and logs the message to the console.
    *
-   * This method performs two actions:
+   * The level sets the log level of the console output and the kind of
+   * Notice. The console output follows the current
+   * {@link LogSettings.loglevel}; the Notice is shown regardless of it.
    *
-   * 1. Logs the message via the internal logger, respecting the current
-   *    `LogSettings.loglevel`. The severity follows from the second argument, as mapped below.
-   * 2. Shows a visual Notice popup depending on the specified level.
+   * - `"error"` → logged as `"error"`, Notice with class `notice-error`
+   * - `"warn"` → logged as `"warn"`, Notice with class `notice-warn`
+   * - `"success"` → logged as `"debug"`, Notice with class `notice-success`
+   * - `"debug"` → logged as `"debug"`, no Notice
+   * - `"log"` → logged as `"log"`, Notice without class
+   * - `"info"` or no level → logged as `"info"`, Notice with class
+   *   `notice-info` (also for `null` at runtime)
    *
-   * The mapping of the second argument to behavior is:
+   * For a value caught in a `catch` block, see the other overload.
    *
-   * - `"error"` → logged as `"error"`, displayed as an error Notice (red)
-   * - `"warn"` → logged as `"warn"`, displayed as a warning Notice (yellow)
-   * - `"success"` → logged as `"debug"`, displayed as a success Notice (green)
-   * - `"debug"` → logged as `"debug"`, no Notice popup
-   * - `"log"` → logged as `"log"`, displayed as a standard Notice
-   * - `"info"`, `undefined` or `null` → logged as `"info"`, displayed as an
-   *   info Notice (blue)
-   * - any other value, e.g. an `Error` or another value caught in a `catch`
-   *   block → logged as `"error"` together with the value
-   *   (`console.error(pluginname, message, value)`), displayed as an error
-   *   Notice (red) that shows the message and a description of the value
-   *   (`error.toString()` for an `Error`, the string itself for a string,
-   *   `String(value)` otherwise)
+   * The classes only color a Notice if the consuming plugin defines them
+   * (see {@link NoticeLevel}).
    *
    * @param message - The message to log and/or display in a Notice.
-   * @param level - Optional level determining the log severity and Notice styling:
-   *                a {@link NoticeLevel}, or a caught error value.
+   * @param level - Optional {@link NoticeLevel}; without it, `"info"`.
    *
    * @example
    * // Log an informational notice
@@ -457,24 +416,41 @@ export class Log {
    * }
    *
    * @remarks
-   * - `NoticeLevel "debug"` will never trigger a Notice popup, allowing
-   *   debug information to be logged silently.
-   * - `NoticeLevel "success"` triggers a Notice and logs to console.debug.
-   * - A caught string that happens to equal a notice level (e.g. `"warn"`)
-   *   is read as that level.
+   * - `"debug"` and `"success"` are debug output: they can trigger the
+   *   one-time debug warning (see {@link Log.debug}).
+   * - Unlike the logging getters, the console output of `notice()` shows a
+   *   line of this library as its source, not the caller's line.
+   *
+   * @since 1.0.0
    */
   public notice(message: string, level?: NoticeLevel): void;
   /**
-   * Displays an error notice for a value caught in a `catch` block and logs
-   * it to the console. See the other overload for the full behavior.
+   * Shows an error Notice for a value caught in a `catch` block and logs it
+   * to the console.
+   *
+   * The value is logged as `"error"` together with the message:
+   * `console.error(pluginname, message, value)`. The Notice has the class
+   * `notice-error` and shows the message and a description of the value:
+   * `error.toString()` for an `Error`, the string itself for a string,
+   * `String(value)` otherwise. The value may be of any type, so a caught
+   * value (type `unknown`) needs no cast.
    *
    * @param message - The message to log and display in the Notice.
    * @param error - The caught error value (any value that is not a
    *                {@link NoticeLevel}, `undefined` or `null`).
+   *
+   * @remarks
+   * - A caught string that happens to equal a notice level (e.g. `"warn"`)
+   *   is read as that level.
+   * - A mistyped level such as `notice("Saved", "sucess")` compiles,
+   *   because this overload accepts any value. It is treated as an error
+   *   value: logged as `"error"`, shown as an error Notice.
+   *
+   * @since 2.0.0
    */
   public notice(message: string, error: unknown): void;
   public notice(message: string, level?: unknown): void {
-    // 1. check for loglevel
+    // 1. log level of the console output, from the second argument
     const logLevel = getLogLevel(level);
 
     // 2. a caught error value: log it with the message, show an error notice
