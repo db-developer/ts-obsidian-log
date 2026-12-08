@@ -319,3 +319,4 @@ Decided by the developer on 2026-12-08, after a senior developer review
 - 2026-12-08 – #52 – done – release 2.1.0 published through the release workflow (first run with `npm ci`), npm `latest` = 2.1.0; package checked: 23 files, `"types"` first in `exports`
 - 2026-12-08 – M7 – created – senior developer review (rating 11 of 15); feature issue #55 with stories #56–#65; release hardening moved to the knowledge base
 - 2026-12-08 – #58 – done – TSDoc comments of `src/lib/` revised file by file and after a review of the API documentation by a subagent (rating 11 of 15); TypeDoc: source order, `groupOrder`, HTML anchors, parameter types, version; Rollup banner kept by terser
+- 2026-12-08 – #57 – done – ESLint also lints `.config/`: `.mjs` scripts with the Node.js globals (new devDependency `globals`), `.ts` and `.d.mts` files with `tseslint.configs.recommended` (no type information); no findings beyond the missing globals
