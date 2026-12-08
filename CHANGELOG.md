@@ -29,6 +29,9 @@ All notable changes to this project will be documented in this file.
 - The local ESLint rule `local/align-imports` checks that import blocks are
   aligned like a table, and `npm run lint:fix` aligns them. The package is
   unchanged (#80).
+- README: explains why the `Log` singleton is never initialized again and
+  why a plugin's tests do not test this library. A reset method for tests
+  is rejected as against the design (#60).
 - `index.js` starts with a banner: package name, version, license and
   repository URL (#58).
 - Revised TSDoc comments and API documentation (#58):
