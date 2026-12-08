@@ -1,7 +1,8 @@
 # CI workflow.
 # Runs on every push and pull request to main/master, and by hand
 # (workflow_dispatch). It installs the dependencies and runs lint, type
-# check, tests with coverage and build. It never publishes anything.
+# check, tests with coverage and build, then tests the packed package as a
+# consumer (npm run test:package). It never publishes anything.
 
 name: CI
 
@@ -42,6 +43,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Test the packed package
+        run: npm run test:package
 
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v7

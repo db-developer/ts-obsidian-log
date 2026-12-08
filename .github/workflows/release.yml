@@ -1,6 +1,7 @@
 # Release workflow (npm library).
 # Runs when a GitHub release is published. It checks and builds the
-# library, extracts the package into dist/ and publishes dist/ to npm with
+# library, extracts the package into dist/, tests the packed package as a
+# consumer (npm run test:package) and publishes dist/ to npm with
 # the NPM_TOKEN secret. It fails
 # when the version in package.json does not match the release tag, or
 # when this version is already on npm.
@@ -52,6 +53,9 @@ jobs:
 
       - name: Build and extract the package into dist/
         run: npm run dist
+
+      - name: Test the packed package
+        run: npm run test:package
 
       - name: Publish to npm
         run: npm publish ./dist
