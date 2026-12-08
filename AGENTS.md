@@ -88,18 +88,10 @@ with the environment setup, in the same line, from the project root:
   (`.github/workflows/release.yml`, `npm publish ./dist`), never manually.
   Never run `npm publish`. The root `package.json` is `private`, so npm
   refuses to publish the project root.
-- The release workflow publishes with the repository secret `NPM_TOKEN`
-  (an npm access token). npm tokens expire quickly, and an expired token
-  makes `npm publish` fail. Before every release (publishing a GitHub
-  release; the workflow cannot be started manually), check that the token
-  is still valid:
-  - `gh secret list` shows when `NPM_TOKEN` was last updated. You cannot
-    read the token itself.
-  - Ask me to confirm that the token is still valid (expiry date on
-    npmjs.com, under Access Tokens). Do not start a release until I have
-    confirmed it.
-  - If the token has expired, stop and tell me; I create a new token and
-    update the secret.
+- Before every release (publishing a GitHub release; the workflow cannot
+  be started manually), run the release checks described in the
+  knowledge-base note `10.6.02 release.yml` (variant B). Do not start a
+  release until I have confirmed them.
 - Do not introduce Grunt or other task runners. Every command runs
   platform-independently as an npm script.
 - If a script does not exist, check the `"scripts"` section of

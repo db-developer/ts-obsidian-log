@@ -211,9 +211,7 @@ Decided by the developer on 2026-12-08, after a code review:
     define (points 6, 7)
   - #22 Add `setSettings(settings)` to replace the settings object (point 2)
   - Update CHANGELOG and README, then release through the GitHub release
-    workflow. Before the release, check `NPM_TOKEN` (`gh secret list`, last
-    update) and get the developer's confirmation that the token is still
-    valid, as described in `AGENTS.md` section 3
+    workflow, after the release checks referenced in `AGENTS.md` section 3
 - [ ] **M6 Follow-ups from the code review of 2026-12-08** (see decisions)
   - Feature issue: #35
   - #36 Preserve the caller's location in console output (possibly 3.0.0)
@@ -266,7 +264,7 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-07 – #20 – done – `error()` takes `unknown` and logs the error first; `notice()` overload for caught values, non-level values become error notices, `null` counts as no level (commit 9e222e4)
 - 2026-12-07 – #21 – done – README: error output (console with stack, notice with message) clarified; new section "Styling notices" with class table and `styles.css` example (commit b819dfc)
 - 2026-12-07 – #22 – done – `setSettings(settings)` replaces the settings object, validated like `init()`; `null` and `undefined` give default settings (commit 18f28fe)
-- 2026-12-07 – M5 – done – release commit e7e7922 (version 2.0.0, `engines` removed, CHANGELOG dated); new `NPM_TOKEN` (scoped to this package) set by the developer; GitHub release `2.0.0` published, release workflow published `ts-obsidian-log@2.0.0` to npm (`latest`); feature issue #14 closed
+- 2026-12-07 – M5 – done – release commit e7e7922 (version 2.0.0, `engines` removed, CHANGELOG dated); GitHub release `2.0.0` published, release workflow published `ts-obsidian-log@2.0.0` to npm (`latest`); feature issue #14 closed
 - 2026-12-08 – Decisions – lifted – commit and branch rules apply again; work goes through issue, branch and pull request
 - 2026-12-08 – #23 – created – mark API stabilization as done in the ROADMAP
 - 2026-12-08 – #23 – done – two API stabilization items ticked in the ROADMAP (Pull Request #24)
@@ -277,3 +275,4 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-08 – #31 – done – release 2.0.1 published through the release workflow (`npm publish ./dist`), npm `latest` = 2.0.1
 - 2026-12-08 – #33 – done – CHANGELOG.md restructured as defined in the knowledge base: heading, navigation line, introduction, `[Unreleased]` section, releases, navigation line, MD024 comment
 - 2026-12-08 – M6 – created – code review; decisions recorded; feature issue #35 with #36–#41 created
+- 2026-12-08 – #42 – done – security-relevant strategies removed from `AGENTS.md` and this plan; documented in the knowledge base
