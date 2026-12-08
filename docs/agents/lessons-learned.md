@@ -103,3 +103,8 @@
 **Context:** #61 added ESLint style rules (import-x, @stylistic).
 **Insight:** The code is aligned like a table on purpose, not only in import blocks (declarations, case branches, arguments); @stylistic/no-multi-spaces reports all of it, so the rule is not used. A configuration commit that adds lint rules fails lint until the code is formatted.
 **For future sessions:** Never enable rules or formatters that remove alignment (no-multi-spaces, Prettier). Commit the formatting before the rule change, so every commit passes lint.
+
+### 2026-12-08 – ESLint rules are tested with RuleTester inside Vitest
+**Context:** #80 added the local ESLint rule `local/align-imports` in `.config/eslint/`.
+**Insight:** ESLint's `RuleTester` runs inside Vitest without setup, because `globals: true` provides `describe` and `it`; pass `languageOptions: { parser: tseslint.parser }` for TypeScript syntax. Both parsers always provide `node.attributes` on an ImportDeclaration, so a fallback for it is an uncovered branch. Hand-aligned import blocks are easy to get wrong: the `from` column follows the last line of each statement.
+**For future sessions:** Test custom ESLint rules with `RuleTester` in the staged test sequence. Do not align import blocks by hand: run `npm run lint:fix`.
