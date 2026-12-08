@@ -176,12 +176,32 @@ the project.
 ESLint checks the style instead: `import-x/order` the order of imports,
 `@stylistic` rules semicolons, double quotes, trailing whitespace and
 spaces after unary operators. No rule forbids multiple spaces, because they
-align the code. The alignment itself is not checked by any rule.
+align the code. The alignment of import blocks is checked by the local rule
+`local/align-imports` (see below); other alignment is kept by hand.
 
 **Consequences:** `npm run lint` reports style errors, and
-`npm run lint:fix` fixes them; the alignment is kept by hand. The
-conventions apply to all projects and are described in the knowledge-base
-vault.
+`npm run lint:fix` fixes them. The conventions apply to all projects and
+are described in the knowledge-base vault.
+
+## Import blocks are aligned by a local ESLint rule
+
+**Context:** No tool aligned import blocks or checked their alignment;
+after #61 they were kept by hand (#80).
+
+**Decision:** The rule `local/align-imports`
+(`.config/eslint/align-imports.mjs`) aligns them. It is an ESLint rule with
+an autofix, not a script, so `npm run lint` checks the alignment, in CI as
+well, and `npm run lint:fix` and a fix on save in the editor apply it. It
+lives in this repository as a local plugin; it moves to a shared package
+once a second project needs it. A block that contains a form the rule does
+not support (namespace import, default and named import, alias, inline
+`type`, import attributes, comments, a missing semicolon, other code on the
+same line) is left unchanged and not reported: a report that cannot be
+fixed would only be noise.
+
+**Consequences:** No new dependency. The rule is tested like the other
+tools in `.config/` (`src/test/@config/eslint/`). Unsupported forms are
+aligned by hand.
 
 ## This file is not part of the npm package
 
