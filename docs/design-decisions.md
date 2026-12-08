@@ -146,6 +146,24 @@ generated API documentation are of no use to its readers.
 - Test names end with the issue they verify, e.g. `(#36)` or
   `(initial implementation)`, so the test output shows it.
 
+## No child loggers, namespaces, structured logging or log files
+
+**Context:** The ROADMAP listed child loggers or namespaces (e.g.
+`log.child("sync").info(...)`), structured logging and logging to files.
+Issue #65 evaluated child loggers.
+
+**Decision:** None of them is implemented. The library was never meant
+as a logging framework like log4j: it wraps the console functions, makes
+them switchable through the plugin settings and shows notices. A child
+logger would need its own bound getters per namespace to keep the
+caller's location in the developer tools (#36), and a plugin can already
+put a prefix into its messages.
+
+**Consequences:** Every message carries the plugin name only, and the
+arguments go to the console unchanged. The README section "What This
+Package Is Not" and the ROADMAP's non-goals say so; plugins that need more
+use a logging framework.
+
 ## This file is not part of the npm package
 
 **Context:** These decisions explain the code to reviewers of the
