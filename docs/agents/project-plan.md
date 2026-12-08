@@ -280,3 +280,4 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-08 – #44 – created – strict compiler options as defined in the knowledge base (note `3. strict coding conventions`), same as `notes-tracking-diagram` #27
 - 2026-12-08 – #40 – done – init tests clear the shared console spies instead of restoring them and raise the log level through the settings object instead of the private field (also in `03.02`); German comments translated
 - 2026-12-08 – #38 – done – `Log.singleton` declared as `Log | undefined`; `Log.init()` declares its return type `Log`
+- 2026-12-08 – #44 – done – strict compiler options from the knowledge base enabled in `.config/tsc/tsconfig.json`; `src/lib/` needed no change; test helper `defined<T>()` added for values typed as possibly `undefined`
