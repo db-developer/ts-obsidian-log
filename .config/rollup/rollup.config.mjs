@@ -17,7 +17,7 @@ export default [
   {
     input: "src/lib/index.ts",
     output: {
-      file: "index.js",
+      file: "dist/lib/index.js",
       format: "es",
       sourcemap: "inline",
       sourcemapExcludeSources: isProd,
@@ -47,7 +47,7 @@ export default [
   {
     input: "src/lib/index.ts",
     output: { 
-      file: "index.d.ts", 
+      file: "dist/lib/index.d.ts", 
       format: "es" 
     },
     plugins: [dts()],

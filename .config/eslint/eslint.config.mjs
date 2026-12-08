@@ -8,7 +8,7 @@ import   tseslint       from 'typescript-eslint';
 const repoRoot = path.resolve( import.meta.dirname, '../..' );
 
 export default defineConfig(
-  { ignores: ['index.js', 'index.d.ts', 'build/**', 'node_modules/**', '.config/**', '.obsidian/**'] },
+  { ignores: ['dist/**', 'build/**', 'node_modules/**', '.config/**', '.obsidian/**'] },
   js.configs.recommended,
   {
     files: ['src/**/*.ts'],
