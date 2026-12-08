@@ -1,0 +1,116 @@
+# Design decisions
+
+Why `ts-obsidian-log` is built the way it is. Each entry states the
+context, the decision and its consequences. The decisions themselves are
+recorded in the project plan (`docs/agents/project-plan.md`, section
+"Decisions"); this file explains them for reviewers. The choice between an
+`enum` and `const` with a derived type for the log levels is compared in
+[design.loglevels.md](design.loglevels.md).
+
+## Console functions are captured when the module loads
+
+**Context:** The library is bundled into exactly one plugin, and its
+purpose is to encapsulate the console calls of that plugin. Obsidian's
+plugin guidelines ask plugins to avoid unnecessary console output: "In it's
+default configuration, the developer console should only show error
+messages, debug messages should not be shown." (Plugin guidelines, section
+"Avoid unnecessary logging to console"; see also the self-critique
+checklist at <https://docs.obsidian.md/oo/plugin>).
+
+**Decision:** `console.error`, `console.warn`, `console.info`,
+`console.log` and `console.debug` are captured once, when the module is
+loaded (`CONSOLE_FN` in `src/lib/log.ts`). All console output of the
+plugin goes through this one place, controlled by the log level.
+
+**Consequences:**
+
+- Later patches of `console` are not followed. There are none to follow:
+  the library is the plugin's only way to the console.
+- Tests that spy on `console` create their spies before the library is
+  loaded.
+
+## Logging functions are getters that return bound console functions
+
+**Context:** If the library called `console.info(...)` itself, the
+developer tools would show the library's line as the source of every
+message, not the line in the plugin that logged it (#36).
+
+**Decision:** `debug`, `log`, `info`, `warn` and `error` are getters. They
+return the captured console function, bound once to `console` and the
+plugin name, or a function that does nothing if the level is disabled.
+The plugin calls the console function itself, so the developer tools show
+the plugin's file and line.
+
+**Consequences:**
+
+- Calls look like method calls: `log.info("message")`.
+- The level is checked when the getter is read. A stored reference
+  (`const info = log.info`) does not follow later changes of the log level.
+- The one-time debug warning appears at the first read of an enabled
+  `log.debug`.
+- `notice()` does more than logging, so its console output still shows
+  the library's line.
+- `vi.spyOn(log, "info")` does not work on a getter; tests spy on
+  `console` instead.
+- Changing methods to getters changed the type definitions. It was
+  released as a minor version (2.1.0): calls stay the same, and no plugin
+  used the library yet.
+
+## `Log` is a singleton
+
+**Context:** One plugin needs one logger, with one plugin name in front of
+every message.
+
+**Decision:** `Log.init()` creates the instance on its first call and
+returns the same instance on every later call. The plugin name is set
+once; the settings object can be replaced with `setSettings()`. There is
+no public method to reset the singleton.
+
+**Consequences:** Every part of the plugin gets the same logger from
+`Log.init()` without passing it around. Tests that need a fresh logger
+load a fresh module (`vi.resetModules()`).
+
+## `success` is logged at the `debug` level
+
+**Context:** `notice(message, "success")` confirms that something worked.
+
+**Decision:** Success is the normal case and needs no console output.
+Someone who wants to see it is in a special situation and watches for it
+on purpose, which is what the debug level is for. The notice is still
+shown.
+
+**Consequences:** With the default level `info`, a success notice appears
+in Obsidian but not in the console.
+
+## An invalid `loglevel` set after validation is not handled
+
+Values written into the settings object from outside after `Log.init()` or
+`setSettings()` (for example an edited `data.json`) are outside the
+responsibility of this library, like a deleted `data.json`.
+
+## The published `index.js` keeps its inline sourcemap
+
+**Context:** The library is a development tool: it helps while a plugin is
+developed.
+
+**Decision:** `build/lib/index.js`, and with it the published package,
+keeps its inline sourcemap.
+
+**Consequences:** The consuming plugin's Rollup build removes the
+library's sourcemap comment when it bundles the library. Without a
+sourcemap of its own, the plugin's bundle contains no sourcemap; with an
+inline sourcemap of its own, it contains only that one (checked with
+Rollup on 2026-12-08). The sourcemap does not end up in the plugin's
+production code.
+
+## This file is not part of the npm package
+
+**Context:** These decisions explain the code to reviewers of the
+repository. Users of the package need the README, the CHANGELOG and the
+API documentation.
+
+**Decision:** `docs/design-decisions.md` is not listed in `files` in
+`package.json`, so it is not part of the package.
+
+**Consequences:** The file is read on GitHub or in the project vault. Its
+content can change without a release.
