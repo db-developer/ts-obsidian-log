@@ -5,7 +5,7 @@
  *  It adds the navigation line of the root files (README.md, ROADMAP.md, ...)
  *  to the top and the bottom of every Markdown page, and a markdownlint
  *  directive: generated pages repeat headings such as "Parameters" and
- *  "Returns" once per method.
+ *  "Returns" once per method, and contain HTML anchors.
  *
  *  Issue: #25 (generate the API documentation with TypeDoc)
  *
@@ -22,8 +22,12 @@ const ROOT_PATH = "../../";
 /** Event fired after a page is rendered, just before it is written (MarkdownPageEvent.END, PageEvent.END). */
 const END_PAGE = "endPage";
 
-/** Switches off the duplicate heading rule: generated pages repeat headings by design (e.g. overloads). */
-export const LINT_DIRECTIVE = '<!-- markdownlint-disable MD024 -->';
+/**
+ * Switches off two markdownlint rules: generated pages repeat headings by
+ * design (MD024, e.g. overloads), and they contain HTML anchors (MD033,
+ * option useHTMLAnchors).
+ */
+export const LINT_DIRECTIVE = '<!-- markdownlint-disable MD024 MD033 -->';
 
 const HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
 const FENCE   = /^\s*(```|~~~)/;

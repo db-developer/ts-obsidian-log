@@ -124,8 +124,8 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       expect(decorate(page)).toBe(LINT_DIRECTIVE + "\n\n" + addNavigation(page));
     });
 
-    test("the directive switches off the markdownlint rule for repeated headings (#25)", () => {
-      expect(LINT_DIRECTIVE).toBe("<!-- markdownlint-disable MD024 -->");
+    test("the directive switches off the markdownlint rules for repeated headings (#25) and the HTML anchors (#58)", () => {
+      expect(LINT_DIRECTIVE).toBe("<!-- markdownlint-disable MD024 MD033 -->");
     });
   });
 
