@@ -70,6 +70,12 @@ with the environment setup, in the same line, from the project root:
 - Coverage: `npm run coverage` (reports in `build/coverage`)
 - Package: `npm run package` (`dist` plus `npm pack ./dist`; produces the `.tgz` in `dist/`
   locally for inspection or local installation; it is not a release)
+- Package test: `npm run test:package` (`package`, then
+  `.config/package-test/run.mjs`: publint on `dist/`, then a temporary
+  consumer project installs the `.tgz`, checks its types with
+  `moduleResolution` `bundler` and `node16` and runs the library with an
+  `obsidian` stub). Run it whenever the build, `package.json` or the
+  public API changes; CI and the release workflow run it as well.
 - Never run `npm test` without `--run`, and never run `test:watch` or
   `test:ui`: they do not terminate.
 - Type check: `npm run typecheck` (`tsc` with `.config/tsc/tsconfig.json`,
