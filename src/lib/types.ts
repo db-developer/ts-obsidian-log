@@ -14,6 +14,7 @@ export const SUCCESS = "success" as const;
  * and prevents repeated string literals.
  *
  * Each key maps to its string value:
+ *
  * - `NONE`  – disables all logging
  * - `ERROR` – logs errors only
  * - `WARN`  – logs warnings and errors
@@ -23,6 +24,7 @@ export const SUCCESS = "success" as const;
  *             warnings, and errors
  *
  * Example usage:
+ *
  * ```ts
  * if (level === LogLevels.ERROR) {
  *   logger.error("Something went wrong");
@@ -38,6 +40,7 @@ export const LogLevels = { NONE, ERROR, WARN, INFO, LOG, DEBUG } as const;
  * only one of the predefined strings can be used as a log level.
  *
  * Valid values, from least to most verbose:
+ *
  * - "none"  – disables all logging
  * - "error" – only logs errors
  * - "warn"  – logs warnings and errors
@@ -69,6 +72,7 @@ export type ExclusiveLogLevel = Exclude<LogLevel, typeof LogLevels.NONE>;
  * of the Notice popup in Obsidian.
  *
  * Allowed values and their effects:
+ *
  * - `"error"` → logs as error level, Notice styled as error (red)
  * - `"warn"`  → logs as warn level, Notice styled as warning (yellow)
  * - `"debug"` → logs as debug level, but **no Notice will popup**
