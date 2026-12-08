@@ -76,8 +76,8 @@ with the environment setup, in the same line, from the project root:
   `moduleResolution` `bundler` and `node16` and runs the library with an
   `obsidian` stub). Run it whenever the build, `package.json` or the
   public API changes; CI and the release workflow run it as well.
-- Never run `npm test` without `--run`, and never run `test:watch` or
-  `test:ui`: they do not terminate.
+- Never run `npm test` without `--run`, and never run `test:watch`: they
+  do not terminate.
 - Type check: `npm run typecheck` (`tsc` with `.config/tsc/tsconfig.json`,
   no output files)
 - Lint: `npm run lint` (ESLint with `.config/eslint/eslint.config.mjs`,

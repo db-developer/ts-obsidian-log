@@ -35,7 +35,6 @@
     "test": "vitest --config .config/vitest/vitest.config.ts",
     "test:package": "npm run package && node .config/package-test/run.mjs",
     "test:watch": "vitest --watch --config .config/vitest/vitest.config.ts",
-    "test:ui": "vitest --ui --config .config/vitest/vitest.config.ts",
     "typecheck": "tsc --project .config/tsc/tsconfig.json --noEmit"
   },
   "files": [
@@ -61,7 +60,6 @@
     "@rollup/plugin-typescript": "^12.3.1",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^4.1.12",
-    "@vitest/ui": "^4.1.12",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "globals": "^17.15.0",
