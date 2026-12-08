@@ -4,32 +4,35 @@
   "description": "Unified console logging for obsidian plugins",
   "author": "Dirk Brenckmann <db.developer@gmx.de>",
   "license": "MIT",
-  "main": "dist/lib/index.js",
-  "module": "dist/lib/index.js",
-  "types": "dist/lib/index.d.ts",
+  "private": true,
+  "main": "build/lib/index.js",
+  "module": "build/lib/index.js",
+  "types": "build/lib/index.d.ts",
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "import": "./dist/lib/index.js",
-      "types": "./dist/lib/index.d.ts"
+      "import": "./build/lib/index.js",
+      "types": "./build/lib/index.d.ts"
     }
   },
   "scripts": {
     "build": "rollup --config .config/rollup/rollup.config.mjs --environment BUILD:production",
     "coverage": "vitest run --coverage --config .config/vitest/vitest.config.ts",
+    "dist": "npm run build && npm run docs:api && node .config/dist/run.mjs",
     "docs:api": "typedoc --options .config/typedoc/typedoc.json",
     "lint": "eslint --config .config/eslint/eslint.config.mjs --max-warnings 0 .",
     "lint:fix": "eslint --config .config/eslint/eslint.config.mjs --fix .",
-    "package": "npm run build && npm pack --pack-destination dist",
+    "package": "npm run dist && npm pack ./dist --pack-destination dist",
     "test": "vitest --config .config/vitest/vitest.config.ts",
     "test:watch": "vitest --watch --config .config/vitest/vitest.config.ts",
     "test:ui": "vitest --ui --config .config/vitest/vitest.config.ts",
     "typecheck": "tsc --project .config/tsc/tsconfig.json --noEmit"
   },
   "files": [
-    "dist/lib/index.js",
-    "dist/lib/index.d.ts",
+    "build/lib/index.js",
+    "build/lib/index.d.ts",
+    "build/docs/",
     "CHANGELOG.md",
     "LICENSE",
     "README.md",
