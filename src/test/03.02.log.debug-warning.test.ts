@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import type { MockInstance } from "vitest";
 import type { LogSettings } from "../lib/types";
+import { defined } from "./helpers";
 
 const WARNING_TEXT = "Debug output may not be visible";
 
@@ -41,7 +42,8 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     expect(debugWarnings()).toEqual([["plugin", expect.stringContaining(WARNING_TEXT)]]);
     expect(debugSpy).toHaveBeenCalledWith("plugin", "dbg");
-    expect(warnSpy.mock.invocationCallOrder[0]).toBeLessThan(debugSpy.mock.invocationCallOrder[0]);
+    expect(warnSpy.mock.invocationCallOrder[0])
+      .toBeLessThan(defined(debugSpy.mock.invocationCallOrder[0], "the call order of console.debug"));
   });
 
   test("second debug() does not show the warning again", async () => {
