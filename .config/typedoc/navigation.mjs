@@ -22,8 +22,8 @@ const ROOT_PATH = "../../";
 /** Event fired after a page is rendered, just before it is written (MarkdownPageEvent.END, PageEvent.END). */
 const END_PAGE = "endPage";
 
-/** Allows repeated headings as long as they are in different sections. */
-export const LINT_DIRECTIVE = '<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->';
+/** Switches off the duplicate heading rule: generated pages repeat headings by design (e.g. overloads). */
+export const LINT_DIRECTIVE = '<!-- markdownlint-disable MD024 -->';
 
 const HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
 const FENCE   = /^\s*(```|~~~)/;
