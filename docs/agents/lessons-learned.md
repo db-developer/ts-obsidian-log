@@ -31,3 +31,9 @@
 **Context:** Generating `docs/API/API.md` with TypeDoc 0.28 and `typedoc-plugin-markdown` 4 (#25), with a local plugin that adds the navigation lines.
 **Insight:** Markdown headings end at level 6. With group headings ("Classes", "Methods"), overloads put "Call Signature", "Parameters" and "Returns" on the same level, so markdownlint MD024 fails even with `siblings_only`; `hideGroupHeadings` reduces it, overload signatures still repeat. Tables for interface properties and type declarations add `<a id>` anchors (MD033). TypeDoc's HTML output and the Markdown output fire the same `endPage` event, so a Markdown plugin must check the file name. Unknown block tags such as `@future` and links to unexported symbols cause warnings.
 **For future sessions:** Use `hideGroupHeadings`, `parametersFormat: "table"`, list format for properties, and `<!-- markdownlint-disable MD024 -->` on generated pages. In page event listeners, handle only `.md` files. Fix comment warnings in the source comments, not by suppressing them.
+
+### 2026-12-08 – An unanchored `dist/` in .gitignore hides tool folders
+
+**Context:** Moving the package extraction to `.config/dist/` with tests in `src/test/@config/dist/` (#29).
+**Insight:** The `.gitignore` entry `dist/` matches every folder named `dist` at any depth, so the new script and its tests did not show up in `git status` at all; only a missing `??` line revealed it. ESLint's flat config pattern `dist/**` matches the root folder only, so lint did not notice.
+**For future sessions:** Anchor ignore entries for root folders (`/dist/`, `/build/`), and check `git status` for every new file before committing; `git check-ignore -v <file>` shows which rule hides a file.
