@@ -220,6 +220,7 @@ Decided by the developer on 2026-12-08, after a code review:
   - #39 Bug: put the `types` condition first in `exports`
   - #40 Clean up the console spies and private access in the init tests
   - #41 Install dependencies with `npm ci` in the workflows
+  - #44 Enable the additional strict compiler options from the knowledge base
 
 ## Open questions
 
@@ -276,3 +277,4 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-08 – #33 – done – CHANGELOG.md restructured as defined in the knowledge base: heading, navigation line, introduction, `[Unreleased]` section, releases, navigation line, MD024 comment
 - 2026-12-08 – M6 – created – code review; decisions recorded; feature issue #35 with #36–#41 created
 - 2026-12-08 – #42 – done – security-relevant strategies removed from `AGENTS.md` and this plan; documented in the knowledge base
+- 2026-12-08 – #44 – created – strict compiler options as defined in the knowledge base (note `3. strict coding conventions`), same as `notes-tracking-diagram` #27
