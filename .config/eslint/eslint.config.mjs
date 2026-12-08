@@ -6,6 +6,7 @@ import { defineConfig } from "eslint/config";
 import { importX      } from "eslint-plugin-import-x";
 import   globals        from "globals";
 import   tseslint       from "typescript-eslint";
+import   alignImports   from "./align-imports.mjs";
 
 const repoRoot = path.resolve( import.meta.dirname, "../.." );
 
@@ -18,6 +19,7 @@ export default defineConfig(
     plugins: {
       "@stylistic": stylistic,
       "import-x":   importX,
+      "local":      alignImports,
     },
     rules: {
       // imports: platform, then third-party libraries, then the project
@@ -25,6 +27,8 @@ export default defineConfig(
         groups: ["builtin", "external", ["internal", "parent", "sibling", "index"]],
         "newlines-between": "never",
       }],
+      // import blocks aligned like a table (#80, .config/eslint/align-imports.mjs)
+      "local/align-imports": "error",
       // no rule against multiple spaces: code is aligned like a table on
       // purpose (imports, declarations, case branches, arguments)
       "@stylistic/no-trailing-spaces": "error",

@@ -26,6 +26,9 @@ All notable changes to this project will be documented in this file.
   spaces after unary operators. `eslint-config-prettier` is replaced by
   `eslint-plugin-import-x` and `@stylistic/eslint-plugin`; the code is
   reformatted without content changes. The package is unchanged (#61).
+- The local ESLint rule `local/align-imports` checks that import blocks are
+  aligned like a table, and `npm run lint:fix` aligns them. The package is
+  unchanged (#80).
 - `index.js` starts with a banner: package name, version, license and
   repository URL (#58).
 - Revised TSDoc comments and API documentation (#58):

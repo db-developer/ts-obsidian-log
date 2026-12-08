@@ -124,6 +124,11 @@ with the environment setup, in the same line, from the project root:
 - Write identifiers, comments and commit messages in English.
 - Keep functions small and single-purpose. Put logic that does not need
   the Obsidian API into plain functions, so it can be unit-tested without mocks.
+- Code is aligned like a table on purpose (imports, declarations, `case`
+  branches, arguments); keep the alignment. Imports come in the order
+  platform modules, third-party libraries, project. ESLint checks the order
+  (`import-x/order`) and the alignment of import blocks
+  (`local/align-imports`); `npm run lint:fix` corrects both.
 - ESLint (`.config/eslint/eslint.config.mjs`, `npm run lint`) enforces the
   rules below. Prettier is not used. In tests, pass deliberately invalid
   arguments through `invalid<T>()` from `src/test/helpers.ts` instead of
