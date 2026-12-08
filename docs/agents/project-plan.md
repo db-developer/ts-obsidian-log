@@ -294,3 +294,4 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-08 – #41 – done – both workflows install with `npm ci`; knowledge-base notes 10.6, 10.6.01 and 10.6.02 updated
 - 2026-12-08 – M6 – done – all stories merged (#36–#41, #44)
 - 2026-12-08 – #52 – prepared – release 2.1.0: version raised, CHANGELOG dated, new `[Unreleased]` section
+- 2026-12-08 – #52 – done – release 2.1.0 published through the release workflow (first run with `npm ci`), npm `latest` = 2.1.0; package checked: 23 files, `"types"` first in `exports`
