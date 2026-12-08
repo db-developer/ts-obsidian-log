@@ -36,6 +36,12 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- The inline sourcemap of `index.js` contains the sources, and its source
+  paths stay inside the package (`../src/lib/*.ts`). Before, they pointed
+  to `../../src/lib/*.ts`, outside the installed package, and tools that
+  read the sourcemap (e.g. Vite in a plugin's tests) warned about missing
+  or outside sources. `index.js` is larger as a result, about 50 KB instead
+  of 10 KB; the bundle of a plugin does not grow (#69).
 - README: the `loadSettings()` example no longer shares
   `DEFAULT_SETTINGS.log` through a shallow merge (#58).
 

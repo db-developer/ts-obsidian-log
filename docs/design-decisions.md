@@ -94,7 +94,10 @@ responsibility of this library, like a deleted `data.json`.
 developed.
 
 **Decision:** `build/lib/index.js`, and with it the published package,
-keeps its inline sourcemap.
+keeps its inline sourcemap. The sourcemap contains the sources
+(`sourcesContent`), and its source paths lead from `lib/` to `src/` inside
+the package (`../src/lib/log.ts`), not to the repository root (#69).
+`.config/rollup/sourcemap.mjs` rewrites the paths.
 
 **Consequences:** The consuming plugin's Rollup build removes the
 library's sourcemap comment when it bundles the library. Without a
@@ -102,6 +105,12 @@ sourcemap of its own, the plugin's bundle contains no sourcemap; with an
 inline sourcemap of its own, it contains only that one (checked with
 Rollup on 2026-12-08). The sourcemap does not end up in the plugin's
 production code.
+
+Tools that process the library itself, e.g. Vitest with
+`server.deps.inline` in a plugin's tests, read the sourcemap. Without the
+sources and with paths outside the package, Vite warned for every source;
+with the sources included, it does not (checked in a consumer project on
+2026-12-08). The sources make `index.js` about 50 KB instead of 10 KB.
 
 ## This file is not part of the npm package
 
