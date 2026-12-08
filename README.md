@@ -127,7 +127,10 @@ its settings object later, e.g. in `loadSettings()`, pass the new object to
 
 ```ts
 async loadSettings() {
-  this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+  const data = await this.loadData();
+  // merge log separately: a shallow merge would share DEFAULT_SETTINGS.log
+  this.settings = { ...DEFAULT_SETTINGS, ...data,
+                    log: { ...DEFAULT_SETTINGS.log, ...data?.log } };
   this.log.setSettings(this.settings.log);
 }
 ```
