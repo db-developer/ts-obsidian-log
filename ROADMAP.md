@@ -21,9 +21,9 @@ The roadmap is intentionally lightweight and pragmatic.
 
 ### 1. API Stabilization
 
-- Review public API for long-term stability
+- ✔ ~~Review public API for long-term stability~~ as of version 2.0.0 ([CHANGELOG](CHANGELOG.md#200---2026-12-07))
 - Ensure backwards compatibility for minor updates
-- Lock down exported types and helpers
+- ✔ ~~Lock down exported types and helpers~~ as of version 2.0.0 ([CHANGELOG](CHANGELOG.md#200---2026-12-07))
 
 ### 2. Documentation Improvements
 
