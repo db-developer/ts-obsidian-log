@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import type { MockInstance } from "vitest";
+import type { LogSettings } from "../lib/types";
 
 const WARNING_TEXT = "Debug output may not be visible";
 
@@ -56,13 +57,15 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
   test("no warning while debug is disabled; it follows at the first enabled debug()", async () => {
     const Log = await loadLog();
-    const log = Log.init("plugin", { loglevel: "info" });
+    const settings: LogSettings = { loglevel: "info" };
+    const log = Log.init("plugin", settings);
 
     log.debug("hidden");
     expect(debugWarnings()).toHaveLength(0);
     expect(debugSpy).not.toHaveBeenCalled();
 
-    log["settings"].loglevel = "debug";
+    // raise the loglevel at runtime, through the object passed to Log.init()
+    settings.loglevel = "debug";
     log.debug("visible");
 
     expect(debugWarnings()).toHaveLength(1);

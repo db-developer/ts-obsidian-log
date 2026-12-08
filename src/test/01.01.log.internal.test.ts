@@ -219,8 +219,8 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
       const result = resolveSettings(input);
 
-      expect(result).toBe(input);                // gleiche Referenz
-      expect(result.loglevel).toBe("debug");     // unverändert
+      expect(result).toBe(input);                // same reference
+      expect(result.loglevel).toBe("debug");     // unchanged
     });
 
     test("mutates provided settings if loglevel is invalid", () => {
