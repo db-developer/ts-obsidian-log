@@ -119,6 +119,12 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       expect(manifest.exports).toEqual({ ".": "./lib/index.js", "./internal": null });
     });
 
+    test("keeps the key order of the conditions in exports (#39)", () => {
+      const manifest = distManifest({ exports: { ".": { types: "./build/lib/index.d.ts", import: "./build/lib/index.js" } } });
+      // JSON.stringify keeps the key order, toEqual() would ignore it
+      expect(JSON.stringify(manifest.exports)).toBe(JSON.stringify({ ".": { types: "./lib/index.d.ts", import: "./lib/index.js" } }));
+    });
+
     test("works without optional path fields (#29)", () => {
       expect(distManifest({ name: "example" })).toEqual({ name: "example" });
     });
