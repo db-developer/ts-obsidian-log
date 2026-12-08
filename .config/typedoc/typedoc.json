@@ -1,0 +1,20 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["../../src/lib/index.ts"],
+  "tsconfig": "../tsc/tsconfig.build.json",
+  "excludeInternal": true,
+  "intentionallyNotExported": ["ExclusiveLogLevel", "SUCCESS"],
+  "disableSources": true,
+  "readme": "none",
+  "plugin": ["typedoc-plugin-markdown", "./navigation.mjs"],
+  "outputs": [
+    { "name": "markdown", "path": "../../docs/API" },
+    { "name": "html", "path": "../../build/docs" }
+  ],
+  "entryFileName": "API.md",
+  "outputFileStrategy": "modules",
+  "hidePageHeader": true,
+  "hideBreadcrumbs": true,
+  "parametersFormat": "table",
+  "hideGroupHeadings": true
+}

@@ -44,17 +44,18 @@ const CONSOLE_FN: Record<ExclusiveLogLevel, (...args: unknown[]) => void> = {
  * plugin or module name, which is prefixed to all log messages.
  *
  * Features:
+ *
  * - Log levels: "none", "error", "warn", "info", "log", "debug"
  * - Runtime validation of log level settings
  * - Conditional logging based on configured level
  * - Convenience methods for all standard console methods
  * - Optional integration with UI notices (e.g., Obsidian)
  *
- * @future
+ * @remarks
  * This class may be extended in the future to support logging to files,
  * allowing log persistence beyond console output.
  *
- * Usage:
+ * @example
  * ```ts
  * const logger = Log.init("MyPlugin", { loglevel: "debug" });
  * logger.info("Plugin initialized");
@@ -69,6 +70,7 @@ export class Log {
    * creates the instance. Subsequent calls return this same object.
    *
    * ⚠️ Important:
+   *
    * - The `pluginname` is set **only once**.
    * - Mutations to `settings` during runtime (e.g., via Obsidian plugin settings)
    *   are still reflected in the singleton instance; the settings object
@@ -91,6 +93,7 @@ export class Log {
    * Creates or returns the singleton {@link Log} instance.
    *
    * This method implements the singleton pattern:
+   *
    * - The **first call** to `init()` creates a new `Log` instance using
    *   the provided `pluginname` and `settings`.
    * - **Subsequent calls** return the existing instance; new values for
@@ -98,6 +101,7 @@ export class Log {
    *   `loglevel` of the `settings` object may still change at runtime.
    *
    * NOTE:
+   *
    * - The `settings` object serves as a vehicle for the desired initial
    *   log level. Its `loglevel` property may be mutated during runtime via
    *   Obsidian plugin settings. To replace the object itself (e.g. after
@@ -160,6 +164,7 @@ export class Log {
    * mutations of the old one no longer do.
    *
    * The new object is validated like in {@link Log.init}:
+   *
    * - An invalid `loglevel` is set to the default `"info"` in the given
    *   object (the object is mutated, not copied).
    * - Without settings (`null` or `undefined`), a new default settings
@@ -343,11 +348,13 @@ export class Log {
    * Displays a notice in Obsidian and optionally logs it to the console.
    *
    * This method performs two actions:
+   *
    * 1. Logs the message via the internal logger, respecting the current
-   *    `LogSettings.loglevel`. The severity is determined using {@link getLogLevel}.
+   *    `LogSettings.loglevel`. The severity follows from the second argument, as mapped below.
    * 2. Shows a visual Notice popup depending on the specified level.
    *
    * The mapping of the second argument to behavior is:
+   *
    * - `"error"` → logged as `"error"`, displayed as an error Notice (red)
    * - `"warn"` → logged as `"warn"`, displayed as a warning Notice (yellow)
    * - `"success"` → logged as `"debug"`, displayed as a success Notice (green)

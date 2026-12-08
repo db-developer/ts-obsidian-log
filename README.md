@@ -9,7 +9,7 @@
 [![codecov](https://codecov.io/gh/db-developer/ts-obsidian-log/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/ts-obsidian-log)
 [![dependencies](https://img.shields.io/librariesio/release/npm/ts-obsidian-log)](https://libraries.io/npm/ts-obsidian-log)
 
-[\[BOTTOM\]](#project-structure) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
+[\[BOTTOM\]](#project-structure) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
 
 [Motivation](#motivation) • [Features](#features) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
 
@@ -331,6 +331,7 @@ Resolution order:
 ```text
 .config/                 build, test and TypeScript configuration
 docs/                    design notes and agent documentation
+└── API/API.md           API documentation, generated from the code comments
 src/
 ├── lib/
 │   ├── index.ts         public API (re-exports only)
@@ -343,4 +344,7 @@ src/
 `npm run build` writes `index.js` and `index.d.ts` to the project root.
 These two files are the published code of the package.
 
-[\[TOP\]](#obsidian-log-utility) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
+`npm run docs:api` generates the API documentation from the code comments with
+TypeDoc: Markdown to `docs/API/` (committed) and HTML to `build/docs/`.
+
+[\[TOP\]](#obsidian-log-utility) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
