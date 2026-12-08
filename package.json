@@ -33,6 +33,7 @@
     "lint:fix": "eslint --config .config/eslint/eslint.config.mjs --fix .",
     "package": "npm run dist && npm pack ./dist --pack-destination dist",
     "test": "vitest --config .config/vitest/vitest.config.ts",
+    "test:package": "npm run package && node .config/package-test/run.mjs",
     "test:watch": "vitest --watch --config .config/vitest/vitest.config.ts",
     "test:ui": "vitest --ui --config .config/vitest/vitest.config.ts",
     "typecheck": "tsc --project .config/tsc/tsconfig.json --noEmit"
@@ -68,6 +69,7 @@
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "obsidian": "^1.14.4",
+    "publint": "^0.3.25",
     "rollup": "^4.68.8",
     "rollup-plugin-dts": "^6.5.1",
     "tslib": "^2.9.1",

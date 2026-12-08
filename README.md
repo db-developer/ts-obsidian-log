@@ -473,7 +473,11 @@ src/
 
 `npm run build` writes `build/lib/index.js` and `build/lib/index.d.ts`, the
 code of the package. `npm run dist` extracts the package into `dist/`, and
-`npm run package` packs it into a `.tgz` in `dist/`.
+`npm run package` packs it into a `.tgz` in `dist/`. `npm run test:package`
+packs it and tests the `.tgz` as a consumer would use it: it lints the package
+with [publint](https://publint.dev), installs the `.tgz` into a temporary
+project, checks its types with `moduleResolution` `bundler` and `node16`, and
+runs the library in Node with a stub of `obsidian`.
 
 `npm run docs:api` generates the API documentation from the code comments with
 TypeDoc: Markdown to `docs/API/` (committed) and HTML to `build/docs/`.
