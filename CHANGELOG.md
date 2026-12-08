@@ -12,6 +12,16 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- No changes yet
+
+### Fixed
+
+- No fixes yet
+
+## [2.1.0] - 2026-12-08
+
+### Changed
+
 - The developer tools show the caller's file and line for console output,
   not a line of this library. `debug`, `log`, `info`, `warn` and `error`
   are now getters that return the console function bound to the plugin
