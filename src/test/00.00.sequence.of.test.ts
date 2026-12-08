@@ -6,4 +6,5 @@ import "./03.01.log.public-methods.test";
 import "./03.02.log.debug-warning.test";
 import "./03.03.log.set-settings.test";
 import "./04.01.log.notice.test";
+import "./config/typedoc/05.01.navigation.test";
 import "./99.00.index.test";
