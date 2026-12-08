@@ -9,6 +9,7 @@ import   commonjs      from "@rollup/plugin-commonjs";
 import   terser        from "@rollup/plugin-terser";
 import   dts           from "rollup-plugin-dts";
 import { readFileSync } from "node:fs";
+import { packageSourcePath } from "./sourcemap.mjs";
 
 const isProd = ( process.env.BUILD === "production" );
 
@@ -24,10 +25,12 @@ export default [
     output: {
       file: "build/lib/index.js",
       format: "es",
-      // inline sourcemap, without the sources in the production build
-      // (see docs/design-decisions.md)
+      // inline sourcemap with the sources, and source paths inside the
+      // package, so consumers' tools find no missing or outside sources
+      // (see docs/design-decisions.md, #69)
       sourcemap: "inline",
-      sourcemapExcludeSources: isProd,
+      sourcemapExcludeSources: false,
+      sourcemapPathTransform: packageSourcePath,
       banner,
     },
     external: [ "obsidian" ],
