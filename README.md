@@ -4,14 +4,14 @@
 
 [![npm version](https://img.shields.io/npm/v/ts-obsidian-log?color=blue)](https://www.npmjs.com/package/ts-obsidian-log)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![jsdoc](https://img.shields.io/static/v1?label=jsdoc&message=%20api%20&color=blue)](https://jsdoc.app/)
+[![API](https://img.shields.io/static/v1?label=TypeDoc&message=%20api%20&color=blue)](docs/API/API.md)
 ![Build & Test](https://github.com/db-developer/ts-obsidian-log/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/ts-obsidian-log/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/ts-obsidian-log)
 [![dependencies](https://img.shields.io/librariesio/release/npm/ts-obsidian-log)](https://libraries.io/npm/ts-obsidian-log)
 
 [\[BOTTOM\]](#project-structure) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
 
-[Motivation](#motivation) • [Features](#features) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
+[Motivation](#motivation) • [Features](#features) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Testing](#testing-plugins-that-use-ts-obsidian-log) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
 
 ---
 
@@ -35,7 +35,7 @@ This module is therefore designed to:
 
 - Have **no external runtime dependencies**
 - Integrate cleanly with Obsidian’s `Notice` API
-- Be **bundled (e.g. via Rollup)** directly into the plugin output
+- Be **bundled (e.g. with Rollup or esbuild)** directly into the plugin output
 - Provide consistent logging and notice behavior across multiple plugins
 
 ---
@@ -85,19 +85,25 @@ import type { LogLevel, LogSettings, NoticeLevel } from "ts-obsidian-log";
 ### Initialization
 
 ```ts
-const log = Log.init("my-plugin", {
+const logger = Log.init("my-plugin", {
   loglevel: "info",
 });
 ```
 
 The plugin name is automatically prepended to all console output.
 
+`Log` is a singleton: every plugin bundles its own copy of the library, so
+there is one instance per plugin. Later calls of `Log.init()` return the
+same instance and ignore their arguments; other modules of your plugin get
+it with `Log.init()` without arguments.
+
 ### Changing the log level at runtime
 
 `Log` keeps a reference to the `LogSettings` object passed to `Log.init()`
-and reads its `loglevel` on every call. Store this object in your plugin
-settings: when the user changes the log level in the settings tab, the new
-level takes effect immediately, e.g. for a temporary debug session.
+and reads its `loglevel` whenever a logging getter such as `logger.info` is
+read. Store this object in your plugin settings: when the user changes the
+log level in the settings tab, the new level takes effect immediately, e.g.
+for a temporary debug session.
 
 ```ts
 interface MyPluginSettings {
@@ -105,7 +111,7 @@ interface MyPluginSettings {
 }
 
 // onload(), after loadSettings()
-this.log = Log.init("my-plugin", this.settings.log);
+this.logger = Log.init("my-plugin", this.settings.log);
 
 // settings tab
 new Setting(containerEl)
@@ -131,7 +137,7 @@ async loadSettings() {
   // merge log separately: a shallow merge would share DEFAULT_SETTINGS.log
   this.settings = { ...DEFAULT_SETTINGS, ...data,
                     log: { ...DEFAULT_SETTINGS.log, ...data?.log } };
-  this.log.setSettings(this.settings.log);
+  this.logger.setSettings(this.settings.log);
 }
 ```
 
@@ -145,27 +151,22 @@ from `Log.init()`.
 ## Logging Methods
 
 ```ts
-log.debug("Debug message");
-log.info("Information");
-log.warn("Warning");
-log.error(new Error("Something went wrong"));
-log.log("Neutral log message");
+logger.debug("Debug message");
+logger.info("Information");
+logger.warn("Warning");
+logger.error(new Error("Something went wrong"));
+logger.log("Neutral log message");
 ```
 
 Output depends on the configured log level.
 
-The developer tools show the line of your plugin that called `log.info(...)`
-as the source of the message, not a line of this library: `debug`, `log`,
-`info`, `warn` and `error` are getters that return the console function
-bound to the plugin name, or a function that does nothing if the level is
-disabled. The level is checked when you read `log.info`, so a stored
-reference (`const info = log.info`) does not follow later changes of the
-log level; call `log.info(...)` directly.
-
-In tests, spy on the console functions (`vi.spyOn(console, "info")`), and
-create the spies before this library is loaded: it captures the console
-functions when it is loaded. `vi.spyOn(log, "info")` does not work, because
-`info` is a getter.
+The developer tools show the line of your plugin that called
+`logger.info(...)` as the source of the message, not a line of this
+library: `debug`, `log`, `info`, `warn` and `error` are getters that return
+the console function bound to the plugin name, or a function that does
+nothing if the level is disabled. The level is checked when you read
+`logger.info`, so a stored reference (`const info = logger.info`) does not
+follow later changes of the log level; call `logger.info(...)` directly.
 
 `error()` accepts any value, so a value caught in a `catch` block can be
 passed without a cast. The error comes right after the plugin name, followed
@@ -175,25 +176,25 @@ by any additional data:
 try {
   await this.loadSettings();
 } catch (e) {
-  log.error(e, "Failed to load settings"); // console.error("my-plugin", e, "Failed to load settings")
+  logger.error(e, "Failed to load settings"); // console.error("my-plugin", e, "Failed to load settings")
 }
 ```
 
 ⚠️ Note for Debug Output:
 
-Before the **first debug output** (the first read of `log.debug`, or a
-`log.notice()` with level `"debug"` or `"success"`, while the log level is
-`debug`), you see a console warning like:
+Before the **first debug output** (the first read of `logger.debug`, or a
+`logger.notice()` with level `"debug"` or `"success"`, while the log level
+is `debug`), you see a console warning like:
 
 ```text
 Debug output may not be visible unless Chrome DevTools are set to 'Verbose'.
 ```
 
-This message appears only once per session and is intended to alert developers
-that debug messages may not appear in Chrome unless the console's verbosity is
-set appropriately.
-Chrome's console verbosity is outside the control of this module and cannot be
-changed programmatically.
+This message appears only once per session and is intended to alert
+developers that debug messages may not appear in the developer tools of
+Obsidian (Electron, based on Chromium) unless the console's verbosity is
+set to "Verbose". The console's verbosity is outside the control of this
+module and cannot be changed programmatically.
 
 ---
 
@@ -202,9 +203,9 @@ changed programmatically.
 The `notice()` method combines logging with Obsidian UI notices.
 
 ```ts
-log.notice("Saved successfully", "success");
-log.notice("Something looks odd", "warn");
-log.notice("Operation failed", new Error("Failure"));
+logger.notice("Saved successfully", "success");
+logger.notice("Something looks odd", "warn");
+logger.notice("Operation failed", new Error("Failure"));
 ```
 
 The second argument is a `NoticeLevel` or a caught error value; without it
@@ -216,22 +217,26 @@ directly:
 try {
   await this.loadSettings();
 } catch (e) {
-  log.notice("Failed to load settings", e);
+  logger.notice("Failed to load settings", e);
 }
 ```
 
 The error notice shows the message and a description of the value:
 `error.toString()` for an `Error` (e.g. `Error: Missing file`), the string
 itself for a thrown string, and `String(value)` otherwise. A thrown string
-that happens to equal a notice level (e.g. `"warn"`) is read as that level.
+that happens to equal a notice level (e.g. `"warn"`) is read as that level,
+and a mistyped level (e.g. `"sucess"`) counts as an error value.
 
 Behavior:
 
 - Messages are logged according to the resolved log level
-- Notices are always shown (except for `debug`)
+- Notices are always shown (except for `debug`), regardless of the log level
+- A notice shows the message as given, without the plugin name
 - For errors, the console output includes the error itself, so the console
   shows its message and stack; the notice shows only the message and a short
   description of the error (see above)
+- Unlike the logging getters, the console output of `notice()` shows a line
+  of this library as its source, not the line of your plugin
 
 ### Styling notices
 
@@ -274,22 +279,23 @@ everything, and `none` shows nothing.
 
 `Log.notice()` resolves its level argument as follows:
 
-| Input                  | Resolved Log Level |
-|------------------------|--------------------|
-| Error                  | error              |
-| "error"                | error              |
-| "warn"                 | warn               |
-| "success"              | debug              |
-| "debug"                | debug              |
-| "log"                  | log                |
-| "info" / undefined     | info               |
+| Input | Resolved Log Level |
+| --- | --- |
+| `"error"` | error |
+| `"warn"` | warn |
+| `"success"` | debug |
+| `"debug"` | debug |
+| `"log"` | log |
+| `"info"`, `undefined` or `null` | info |
+| any other value (an `Error`, a string that is no level, ...) | error |
 
 ---
 
 ## Bundling (Required)
 
 Obsidian does not support loading external npm modules at runtime.
-All dependencies must be bundled.
+All dependencies must be bundled. Keep `obsidian` external: Obsidian
+provides it at runtime.
 
 ### Rollup Example
 
@@ -309,6 +315,26 @@ export default {
   ],
   external: ["obsidian"],
 };
+```
+
+### esbuild Example
+
+The official Obsidian sample plugin builds with esbuild. Its
+`esbuild.config.mjs` bundles `ts-obsidian-log` without further settings,
+because `bundle: true` includes every imported package that is not
+external:
+
+```js
+import esbuild from "esbuild";
+
+await esbuild.build({
+  entryPoints: ["main.ts"],
+  bundle: true,
+  external: ["obsidian", "electron"],
+  format: "cjs",
+  target: "es2018",
+  outfile: "main.js",
+});
 ```
 
 ---
@@ -334,11 +360,92 @@ replace({
 });
 ```
 
+### esbuild Configuration
+
+```js
+await esbuild.build({
+  // ...
+  define: {
+    __PLUGIN_NAME__: JSON.stringify("my-plugin"),
+  },
+});
+```
+
 Resolution order:
 
-1. Explicit argument passed to Log.init(...)
+1. A non-empty name passed to `Log.init(...)`
 2. Build-time injected `__PLUGIN_NAME__`
-3. Fallback literal "unknown-plugin"
+3. Fallback literal `"unknown-plugin"`
+
+---
+
+## Testing plugins that use ts-obsidian-log
+
+The following applies to Vitest; other test runners need the same three
+steps in their own form.
+
+1. **Mock `obsidian`.** The npm package `obsidian` contains only type
+   definitions, and this library imports `Notice` from it. Map `obsidian`
+   to a mock with an alias, and let Vitest process `ts-obsidian-log` itself
+   (`server.deps.inline`). Otherwise Vitest loads the library directly from
+   `node_modules`, the alias does not apply, and the test fails with
+   `Cannot find package 'obsidian'`.
+2. **Create console spies before the library is loaded.** The library
+   captures the console functions when it is loaded, so spies created
+   later are not used. `vi.spyOn(logger, "info")` does not work either,
+   because `info` is a getter.
+3. **Reload the library for a fresh singleton.** `Log` cannot be reset.
+   `vi.resetModules()` followed by a new `import()` loads a new copy, with a
+   new instance and the current console spies.
+
+```ts
+// vitest.config.ts
+import path from "node:path";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  resolve: {
+    alias: { obsidian: path.resolve(import.meta.dirname, "test/__mocks__/obsidian.ts") },
+  },
+  test: {
+    server: { deps: { inline: ["ts-obsidian-log"] } },
+  },
+});
+```
+
+```ts
+// test/__mocks__/obsidian.ts: what ts-obsidian-log uses; add what your plugin uses
+export class Notice {
+  messageEl = { addClass: (_cls: string) => {} };
+  constructor(public message: string) {}
+}
+```
+
+```ts
+// test/logging.test.ts
+import { beforeEach, expect, test, vi } from "vitest";
+import type { MockInstance } from "vitest";
+
+let infoSpy: MockInstance<typeof console.info>;
+let Log: typeof import("ts-obsidian-log").Log;
+
+beforeEach(async () => {
+  vi.restoreAllMocks();
+  vi.resetModules();                            // fresh library: new singleton
+  infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+  ({ Log } = await import("ts-obsidian-log")); // load it after the spy
+});
+
+test("logs with the plugin name", () => {
+  const logger = Log.init("my-plugin", { loglevel: "info" });
+  logger.info("hello");
+  expect(infoSpy).toHaveBeenCalledWith("my-plugin", "hello");
+});
+```
+
+In your plugin's code under test, import `ts-obsidian-log` as usual; after
+`vi.resetModules()`, also import the plugin's modules again, so they use the
+same fresh copy of the library.
 
 ---
 
@@ -357,8 +464,8 @@ docs/                    design notes and agent documentation
 src/
 ├── lib/
 │   ├── index.ts         public API (re-exports only)
-│   ├── log.ts           the Log singleton and its public methods
-│   ├── log.internal.ts  internal helpers (level comparison, notices)
+│   ├── log.ts           the Log singleton, its public methods and notices
+│   ├── log.internal.ts  internal helpers (level comparison, settings, debug warning)
 │   └── types.ts         log level constants and types
 └── test/                unit tests (Vitest) with Obsidian mocks
 ```

@@ -67,3 +67,9 @@
 **Context:** #58, revising the TSDoc comments and the generated `docs/API/API.md`.
 **Insight:** (1) A relative link in a TSDoc comment (e.g. `../../README.md#...`) makes TypeDoc copy the target into `docs/API/_media/` and link the copy; in the HTML output it is a raw `.md` file. (2) Headings that differ only in case (`#### loglevel` property, `## LogLevel` type) get anchors from typedoc-plugin-markdown that do not match GitHub's numbering, so in-page links land on the wrong section. `useHTMLAnchors: true` writes explicit anchors (needs markdownlint MD033 off in the generated page).
 **For future sessions:** Link to the README with its absolute GitHub URL. After changing the TypeDoc output, check in-page links whose targets share a slug, and keep `useHTMLAnchors` on.
+
+### 2026-12-08 – Vitest loads packages from node_modules without aliases
+
+**Context:** #59, writing the README section on testing plugins that use ts-obsidian-log; checked in a consumer project.
+**Insight:** Vitest externalizes packages in `node_modules` and loads them with Node.js directly. A `resolve.alias` (e.g. for `obsidian`) then does not apply inside the package, and `vi.resetModules()` does not reload it: the test fails with `Cannot find package 'obsidian'`. `test.server.deps.inline: ["ts-obsidian-log"]` makes Vitest process the package, so the alias and module reset work.
+**For future sessions:** Check testing instructions for consumers in a small consumer project (install the `.tgz` from `npm run package`), with and without the suggested option, before documenting them.

@@ -23,6 +23,15 @@ All notable changes to this project will be documented in this file.
     exports, lists members in source order with methods before getters,
     shows parameter types in signatures and uses HTML anchors, so its
     in-page links work on GitHub.
+- README (#59):
+  - esbuild examples for bundling and for `__PLUGIN_NAME__`;
+  - new section "Testing plugins that use ts-obsidian-log" (mock
+    `obsidian` and inline the library in Vitest, console spies before
+    loading, `vi.resetModules()` for a fresh singleton), checked in a
+    consumer project;
+  - corrections: when the log level is read, the complete `notice()` level
+    table, notices without plugin name, the project structure, the API
+    badge; the logger is called `logger` throughout.
 
 ### Fixed
 
