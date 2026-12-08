@@ -92,3 +92,9 @@
 **Context:** #65, a new entry in `docs/design-decisions.md`.
 **Insight:** A wrapped paragraph line that starts with `#65` is read as a heading without a space (markdownlint MD018).
 **For future sessions:** When wrapping Markdown, never start a line with an issue number; write `Issue #65` or move the break.
+
+### 2026-12-08 – gh: pass multi-line bodies as a file
+
+**Context:** #63, editing the issue text with `gh issue edit --body $b` in PowerShell.
+**Insight:** The output of `gh issue view ... -q .body` is an array of lines in PowerShell; passed to `--body`, every line becomes an argument, and a line starting with `- ` is read as a flag. The issue stays unchanged.
+**For future sessions:** Write issue and Pull Request texts to a file in the scratchpad (`Set-Content -Encoding utf8NoBOM`) and pass them with `--body-file`.
