@@ -1,10 +1,18 @@
 {
   "name": "ts-obsidian-log",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Unified console logging for obsidian plugins",
   "author": "Dirk Brenckmann <db.developer@gmx.de>",
   "license": "MIT",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/db-developer/ts-obsidian-log.git"
+  },
+  "homepage": "https://github.com/db-developer/ts-obsidian-log#readme",
+  "bugs": {
+    "url": "https://github.com/db-developer/ts-obsidian-log/issues"
+  },
   "main": "build/lib/index.js",
   "module": "build/lib/index.js",
   "types": "build/lib/index.d.ts",
