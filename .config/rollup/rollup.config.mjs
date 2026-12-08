@@ -4,8 +4,6 @@
 // obsidian is a peer dependency: both entries keep it external, it is never
 // bundled.
 import   typescript    from "@rollup/plugin-typescript";
-import { nodeResolve } from "@rollup/plugin-node-resolve";
-import   commonjs      from "@rollup/plugin-commonjs";
 import   terser        from "@rollup/plugin-terser";
 import   dts           from "rollup-plugin-dts";
 import { readFileSync } from "node:fs";
@@ -41,8 +39,6 @@ export default [
         declarationMap: false,
         outDir: undefined      // Rollup writes output.file; an outDir from a tsconfig would conflict with it
       }),
-      nodeResolve({browser: true}),
-      commonjs(),
       // Terser only removes comments (production build), except the "/*!" banner
       isProd && terser({
         compress: false, // no compression and no mangling:
