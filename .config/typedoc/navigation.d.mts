@@ -1,6 +1,6 @@
 /**
  * Types of the TypeDoc navigation plugin (`navigation.mjs`), so the tests in
- * `src/test/config/typedoc/` can import it with type checking.
+ * `src/test/@config/typedoc/` can import it with type checking.
  *
  * Issue: #25 (generate the API documentation with TypeDoc)
  */

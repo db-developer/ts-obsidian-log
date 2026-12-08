@@ -1,4 +1,5 @@
 // ensure tests will be run in the right order
+import "./@config/typedoc/00.01.navigation.test";
 import "./01.01.log.internal.test";
 import "./02.00.log.import.test";
 import "./02.02.log.init.test";
@@ -6,5 +7,4 @@ import "./03.01.log.public-methods.test";
 import "./03.02.log.debug-warning.test";
 import "./03.03.log.set-settings.test";
 import "./04.01.log.notice.test";
-import "./config/typedoc/05.01.navigation.test";
 import "./99.00.index.test";
