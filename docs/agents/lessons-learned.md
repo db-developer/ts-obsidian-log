@@ -73,3 +73,8 @@
 **Context:** #59, writing the README section on testing plugins that use ts-obsidian-log; checked in a consumer project.
 **Insight:** Vitest externalizes packages in `node_modules` and loads them with Node.js directly. A `resolve.alias` (e.g. for `obsidian`) then does not apply inside the package, and `vi.resetModules()` does not reload it: the test fails with `Cannot find package 'obsidian'`. `test.server.deps.inline: ["ts-obsidian-log"]` makes Vitest process the package, so the alias and module reset work.
 **For future sessions:** Check testing instructions for consumers in a small consumer project (install the `.tgz` from `npm run package`), with and without the suggested option, before documenting them.
+
+### 2026-12-08 – Run npm from a Node script without a shell
+**Context:** `.config/package-test/run.mjs` (#56) runs `npm install` in a temporary consumer project with `spawnSync`.
+**Insight:** On Windows, `npm` is `npm.cmd`; `spawnSync("npm", ...)` fails without `shell: true`. Inside an npm script, `process.env.npm_execpath` is the path of `npm-cli.js`, so `spawnSync(process.execPath, [ npm_execpath, ... ])` works on every platform without a shell. To run `run.mjs` directly (e.g. for a negative proof on a modified `dist/`), set `npm_execpath` by hand.
+**For future sessions:** Start npm, tsc and other Node CLIs from scripts as `node <script>`, not through a shell.
