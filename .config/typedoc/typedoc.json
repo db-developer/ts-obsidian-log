@@ -3,6 +3,7 @@
   "entryPoints": ["../../src/lib/index.ts"],
   "tsconfig": "../tsc/tsconfig.build.json",
   "excludeInternal": true,
+  "excludeTags": ["@override", "@virtual", "@privateRemarks", "@satisfies", "@overload", "@inline", "@inlineType", "@issues"],
   "disableSources": true,
   "readme": "none",
   "plugin": ["typedoc-plugin-markdown", "./navigation.mjs"],
