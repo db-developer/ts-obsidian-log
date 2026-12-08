@@ -1,3 +1,33 @@
+/**
+ * src/lib/log.ts: ts-obsidian-log
+ *
+ * The logger class {@link Log}: level-based console logging and Obsidian
+ * notices for a plugin.
+ *
+ * @module ts-obsidian-log/log
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #10 Add linting
+ *  - #15 Swap info and debug in the level order
+ *  - #18 Export NoticeLevel and LogLevels, make notice() public
+ *  - #20 Accept unknown errors in error() and notice()
+ *  - #22 Add setSettings() to replace the logger settings
+ *  - #25 Generate the API documentation with TypeDoc
+ *  - #36 Preserve the caller's location in console output
+ *  - #38 Declare the Log singleton field as possibly undefined
+ *  - #58 Clean up outdated and repetitive code comments
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
 import { Notice             } from "obsidian";
 import { DEBUG, 
          ERROR, 
@@ -85,6 +115,7 @@ export class Log {
    */
   private static debugWarningShown = false;
 
+  // Issues: initial implementation, #38
   /**
    * Creates or returns the singleton {@link Log} instance.
    *
@@ -123,6 +154,7 @@ export class Log {
     return Log.singleton;
   }
 
+  // Issues: initial implementation, #36
   /**
    * Creates the instance; called only by {@link Log.init}, which resolves
    * and validates the arguments. Binds the console functions once to the
@@ -154,6 +186,7 @@ export class Log {
    */
   private readonly bound: Record<ExclusiveLogLevel, (...args: unknown[]) => void>;
 
+  // Issues: #36
   /**
    * Returns the bound console function for a level, or {@link NOOP} if the
    * level is disabled by the current {@link LogSettings.loglevel}.
@@ -177,6 +210,7 @@ export class Log {
     return this.bound[msglvl];
   }
 
+  // Issues: #22
   /**
    * Replaces the settings object the logger reads its log level from.
    *
@@ -217,6 +251,7 @@ export class Log {
     this.settings = resolveSettings(settings);
   }
 
+  // Issues: initial implementation, #36
   /**
    * Logs a message at the given level, if the level is enabled. Used by
    * {@link Log.notice}.
@@ -238,6 +273,7 @@ export class Log {
     this.consoleFor(msglvl)(...args);
   }
 
+  // Issues: none (initial implementation)
   /**
    * Shows a Notice with the CSS class of the level: `notice-error`,
    * `notice-warn`, `notice-info` or `notice-success`; `"log"` adds no
@@ -265,6 +301,7 @@ export class Log {
     if (cssClass) n.messageEl.addClass(cssClass);
   }  
 
+  // Issues: initial implementation, #36 (getter)
   /**
    * Logs a debug message: `logger.debug(...data)`.
    *
@@ -289,6 +326,7 @@ export class Log {
     return this.consoleFor(DEBUG);
   }
 
+  // Issues: initial implementation, #36 (getter)
   /**
    * Logs a general message: `logger.log(...data)`.
    *
@@ -309,6 +347,7 @@ export class Log {
     return this.consoleFor(LOG);
   }
 
+  // Issues: initial implementation, #36 (getter)
   /**
    * Logs an informational message: `logger.info(...data)`.
    *
@@ -329,6 +368,7 @@ export class Log {
     return this.consoleFor(INFO);
   }
 
+  // Issues: initial implementation, #36 (getter)
   /**
    * Logs a warning: `logger.warn(...data)`.
    *
@@ -349,6 +389,7 @@ export class Log {
     return this.consoleFor(WARN);
   }
 
+  // Issues: initial implementation, #20, #36 (getter)
   /**
    * Logs an error: `logger.error(error, ...data)`.
    *
@@ -378,6 +419,7 @@ export class Log {
     return this.consoleFor(ERROR);
   }
 
+  // Issues: initial implementation, #18, #20
   /**
    * Shows an Obsidian Notice and logs the message to the console.
    *
@@ -424,6 +466,7 @@ export class Log {
    * @since 1.0.0
    */
   public notice(message: string, level?: NoticeLevel): void;
+  // Issues: #20
   /**
    * Shows an error Notice for a value caught in a `catch` block and logs it
    * to the console.

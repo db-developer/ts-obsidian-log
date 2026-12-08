@@ -10,6 +10,23 @@
  * - {@link LogSettings}: the settings object the logger reads its log level from
  *
  * @packageDocumentation
+ *
+ *//*
+ *  src/lib/index.ts: ts-obsidian-log
+ *
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #18 Export NoticeLevel and LogLevels, make notice() public
+ *  - #58 Clean up outdated and repetitive code comments
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 export type { LogLevel, LogSettings, NoticeLevel } from "./types";
 export { LogLevels } from "./types";

@@ -1,8 +1,28 @@
 /**
+ * src/lib/log.internal.ts: ts-obsidian-log
+ *
  * Internal helpers of {@link Log}. They are not part of the public API:
  * `index.ts` does not export them.
  *
- * @packageDocumentation
+ * @module ts-obsidian-log/log.internal
+ *
+ *//*
+ *  Issues:
+ *  - initial implementation (before issues were tracked)
+ *  - #10 Add linting
+ *  - #15 Swap info and debug in the level order
+ *  - #17 Debug warning is never shown
+ *  - #20 Accept unknown errors in error() and notice()
+ *  - #58 Clean up outdated and repetitive code comments
+ *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *
+ *  © 2025, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { DEBUG,
          ERROR,
@@ -25,6 +45,7 @@ import { DEBUG,
  */
 declare const __PLUGIN_NAME__: string | undefined;
 
+// Issues: none (initial implementation)
 /**
  * Resolves the effective plugin name used for logging and diagnostics.
  *
@@ -70,6 +91,7 @@ const LOG_LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
   [LogLevels.DEBUG]: 50,
 };
 
+// Issues: initial implementation, #15
 /**
  * Determines whether a message with a given log level should be logged
  * based on the currently configured logger level.
@@ -93,6 +115,7 @@ export function isEnabled( msglvl: ExclusiveLogLevel, setlvl: LogLevel): boolean
   else return LOG_LEVEL_ORDER[msglvl] <= LOG_LEVEL_ORDER[setlvl];
 }
 
+// Issues: none (initial implementation)
 /**
  * Runtime type guard to check whether a value is a valid {@link LogLevel}.
  *
@@ -126,6 +149,7 @@ const NOTICE_LEVEL_SET: ReadonlySet<string> = new Set<string>([
   SUCCESS,
 ]);
 
+// Issues: #20
 /**
  * Runtime type guard to check whether a value is a valid {@link NoticeLevel}.
  *
@@ -138,6 +162,7 @@ function isNoticeLevel(value: unknown): value is NoticeLevel {
   return typeof value === "string" && NOTICE_LEVEL_SET.has(value);
 }
 
+// Issues: initial implementation, #20
 /**
  * Maps the second argument of {@link Log.notice} to the log level of its
  * console output. Whether a Notice is shown is decided by `notice()`.
@@ -171,6 +196,7 @@ export function getLogLevel(level?: unknown): ExclusiveLogLevel {
   else return level; // error, warn, info or log
 }
 
+// Issues: #20
 /**
  * Describes a caught error value as text for a Notice.
  *
@@ -191,6 +217,7 @@ export function describeError(value: unknown): string {
   return String(value);
 }
 
+// Issues: none (initial implementation)
 /**
  * Resolves and normalizes logger settings.
  *
@@ -229,6 +256,7 @@ export function resolveSettings(settings?: LogSettings): LogSettings {
  */
 const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are set to 'Verbose'." as const;
 
+// Issues: initial implementation, #17
 /**
  * Conditionally displays a one-time debug warning to the console.
  *
