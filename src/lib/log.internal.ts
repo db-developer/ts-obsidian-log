@@ -1,3 +1,9 @@
+/**
+ * Internal helpers of {@link Log}. They are not part of the public API:
+ * `index.ts` does not export them.
+ *
+ * @packageDocumentation
+ */
 import { DEBUG,
          ERROR,
          INFO,
@@ -10,30 +16,12 @@ import { DEBUG,
          NoticeLevel        } from "./types"
 
 /**
- * Build-time injected plugin identifier.
+ * Plugin name injected at build time.
  *
- * This constant is expected to be **statically replaced at bundle time**
- * by the build tool (e.g. Rollup) and is **not** resolved at runtime.
- *
- * Typical Rollup configuration:
- *
- * ```ts
- * import replace from "@rollup/plugin-replace";
- *
- * replace({
- *   preventAssignment: true,
- *   values: {
- *     __PLUGIN_NAME__: JSON.stringify("my-plugin"),
- *   },
- * })
- * ```
- *
- * Notes:
- * - This value is optional and may be `undefined` if not injected.
- * - No runtime file system access or dynamic imports are involved.
- * - This approach is safe for Obsidian plugins and ESM/CJS bundles.
- *
- * @internal Build-time constant
+ * The bundler of the consuming plugin replaces this constant with a string
+ * literal; it is not resolved at runtime. If the plugin does not inject
+ * it, it is undefined. The configuration is described in the README,
+ * section "Build-time Injection of `__PLUGIN_NAME__`".
  */
 declare const __PLUGIN_NAME__: string | undefined;
 
@@ -41,23 +29,13 @@ declare const __PLUGIN_NAME__: string | undefined;
  * Resolves the effective plugin name used for logging and diagnostics.
  *
  * Resolution order:
- * 1. Explicitly provided `name` argument
+ * 1. A non-empty `pluginname` argument
  * 2. Build-time injected {@link __PLUGIN_NAME__}
  * 3. Fallback literal `"unknown-plugin"`
  *
- * This function is intentionally **pure and synchronous**:
- * - no file system access
- * - no dynamic imports
- * - no dependency on Node.js APIs
- *
- * This makes it safe to use in:
- * - Obsidian plugin runtime
- * - unit tests
- * - bundled ESM or CJS output
- *
- * @param name
- *   Optional explicit plugin name.
- *   When provided, it always takes precedence.
+ * @param pluginname
+ *   Optional explicit plugin name. A non-empty value always takes
+ *   precedence; an empty string counts as not provided.
  *
  * @returns
  *   The resolved plugin name.
@@ -72,58 +50,16 @@ export function resolvePluginName(pluginname?: string): string {
   return "unknown-plugin";
 }
 
-/**
- * A `Set` containing all valid log level strings defined in {@link LogLevels}.
- *
- * This set is used for **fast runtime membership checks** to determine
- * whether a given string is a recognized log level.
- *
- * Typical usage is within the {@link isLogLevel} function:
- * ```ts
- * isLogLevel(value: unknown): value is LogLevel {
- *   return typeof value === "string" && LOG_LEVEL_SET.has(value);
- * }
- * ```
- *
- * Notes:
- * - Unlike arrays, `Set` allows O(1) lookup for large numbers of log levels.
- * - The order of elements in a `Set` is **not guaranteed**, so this is
- *   only intended for membership tests, not for ordering or verbosity comparisons.
- *
- * @internal Test-only export
- */
+/** All valid log level strings, for {@link isLogLevel}. */
 const LOG_LEVEL_SET: ReadonlySet<string> = new Set(Object.values(LogLevels));
 
 /**
- * Maps each log level in {@link LogLevels} to a numeric value representing its verbosity.
+ * The verbosity of each log level as a number, for {@link isEnabled}: the
+ * higher the number, the more verbose the level.
  *
- * Lower numbers correspond to less verbose levels, and higher numbers correspond
- * to more verbose levels. This mapping allows efficient runtime comparisons
- * to determine whether a message should be logged based on the current logger
- * settings.
- *
- * Example usage:
- * ```ts
- * if (LOG_LEVEL_ORDER[msgLevel] <= LOG_LEVEL_ORDER[currentLevel]) {
- *   // log the message
- * }
- * ```
- *
- * Notes:
- * - The numeric values follow the order of {@link LogLevels}, with
- *   increments of 10 (keep both in sync; the compiler checks that every
- *   level has a value):
- *   - NONE  = 0
- *   - ERROR = 10
- *   - WARN  = 20
- *   - INFO  = 30
- *   - LOG   = 40
- *   - DEBUG = 50
- * - The "NONE" level can be used to completely disable logging.
- * - This constant is primarily intended for internal use, e.g., by
- *   {@link isEnabled}, and should not be relied upon externally.
- *
- * @internal Test-only export
+ * The values follow the order of the keys of {@link LogLevels}, in steps
+ * of 10. Keep both in sync; the compiler checks only that every level has
+ * a value.
  */
 const LOG_LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
   [LogLevels.NONE]:  0,
@@ -151,8 +87,6 @@ const LOG_LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
  * @example
  * isEnabled("info", "debug"); // true
  * isEnabled("debug", "info"); // false
- * 
- * @internal Test-only export
  */
 export function isEnabled( msglvl: ExclusiveLogLevel, setlvl: LogLevel): boolean {
   if (setlvl === NONE) return false;
@@ -165,6 +99,9 @@ export function isEnabled( msglvl: ExclusiveLogLevel, setlvl: LogLevel): boolean
  * This function is useful for validating user-provided or persisted
  * settings at runtime, ensuring that only recognized log levels are used.
  *
+ * Exported for tests; inside the library it is used by
+ * {@link resolveSettings}.
+ *
  * @param value
  *   The value to check.
  * @returns
@@ -173,8 +110,6 @@ export function isEnabled( msglvl: ExclusiveLogLevel, setlvl: LogLevel): boolean
  * @example
  * isLogLevel("debug"); // true
  * isLogLevel("verbose"); // false
- * 
- * @internal Test-only export
  */
 export function isLogLevel(value: unknown): value is LogLevel {
   return typeof value === "string" && LOG_LEVEL_SET.has(value);
@@ -204,22 +139,8 @@ function isNoticeLevel(value: unknown): value is NoticeLevel {
 }
 
 /**
- * Maps the second argument of `Log.notice` to the `ExclusiveLogLevel` used
- * for logging.
- *
- * This function normalizes the input into an internal log level suitable for
- * the logger. It is used internally by `Log.notice` to determine the severity
- * of console output, independent of whether a Notice popup is displayed.
- *
- * @param level - The second argument of `Log.notice`, which can be:
- *   - One of the log levels in {@link LogLevels} (excluding `"none"`)
- *   - `"success"`
- *   - `undefined` or `null` (no level, treated as `"info"`)
- *   - any other value, e.g. an `Error` or another value caught in a
- *     `catch` block (treated as an error)
- *
- * @returns The corresponding `ExclusiveLogLevel` that defines the log
- * severity for the message.
+ * Maps the second argument of {@link Log.notice} to the log level of its
+ * console output. Whether a Notice is shown is decided by `notice()`.
  *
  * Mapping rules:
  * - `"error"` → `"error"`
@@ -230,14 +151,12 @@ function isNoticeLevel(value: unknown): value is NoticeLevel {
  * - any other value (an `Error`, a string that is not a notice level, an
  *   object, a number, ...) → `"error"`
  *
- * Note:
- * - `NoticeLevel "success"` triggers a Notice popup, whereas `NoticeLevel "debug"` does not.
- * - Both `"success"` and `"debug"` are mapped to `ExclusiveLogLevel "debug"` and
- *   may produce `console.debug` output depending on the logger's current settings.
- * - A caught string that happens to equal a notice level (e.g. `"warn"`) is
- *   read as that level; this ambiguity is accepted.
+ * A caught string that happens to equal a notice level (e.g. `"warn"`) is
+ * read as that level; this ambiguity is accepted.
  *
- * @internal Test-only export
+ * @param level - The second argument of `notice()`: a notice level, no
+ *   level, or a caught error value.
+ * @returns The log level of the console output.
  */
 export function getLogLevel(level?: unknown): ExclusiveLogLevel {
   if (level === undefined || level === null) {
@@ -265,8 +184,6 @@ export function getLogLevel(level?: unknown): ExclusiveLogLevel {
  *   The caught error value.
  * @returns
  *   A text describing the value.
- *
- * @internal Test-only export
  */
 export function describeError(value: unknown): string {
   if (value instanceof Error) return value.toString();
@@ -278,20 +195,17 @@ export function describeError(value: unknown): string {
  * Resolves and normalizes logger settings.
  *
  * Behavior:
- * - If no settings are provided, a new settings object with default values
- *   is created.
- * - If settings are provided but contain an invalid loglevel, the loglevel
- *   is mutated to the default value.
+ * - Without settings (`undefined` or `null`), a new settings object
+ *   `{ loglevel: "info" }` is created.
+ * - Otherwise the given object is returned, not a copy. An invalid
+ *   `loglevel` is set to `"info"` in it.
  *
- * Note:
- * The settings object is intentionally mutable. This allows external
- * configuration (e.g. Obsidian plugin settings) to change the effective
- * log level at runtime.
+ * The object stays mutable on purpose, see {@link LogSettings}.
  *
  * @param settings
  *   Optional logger settings provided by the caller.
  * @returns
- *   A guaranteed valid {@link LogSettings} object.
+ *   A valid {@link LogSettings} object: the given one or a new default.
  */
 export function resolveSettings(settings?: LogSettings): LogSettings {
   if (!settings) {
@@ -306,26 +220,26 @@ export function resolveSettings(settings?: LogSettings): LogSettings {
 }
 
 /**
- * Warning message displayed the first time a debug-level log is invoked.
+ * Warning shown once, before the first debug output: at the first read of
+ * an enabled `log.debug`, or at the first notice logged at the debug level
+ * (`"debug"` or `"success"`) while debug output is enabled.
  *
- * Browsers like Chrome only show `console.debug` output if DevTools
- * are set to "Verbose" or an equivalent detailed level.
- *
- * This constant is used by `showDebugWarning()` to notify developers
- * that debug output may not be visible by default.
+ * The developer tools of Obsidian (Electron, Chromium) only show
+ * `console.debug` output if the console is set to "Verbose".
  */
 const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are set to 'Verbose'." as const;
 
 /**
  * Conditionally displays a one-time debug warning to the console.
  *
- * This function is intended to alert the developer that debug messages
- * may not appear unless the browser's DevTools are set to a verbose level.
- * It only triggers for the first debug-level message.
+ * It alerts the developer that debug messages may not appear unless the
+ * console of the developer tools is set to "Verbose". `Log` calls it
+ * before it hands out an enabled debug function, so the warning appears
+ * once, before the first debug output.
  *
  * @param shown
- *   Whether the debug warning has already been shown. If `false`, the
- *   warning is displayed; otherwise, no output occurs.
+ *   Whether the debug warning has already been shown. The warning is
+ *   displayed only if this is `false` and `msglvl` is {@link DEBUG}.
  * @param msglvl
  *   The log level of the current message. The warning is only shown
  *   when this equals {@link DEBUG}.
