@@ -219,7 +219,7 @@ Decided by the developer on 2026-12-08, after a code review:
   - #22 Add `setSettings(settings)` to replace the settings object (point 2)
   - Update CHANGELOG and README, then release through the GitHub release
     workflow, after the release checks referenced in `AGENTS.md` section 3
-- [ ] **M6 Follow-ups from the code review of 2026-12-08** (see decisions)
+- [x] **M6 Follow-ups from the code review of 2026-12-08** (see decisions)
   - Feature issue: #35
   - #36 Preserve the caller's location in console output (possibly 3.0.0)
   - #37 Record the design decisions in `docs/design-decisions.md`
@@ -291,3 +291,5 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-08 – #36 – done – logging methods are getters returning bound console functions; the caller's location is preserved; README and CHANGELOG (`[Unreleased]`, for 2.1.0) updated
 - 2026-12-08 – #37 – done – `docs/design-decisions.md` created: the decisions of 2026-12-08, the getters from #36, and that the file is not part of the npm package; sourcemap behavior checked with Rollup
 - 2026-12-08 – #39 – done – `"types"` is the first condition in `exports`; checked by `src/test/00.50.package.exports.test.ts`; M6 open: #41
+- 2026-12-08 – #41 – done – both workflows install with `npm ci`; knowledge-base notes 10.6, 10.6.01 and 10.6.02 updated
+- 2026-12-08 – M6 – done – all stories merged (#36–#41, #44)
