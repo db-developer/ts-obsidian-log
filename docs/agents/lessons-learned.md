@@ -25,3 +25,9 @@
 **Context:** Release 2.0.0 through the GitHub release workflow.
 **Insight:** The workflow's `npm publish` succeeded (`+ ts-obsidian-log@2.0.0`, "Your package is being processed and may take a few minutes to become available"), but `npm view` showed only the old version for about two to three minutes, even with `--prefer-online`.
 **For future sessions:** Check the publish step's log first. If it ends with `+ <name>@<version>`, the release worked; poll `npm view <name>@<version> version --prefer-online` for a few minutes before suspecting a failure.
+
+### 2026-12-08 – TypeDoc Markdown output: heading depth and shared page event
+
+**Context:** Generating `docs/API/API.md` with TypeDoc 0.28 and `typedoc-plugin-markdown` 4 (#25), with a local plugin that adds the navigation lines.
+**Insight:** Markdown headings end at level 6. With group headings ("Classes", "Methods"), overloads put "Call Signature", "Parameters" and "Returns" on the same level, so markdownlint MD024 fails even with `siblings_only`; `hideGroupHeadings` reduces it, overload signatures still repeat. Tables for interface properties and type declarations add `<a id>` anchors (MD033). TypeDoc's HTML output and the Markdown output fire the same `endPage` event, so a Markdown plugin must check the file name. Unknown block tags such as `@future` and links to unexported symbols cause warnings.
+**For future sessions:** Use `hideGroupHeadings`, `parametersFormat: "table"`, list format for properties, and `<!-- markdownlint-disable MD024 -->` on generated pages. In page event listeners, handle only `.md` files. Fix comment warnings in the source comments, not by suppressing them.
