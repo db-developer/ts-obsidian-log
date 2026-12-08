@@ -330,6 +330,9 @@ Resolution order:
 
 ```text
 .config/                 build, test and TypeScript configuration
+dist/                    build results (not committed)
+├── lib/                 index.js and index.d.ts, the published code
+└── *.tgz                packages from npm run package
 docs/                    design notes and agent documentation
 └── API/API.md           API documentation, generated from the code comments
 src/
@@ -341,8 +344,8 @@ src/
 └── test/                unit tests (Vitest) with Obsidian mocks
 ```
 
-`npm run build` writes `index.js` and `index.d.ts` to the project root.
-These two files are the published code of the package.
+`npm run build` writes `dist/lib/index.js` and `dist/lib/index.d.ts`, the
+published code of the package. `npm run package` writes the `.tgz` to `dist/`.
 
 `npm run docs:api` generates the API documentation from the code comments with
 TypeDoc: Markdown to `docs/API/` (committed) and HTML to `build/docs/`.

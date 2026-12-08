@@ -91,9 +91,15 @@ Decided by the developer on 2026-12-07:
 
 - TypeScript library, not an Obsidian plugin. Consuming plugins import it from
   npm, and their Rollup build bundles it into their `main.js`.
-- Build: Rollup (`.config/rollup/rollup.config.mjs`) produces `index.js`
-  (ES module); `rollup-plugin-dts` produces `index.d.ts`, using
-  `.config/tsc/tsconfig.build.json` (`stripInternal` is enabled).
+- Build: Rollup (`.config/rollup/rollup.config.mjs`) produces
+  `dist/lib/index.js` (ES module); `rollup-plugin-dts` produces
+  `dist/lib/index.d.ts`, using `.config/tsc/tsconfig.build.json`
+  (`stripInternal` is enabled). `npm run package` writes the `.tgz` to
+  `dist/`. No build results live in the project root.
+- API documentation: TypeDoc (`.config/typedoc/typedoc.json`, `npm run
+  docs:api`) writes Markdown to `docs/API/API.md` (committed) and HTML to
+  `build/docs/`; the plugin `.config/typedoc/navigation.mjs` adds the
+  navigation lines.
 - TypeScript: `.config/tsc/tsconfig.json` is the base configuration;
   `src/tsconfig.json` extends it (with `noEmit`), so editors pick up the
   settings for all files in `src/`.
@@ -232,3 +238,6 @@ Decided by the developer on 2026-12-07:
 - 2026-12-07 – M5 – done – release commit e7e7922 (version 2.0.0, `engines` removed, CHANGELOG dated); new `NPM_TOKEN` (scoped to this package) set by the developer; GitHub release `2.0.0` published, release workflow published `ts-obsidian-log@2.0.0` to npm (`latest`); feature issue #14 closed
 - 2026-12-08 – Decisions – lifted – commit and branch rules apply again; work goes through issue, branch and pull request
 - 2026-12-08 – #23 – created – mark API stabilization as done in the ROADMAP
+- 2026-12-08 – #23 – done – two API stabilization items ticked in the ROADMAP (Pull Request #24)
+- 2026-12-08 – #25 – done – TypeDoc generates `docs/API/API.md` and `build/docs/` (`npm run docs:api`); navigation plugin in `.config/typedoc/`, tests in `src/test/@config/typedoc/` (Pull Request #26)
+- 2026-12-08 – #27 – done – build results moved to `dist/lib/` and `dist/`; `package.json` entry points and `files` updated
