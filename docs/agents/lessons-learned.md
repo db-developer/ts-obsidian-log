@@ -61,3 +61,9 @@
 **Context:** Release 2.1.0 (#52). The release workflow had published the package.
 **Insight:** Unlike for 2.0.1, `npm view ts-obsidian-log@2.1.0` also returned 404 right after the workflow finished, and `dist-tags` still showed the old version; `npm pack` succeeded after about two and a half minutes, then `npm view` showed 2.1.0 as `latest`.
 **For future sessions:** After a release, poll `npm pack` (and `npm view`) for several minutes; a 404 or an old `latest` right after a green release workflow is not yet a failure. The log line `+ <name>@<version>` of the step "Publish to npm" confirms the upload.
+
+### 2026-12-08 – TypeDoc: relative links and duplicate heading anchors
+
+**Context:** #58, revising the TSDoc comments and the generated `docs/API/API.md`.
+**Insight:** (1) A relative link in a TSDoc comment (e.g. `../../README.md#...`) makes TypeDoc copy the target into `docs/API/_media/` and link the copy; in the HTML output it is a raw `.md` file. (2) Headings that differ only in case (`#### loglevel` property, `## LogLevel` type) get anchors from typedoc-plugin-markdown that do not match GitHub's numbering, so in-page links land on the wrong section. `useHTMLAnchors: true` writes explicit anchors (needs markdownlint MD033 off in the generated page).
+**For future sessions:** Link to the README with its absolute GitHub URL. After changing the TypeDoc output, check in-page links whose targets share a slug, and keep `useHTMLAnchors` on.

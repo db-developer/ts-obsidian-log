@@ -1,7 +1,7 @@
 # Project plan: ts-obsidian-log
 
-> **Status:** All milestones (M1-M5) are done. Version 2.0.0 was released
-> on 2026-12-07 (GitHub release `2.0.0`, published to npm).
+> **Status:** Milestones M1-M6 are done. Version 2.1.0 was released on
+> 2026-12-08 (GitHub release `2.1.0`, published to npm). M7 is open.
 
 ## Goal
 
@@ -110,6 +110,16 @@ Decided by the developer on 2026-12-08, after a code review:
   not 3.0.0: calls stay the same, and no plugin uses the library yet; the
   CHANGELOG explains the changed types. Console output of `notice()` keeps
   showing the library's line.
+
+Decided by the developer on 2026-12-08, after a senior developer review
+(milestone M7):
+
+- Hardening of the release workflow is not a project issue. It is an open
+  topic in the knowledge-base note `10.6.02 release.yml`, following the
+  decision above that publishing practices are decided there.
+- #58: the API documentation is generated in source order (methods before
+  getters) with HTML anchors; `NoticeLevel` is written with literals so its
+  type is readable in the documentation.
 
 ## Architecture
 
@@ -228,6 +238,18 @@ Decided by the developer on 2026-12-08, after a code review:
   - #40 Clean up the console spies and private access in the init tests
   - #41 Install dependencies with `npm ci` in the workflows
   - #44 Enable the additional strict compiler options from the knowledge base
+- [ ] **M7 Quality improvements** (senior developer review of 2026-12-08)
+  - Feature issue: #55
+  - #56 Test the packed package as a consumer
+  - #57 Lint the scripts in `.config/`
+  - #58 Clean up outdated and repetitive code comments
+  - #59 Document esbuild and testing of consuming plugins in the README
+  - #60 Testability of the `Log` singleton for consuming plugins
+  - #61 Enforce a consistent code style
+  - #62 Define a semantic versioning policy
+  - #63 Remove unneeded devDependencies
+  - #64 Notice options from the ROADMAP
+  - #65 Child loggers or namespaces
 
 ## Open questions
 
@@ -295,3 +317,5 @@ Decided by the developer on 2026-12-08, after a code review:
 - 2026-12-08 – M6 – done – all stories merged (#36–#41, #44)
 - 2026-12-08 – #52 – prepared – release 2.1.0: version raised, CHANGELOG dated, new `[Unreleased]` section
 - 2026-12-08 – #52 – done – release 2.1.0 published through the release workflow (first run with `npm ci`), npm `latest` = 2.1.0; package checked: 23 files, `"types"` first in `exports`
+- 2026-12-08 – M7 – created – senior developer review (rating 11 of 15); feature issue #55 with stories #56–#65; release hardening moved to the knowledge base
+- 2026-12-08 – #58 – done – TSDoc comments of `src/lib/` revised file by file and after a review of the API documentation by a subagent (rating 11 of 15); TypeDoc: source order, `groupOrder`, HTML anchors, parameter types, version; Rollup banner kept by terser
