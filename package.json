@@ -20,8 +20,8 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "import": "./build/lib/index.js",
-      "types": "./build/lib/index.d.ts"
+      "types": "./build/lib/index.d.ts",
+      "import": "./build/lib/index.js"
     }
   },
   "scripts": {

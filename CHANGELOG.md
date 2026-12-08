@@ -29,7 +29,9 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- No fixes yet
+- `"types"` is the first condition in `exports`, as TypeScript requires.
+  Before, type resolution worked only because `index.d.ts` lies next to
+  `index.js` (#39).
 
 ## [2.0.1] - 2026-12-08
 

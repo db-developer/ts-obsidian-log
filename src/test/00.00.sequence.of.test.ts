@@ -1,6 +1,7 @@
 // ensure tests will be run in the right order
 import "./@config/typedoc/00.01.navigation.test";
 import "./@config/dist/00.02.extract.test";
+import "./00.50.package.exports.test";
 import "./01.01.log.internal.test";
 import "./02.00.log.import.test";
 import "./02.02.log.init.test";
