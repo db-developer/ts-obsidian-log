@@ -8,11 +8,17 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- No additions yet
+- `NoticeLevels`: all levels of `notice()` as constants (`ERROR`, `WARN`,
+  `INFO`, `LOG`, `DEBUG`, `SUCCESS`), like `LogLevels`. A mistyped member
+  does not compile, unlike a mistyped free string (#101).
+- README: new section "Choosing the level of a notice": always pass a
+  level as a member of `NoticeLevels`, never as a free string; a separate
+  method for caught values was rejected (`docs/design-decisions.md`) (#101).
 
 ### Changed
 
-- No changes yet
+- README and API documentation: the examples of `notice()` pass levels as
+  members of `NoticeLevels` (#101).
 
 ### Fixed
 

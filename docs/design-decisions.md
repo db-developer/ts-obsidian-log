@@ -87,6 +87,33 @@ plugin bundled once with Rollup 4.70 and once with esbuild 0.28:
   the line must be appended after the file is written.
 - Production builds without a sourcemap still show the line in `main.js`.
 
+## `notice()` has no separate method for caught values
+
+**Context:** `notice(message, error: unknown)` accepts any value as its
+second argument (Issue #20), so a value caught in a `catch` block needs no
+cast. As a consequence, the compiler cannot tell a level from an error
+value: a mistyped free string such as `"sucess"` compiles and is shown as an
+error notice. The senior developer review of 2026-12-09 suggested a separate
+method for caught values, e.g. `noticeError()` (Issue #101).
+
+**Decision:** No separate method. The library keeps its deliberately simple
+interface: one method for notices. Instead, it exports the constant
+`NoticeLevels`, like `LogLevels`, and the README sets a convention
+(section "Choosing the level of a notice"): pass a level always as a member
+of `NoticeLevels`, never as a free string, and pass a caught value only in
+its `catch` block.
+
+**Consequences:**
+
+- A mistyped member (`NoticeLevels.SUCESS`) does not compile.
+- Free strings still compile, because the second overload accepts any
+  value. The convention is not enforced; a mistyped free string shows up as
+  an error notice when the code runs.
+- Levels in variables are checked when the variable is typed as
+  `NoticeLevel`.
+- The interface grows by one constant, not by a method; adding it is a
+  minor release (2.3.0).
+
 ## `Log` is a singleton
 
 **Context:** One plugin needs one logger, with one plugin name in front of

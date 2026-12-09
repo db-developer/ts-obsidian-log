@@ -138,9 +138,9 @@ Decided by the developer on 2026-12-09:
   (`docs/design-decisions.md`).
 - #79: `docs/design-decisions.md`, "ESLint fixes are applied on save in
   VS Code".
-- Issue #101: no separate method for caught values in `notice()` (rejected
-  finding of the senior developer review of 2026-12-09); a convention in
-  the README instead; recorded in `docs/design-decisions.md`.
+- Issue #101: `docs/design-decisions.md`, "`notice()` has no separate
+  method for caught values" (the constant `NoticeLevels` and a convention
+  in the README instead; next release 2.3.0).
 
 ## Architecture
 

@@ -91,15 +91,17 @@ npm install ts-obsidian-log --save-dev
 ### Importing
 
 ```ts
-import { Log, LogLevels } from "ts-obsidian-log";
+import { Log, LogLevels, NoticeLevels } from "ts-obsidian-log";
 import type { LogLevel, LogSettings, NoticeLevel } from "ts-obsidian-log";
 ```
 
 - `LogLevels` holds all log levels, from least to most verbose (`none`,
   `error`, `warn`, `info`, `log`, `debug`).
 - `LogLevel` is the type of one of these levels.
-- `NoticeLevel` is the type of the level argument of `notice()`: every log
-  level except `none`, plus `success`.
+- `NoticeLevels` holds all levels of `notice()`: every log level except
+  `none`, plus `success`. Always pass a level of `notice()` as one of its
+  members (see [Choosing the level of a notice](#choosing-the-level-of-a-notice)).
+- `NoticeLevel` is the type of the level argument of `notice()`.
 
 ### Initialization
 
@@ -231,15 +233,15 @@ module and cannot be changed programmatically.
 The `notice()` method combines logging with Obsidian UI notices.
 
 ```ts
-logger.notice("Saved successfully", "success");
-logger.notice("Something looks odd", "warn");
+logger.notice("Saved successfully", NoticeLevels.SUCCESS);
+logger.notice("Something looks odd", NoticeLevels.WARN);
 logger.notice("Operation failed", new Error("Failure"));
 ```
 
-The second argument is a `NoticeLevel` or a caught error value; without it
-(or with `null`), the notice uses `info`. Every value that is not a notice
-level counts as an error, so a value caught in a `catch` block can be passed
-directly:
+The second argument is a member of `NoticeLevels` or a caught error value;
+without it (or with `null`), the notice uses `info`. Every value that is not
+a notice level counts as an error, so a value caught in a `catch` block can
+be passed directly:
 
 ```ts
 try {
@@ -251,9 +253,7 @@ try {
 
 The error notice shows the message and a description of the value:
 `error.toString()` for an `Error` (e.g. `Error: Missing file`), the string
-itself for a thrown string, and `String(value)` otherwise. A thrown string
-that happens to equal a notice level (e.g. `"warn"`) is read as that level,
-and a mistyped level (e.g. `"sucess"`) counts as an error value.
+itself for a thrown string, and `String(value)` otherwise.
 
 Behavior:
 
@@ -266,6 +266,38 @@ Behavior:
 - Unlike the logging getters, the console output of `notice()` shows a line
   of this library as its source, not the line of your plugin, unless your
   development build keeps its sourcemap (see below)
+
+### Choosing the level of a notice
+
+Because `notice()` accepts any caught value as its second argument, the
+compiler cannot tell a level from an error value. A level written as a free
+string is therefore never checked. Follow this convention.
+
+Do:
+
+- Pass a level always as a member of `NoticeLevels`, e.g.
+  `logger.notice("Saved", NoticeLevels.SUCCESS)`. A mistyped member such as
+  `NoticeLevels.SUCESS` does not compile.
+- Type a variable that holds a level as `NoticeLevel`, e.g. a level stored
+  in your settings; the compiler then checks every value assigned to it.
+- Pass a caught value only inside its `catch` block, e.g.
+  `logger.notice("Failed to load settings", e)`.
+
+Do not:
+
+- Do not pass a level as a free string, e.g.
+  `logger.notice("Saved", "success")`, even though it works.
+- Do not pass a computed or untyped string as a level, e.g. a value read
+  from settings or built at runtime without the type `NoticeLevel`.
+- Do not pass a string that may equal a level as an error value: a caught
+  string such as `"warn"` is read as that level, not as an error.
+
+⚠️ A mistyped free string compiles: `logger.notice("Saved", "sucess")` shows
+an **error** notice instead of a success notice. This is why levels are
+passed as members of `NoticeLevels`.
+
+The library has no separate method for caught values on purpose; see the
+[design decisions](https://github.com/db-developer/ts-obsidian-log/blob/master/docs/design-decisions.md#notice-has-no-separate-method-for-caught-values).
 
 ### Source line of `notice()` in the developer tools
 
