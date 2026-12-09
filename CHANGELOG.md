@@ -8,6 +8,20 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- No additions yet
+
+### Changed
+
+- No changes yet
+
+### Fixed
+
+- No fixes yet
+
+## [2.3.0] - 2026-12-09
+
+### Added
+
 - `NoticeLevels`: all levels of `notice()` as constants (`ERROR`, `WARN`,
   `INFO`, `LOG`, `DEBUG`, `SUCCESS`), like `LogLevels`. A mistyped member
   does not compile, unlike a mistyped free string (#101).
@@ -19,6 +33,8 @@ All notable changes to this project will be documented in this file.
 
 - README and API documentation: the examples of `notice()` pass levels as
   members of `NoticeLevels` (#101).
+- ROADMAP: usage examples for common Obsidian plugin patterns are done
+  (README, 2.2.0 and 2.3.0) (#116).
 
 ### Fixed
 

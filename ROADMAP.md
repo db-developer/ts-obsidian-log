@@ -28,7 +28,12 @@ The roadmap is intentionally lightweight and pragmatic.
 
 ### 2. Documentation Improvements
 
-- Add concise usage examples for common Obsidian plugin patterns
+- ✔ ~~Add concise usage examples for common Obsidian plugin patterns~~ as of
+  version 2.2.0 (#59) and 2.3.0 (#101): [Usage](README.md#usage),
+  [Notices](README.md#notices),
+  [Choosing the level of a notice](README.md#choosing-the-level-of-a-notice)
+  and [Testing plugins](README.md#testing-plugins-that-use-ts-obsidian-log)
+  ([CHANGELOG](CHANGELOG.md#230---2026-12-09))
 - Document recommended Rollup configurations more explicitly
 - Provide troubleshooting notes for bundling issues
 
