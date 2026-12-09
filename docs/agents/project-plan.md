@@ -1,7 +1,7 @@
 # Project plan: ts-obsidian-log
 
 > **Status:** Milestones M1-M6 are done. Version 2.1.0 was released on
-> 2026-12-08 (GitHub release `2.1.0`, published to npm). M7 is done (2026-12-09), not released yet; next release 2.2.0.
+> 2026-12-08 (GitHub release `2.1.0`, published to npm). M7 is done (2026-12-09); release 2.2.0 is prepared (#86).
 
 ## Goal
 
@@ -337,4 +337,5 @@ Decided by the developer on 2026-12-08, after a senior developer review
 - 2026-12-09 – #64 – done – `LogSettings.noticeduration` (validated at every Notice by `resolveNoticeDuration()`, invalid values ignored, `number | undefined` because of `exactOptionalPropertyTypes`); source line of `notice()`: checked in the test vault `development` (Obsidian 1.15.1), Obsidian strips inline sourcemaps unless `main.js` ends with `/* nosourcemap */`, then the ignore list of the developer tools shows the caller's line (Rollup and esbuild); README section and design decision; 213 tests, coverage 100 %; merged with Pull Request #83
 - 2026-12-09 – #62 – done – versioning policy in the README (section `Versioning`: public interface, major/minor/patch, method ↔ getter and raising the `obsidian` minimum are major, in doubt major); ROADMAP item 1 done; design decision on 2.1.0 amended; the general rule for choosing a release version is in the knowledge-base note `2. strict software development conventions` (section `Versioning of releases`); next release: 2.2.0 (`noticeduration`); merged with Pull Request #84
 - 2026-12-09 – M7 – done – all sub-issues of feature issue #55 closed, #55 closed; #79 (fix on save) is a separate story outside M7; next: release 2.2.0
-- 2026-12-09 – #79 – in review – `.vscode/settings.json` (fix on save with `source.fixAll.eslint`, `eslint.options.overrideConfigFile`, `formatOnSave` off; no `workingDirectories` needed, no workspace file entry because the settings are resource-scoped); `/src/tmp/` in `.gitignore` and ESLint `ignores`; checked by the user with the project opened on its own and in the multi-root workspace (all fixes incl. import alignment, `git diff` empty); design decision, AGENTS.md, knowledge-base note 10.11 updated
+- 2026-12-09 – #79 – done – `.vscode/settings.json` (fix on save with `source.fixAll.eslint`, `eslint.options.overrideConfigFile`, `formatOnSave` off; no `workingDirectories` needed, no workspace file entry because the settings are resource-scoped); `/src/tmp/` in `.gitignore` and ESLint `ignores`; checked by the user with the project opened on its own and in the multi-root workspace (all fixes incl. import alignment, `git diff` empty); design decision, AGENTS.md, knowledge-base note 10.11 updated; merged with Pull Request #85
+- 2026-12-09 – #86 – prepared – release 2.2.0 (minor by the README policy: new optional field `noticeduration`; exports, `exports` and the `obsidian` peer range unchanged): version raised, CHANGELOG dated, new `[Unreleased]` section, `docs/API/API.md` regenerated; `test:package` passed
