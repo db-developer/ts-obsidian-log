@@ -140,6 +140,10 @@ Decided by the developer on 2026-12-09:
 - Issue #101: `docs/design-decisions.md`, "`notice()` has no separate
   method for caught values" (the constant `NoticeLevels` and a convention
   in the README instead; next release 2.3.0).
+- M9 (feature issue #120): no release for documentation alone; the
+  troubleshooting notes go into their own file `docs/troubleshooting.md`;
+  the verified Rollup configuration also becomes a template in the
+  knowledge base.
 
 ## Architecture
 
@@ -225,6 +229,8 @@ GitHub.
   feature issue #55
 - [x] **M8 Follow-ups from the senior developer review of 2026-12-09** –
   feature issue #94
+- [ ] **M9 Bundling documentation** (ROADMAP item 2: Rollup configuration,
+  troubleshooting) – feature issue #120
 
 ## Open questions
 
@@ -265,3 +271,4 @@ GitHub.
 - 2026-12-09 – M8 – done – all stories of feature issue #94 merged (#95–#101, #107); #94 closed; next: release 2.3.0 after the release checks and the developer's confirmation
 - 2026-12-09 – Release 2.3.0 – prepared – release checks passed (lint, type check, peer type check against 1.8.7, 275 tests, package test, 2.3.0 not on npm, CI on master green); version 2.3.0 (minor: new export `NoticeLevels`) and the npm token confirmed by the developer; `package.json`, `package-lock.json`, `CHANGELOG.md` `[2.3.0] - 2026-12-09`, `docs/API/API.md`; ROADMAP item "usage examples" ticked, Rollup and troubleshooting items stay open (#116)
 - 2026-12-09 – Release 2.3.0 – done – GitHub release `2.3.0` published (approved by the developer), release workflow green including the peer type check and the package test, `ts-obsidian-log@2.3.0` published to npm with the tag `latest`; `version` in the knowledge-base folder note set to 2.3.0 (#118)
+- 2026-12-09 – M9 – planned – breakdown of the two open ROADMAP items approved by the developer; feature issue #120 with three stories; decisions: no release for documentation alone, `docs/troubleshooting.md` as its own file, Rollup template in the knowledge base
