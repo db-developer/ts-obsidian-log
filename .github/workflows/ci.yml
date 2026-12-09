@@ -1,8 +1,10 @@
 # CI workflow.
 # Runs on every push and pull request to main/master, and by hand
 # (workflow_dispatch). It installs the dependencies and runs lint, type
-# check, tests with coverage and build, then tests the packed package as a
-# consumer (npm run test:package). It never publishes anything.
+# check, the type check against the minimum version of the obsidian peer
+# dependency (npm run typecheck:peer), tests with coverage and build, then
+# tests the packed package as a consumer (npm run test:package). It never
+# publishes anything.
 
 name: CI
 
@@ -37,6 +39,9 @@ jobs:
 
       - name: Type check
         run: npm run typecheck
+
+      - name: Type check against the minimum peer version
+        run: npm run typecheck:peer
 
       - name: Run tests including coverage
         run: npm run coverage

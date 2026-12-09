@@ -1,6 +1,7 @@
 # Release workflow (npm library).
-# Runs when a GitHub release is published. It checks and builds the
-# library, extracts the package into dist/, tests the packed package as a
+# Runs when a GitHub release is published. It checks the library (also
+# against the minimum version of the obsidian peer dependency) and builds
+# it, extracts the package into dist/, tests the packed package as a
 # consumer (npm run test:package) and publishes dist/ to npm with
 # the NPM_TOKEN secret. It fails
 # when the version in package.json does not match the release tag, or
@@ -47,6 +48,9 @@ jobs:
 
       - name: Type check
         run: npm run typecheck
+
+      - name: Type check against the minimum peer version
+        run: npm run typecheck:peer
 
       - name: Run tests
         run: npm test -- --run

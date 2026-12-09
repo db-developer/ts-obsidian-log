@@ -35,7 +35,8 @@
     "test": "vitest --config .config/vitest/vitest.config.ts",
     "test:package": "npm run package && node .config/package-test/run.mjs",
     "test:watch": "vitest --watch --config .config/vitest/vitest.config.ts",
-    "typecheck": "tsc --project .config/tsc/tsconfig.json --noEmit"
+    "typecheck": "tsc --project .config/tsc/tsconfig.json --noEmit",
+    "typecheck:peer": "node .config/peer-typecheck/run.mjs obsidian"
   },
   "files": [
     "build/lib/index.js",

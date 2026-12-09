@@ -80,6 +80,10 @@ with the environment setup, in the same line, from the project root:
   do not terminate.
 - Type check: `npm run typecheck` (`tsc` with `.config/tsc/tsconfig.json`,
   no output files)
+- Peer type check: `npm run typecheck:peer` (`.config/peer-typecheck/`:
+  installs the minimum version of `peerDependencies.obsidian` into a
+  temporary folder and type-checks `src/lib/` against it; needs network
+  access). CI and the release workflow run it as well.
 - Lint: `npm run lint` (ESLint with `.config/eslint/eslint.config.mjs`,
   no warnings allowed); `npm run lint:fix` fixes what ESLint can fix
   itself. VS Code applies the same fixes on save (`.vscode/settings.json`).
@@ -235,6 +239,8 @@ with the environment setup, in the same line, from the project root:
   match the Obsidian API this library actually uses. When you use an API,
   check in `node_modules/obsidian/obsidian.d.ts` since which version it is
   available, and tell me if the peer dependency range must be raised.
+  `npm run typecheck:peer` fails when `src/lib/` uses an API that the
+  minimum version does not provide.
 - For TypeScript questions, consult the official handbook at
   `https://www.typescriptlang.org/docs/` instead of relying on memory.
 - For recurring patterns and best practices, consult the knowledge-base vault
