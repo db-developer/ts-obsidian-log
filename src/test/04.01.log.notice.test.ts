@@ -19,6 +19,7 @@
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #101 Add NoticeLevels and document the convention for notice() levels
+ *  - #96 Restore console spies after every test
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -71,6 +72,10 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     vi.resetModules();
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   test("notice() with undefined level logs info and shows info notice (initial implementation)", async () => {
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
 
@@ -81,8 +86,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     expect(infoSpy).toHaveBeenCalledWith("plugin", "hello");
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-info");
-
-    infoSpy.mockRestore();
   });
 
   test("notice() with Error logs error and shows error notice with stack (initial implementation)", async () => {
@@ -98,8 +101,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(errorSpy).toHaveBeenCalledWith("plugin", "failed", err);
     expect(lastNotice().message).toBe("failed\r\nError: boom");
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
-
-    errorSpy.mockRestore();
   });
 
   test("notice() with a caught string shows an error notice (#20)", async () => {
@@ -117,8 +118,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(errorSpy).toHaveBeenCalledWith("plugin", "failed", "kaputt");
     expect(lastNotice().message).toBe("failed\r\nkaputt");
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
-
-    errorSpy.mockRestore();
   });
 
   test("notice() with a caught object shows an error notice (#20)", async () => {
@@ -134,8 +133,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(errorSpy).toHaveBeenCalledWith("plugin", "failed", reason);
     expect(lastNotice().message).toBe("failed\r\n[object Object]");
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
-
-    errorSpy.mockRestore();
   });
 
   test("notice() with null level behaves like undefined (info notice) (#20)", async () => {
@@ -149,8 +146,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(infoSpy).toHaveBeenCalledWith("plugin", "hello");
     expect(lastNotice().message).toBe("hello");
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-info");
-
-    infoSpy.mockRestore();
   });
 
   test('notice() with "success" shows success notice and logs as debug (initial implementation)', async () => {
@@ -163,8 +158,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     expect(debugSpy).toHaveBeenCalledWith("plugin", "ok");
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-success");
-
-    debugSpy.mockRestore();
   });
 
   test("notice() with debug does log but does not show a notice (initial implementation)", async () => {
@@ -181,8 +174,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     for (const notice of notices) {
       expect(notice.messageEl.addClass).not.toHaveBeenCalled();
     }
-
-    debugSpy.mockRestore();
   });
 
   test("notice() with log level shows neutral notice (initial implementation)", async () => {
@@ -195,8 +186,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     expect(logSpy).toHaveBeenCalledWith("plugin", "plain");
     expect(lastNotice().messageEl.addClass).not.toHaveBeenCalled();
-
-    logSpy.mockRestore();
   });
 
   test("notice() with warn level shows warning notice (initial implementation)", async () => {
@@ -209,8 +198,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     expect(warnSpy).toHaveBeenCalledWith("plugin", "be careful");
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-warn");
-
-    warnSpy.mockRestore();
   });
 
   // Since 2.0.0 (#20), a value that is not a notice level is a caught error
@@ -227,8 +214,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(errorSpy).toHaveBeenCalledWith("plugin", "default case test", "unknown");
     expect(lastNotice().message).toBe("default case test\r\nunknown");
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
-
-    errorSpy.mockRestore();
   });
 
   test("notice() with every member of NoticeLevels logs and shows the notice of that level (#101)", async () => {
@@ -268,8 +253,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
         expect(lastNotice().messageEl.addClass, level).toHaveBeenCalledWith(cssClass);
       }
     }
-
-    vi.restoreAllMocks();
   });
 
   describe("noticeduration (#64)", () => {
@@ -283,8 +266,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       log.notice("hello");
 
       expect(lastNotice().args).toEqual([ "hello" ]);
-
-      vi.restoreAllMocks();
     });
 
     test("a valid noticeduration is passed to the Notice (#64)", async () => {
@@ -296,8 +277,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       log.notice("hello");
 
       expect(lastNotice().args).toEqual([ "hello", 3000 ]);
-
-      vi.restoreAllMocks();
     });
 
     test("noticeduration 0 is passed to the Notice (stays until dismissed) (#64)", async () => {
@@ -309,8 +288,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       log.notice("be careful", "warn");
 
       expect(lastNotice().args).toEqual([ "be careful", 0 ]);
-
-      vi.restoreAllMocks();
     });
 
     test("an invalid noticeduration is ignored and not changed in the settings (#64)", async () => {
@@ -327,8 +304,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
         expect(lastNotice().args).toEqual([ "hello" ]);
         expect(settings.noticeduration).toBe(value);
       }
-
-      vi.restoreAllMocks();
     });
 
     test("a changed noticeduration takes effect at the next notice (#64)", async () => {
@@ -345,8 +320,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
       expect(notices.at(-2)?.args).toEqual([ "first", 1000 ]);
       expect(lastNotice().args).toEqual([ "second", 8000 ]);
-
-      vi.restoreAllMocks();
     });
 
     test("after setSettings(), the noticeduration of the new object is used (#64)", async () => {
@@ -359,8 +332,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       log.notice("hello");
 
       expect(lastNotice().args).toEqual([ "hello", 2000 ]);
-
-      vi.restoreAllMocks();
     });
 
     test("an error notice and a success notice use the noticeduration (#64)", async () => {
@@ -377,9 +348,14 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
       log.notice("ok", "success");
       expect(lastNotice().args).toEqual([ "ok", 4000 ]);
-
-      vi.restoreAllMocks();
     });
+  });
+
+  test("console functions are not mocked at the start of a test (#96)", () => {
+    for (const fn of [ "debug", "log", "info", "warn", "error" ] as const) {
+      // Reflect.get reads the value without an unbound method reference
+      expect(vi.isMockFunction(Reflect.get(console, fn)), fn).toBe(false);
+    }
   });
 
 });

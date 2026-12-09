@@ -15,6 +15,7 @@
  *  - #15 Swap info and debug in the level order
  *  - #20 Accept unknown errors in error() and notice()
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #96 Restore console spies after every test
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -29,6 +30,10 @@ import   path            from "node:path";
 
 describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   test("debug() logs via console.debug when loglevel allows it (initial implementation)", async () => {
     vi.resetModules();
 
@@ -40,8 +45,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     log.debug("dbg");
 
     expect(debugSpy).toHaveBeenCalledWith("plugin", "dbg");
-
-    debugSpy.mockRestore();
   });
 
   test("debug() does not log when loglevel is less verbose (info) (#15)", async () => {
@@ -55,8 +58,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     log.debug("dbg");
 
     expect(debugSpy).not.toHaveBeenCalled();
-
-    debugSpy.mockRestore();
   });
 
   test("debug() does not log when loglevel is lower (warn) (initial implementation)", async () => {
@@ -70,8 +71,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     log.debug("dbg");
 
     expect(debugSpy).not.toHaveBeenCalled();
-
-    debugSpy.mockRestore();
   });
 
   test("info() logs via console.info (initial implementation)", async () => {
@@ -85,8 +84,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     log.info("hello");
 
     expect(infoSpy).toHaveBeenCalledWith("plugin", "hello");
-
-    infoSpy.mockRestore();
   });
 
   test("warn() logs via console.warn (initial implementation)", async () => {
@@ -100,8 +97,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     log.warn("warn");
 
     expect(warnSpy).toHaveBeenCalledWith("plugin", "warn");
-
-    warnSpy.mockRestore();
   });
 
   test("log() logs via console.log (initial implementation)", async () => {
@@ -115,8 +110,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     log.log("plain");
 
     expect(logSpy).toHaveBeenCalledWith("plugin", "plain");
-
-    logSpy.mockRestore();
   });
 
   // Since 2.0.0 (#20), the error comes right after the plugin name;
@@ -134,8 +127,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     log.error(err, "failed");
 
     expect(errorSpy).toHaveBeenCalledWith("plugin", err, "failed");
-
-    errorSpy.mockRestore();
   });
 
   test("error() accepts caught values that are not an Error (#20)", async () => {
@@ -156,8 +147,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     expect(errorSpy).toHaveBeenNthCalledWith(1, "plugin", "kaputt", "failed");
     expect(errorSpy).toHaveBeenNthCalledWith(2, "plugin", reason);
-
-    errorSpy.mockRestore();
   });
 
   test("error() passes null and undefined through unchanged (#20)", async () => {
@@ -174,8 +163,13 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     expect(errorSpy).toHaveBeenNthCalledWith(1, "plugin", null, "with null");
     expect(errorSpy).toHaveBeenNthCalledWith(2, "plugin", undefined, "with undefined");
+  });
 
-    errorSpy.mockRestore();
+  test("console functions are not mocked at the start of a test (#96)", () => {
+    for (const fn of [ "debug", "log", "info", "warn", "error" ] as const) {
+      // Reflect.get reads the value without an unbound method reference
+      expect(vi.isMockFunction(Reflect.get(console, fn)), fn).toBe(false);
+    }
   });
 
 });
