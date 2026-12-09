@@ -211,8 +211,9 @@ align the code. The alignment of import blocks is checked by the local rule
 `local/align-imports` (see below); other alignment is kept by hand.
 
 **Consequences:** `npm run lint` reports style errors, and
-`npm run lint:fix` fixes them. The conventions apply to all projects and
-are described in the knowledge-base vault.
+`npm run lint:fix` fixes them; VS Code fixes them on save (see "ESLint
+fixes are applied on save in VS Code"). The conventions apply to all
+projects and are described in the knowledge-base vault.
 
 ## Import blocks are aligned by a local ESLint rule
 
@@ -233,6 +234,27 @@ fixed would only be noise.
 **Consequences:** No new dependency. The rule is tested like the other
 tools in `.config/` (`src/test/@config/eslint/`). Unsupported forms are
 aligned by hand.
+
+## ESLint fixes are applied on save in VS Code
+
+**Context:** Style errors showed up only in `npm run lint` or in CI, and
+`npm run lint:fix` had to be run by hand (Issue #79).
+
+**Decision:** `.vscode/settings.json` is committed. It turns on
+`source.fixAll.eslint` on save, points the ESLint extension to the flat
+config with `eslint.options.overrideConfigFile`, and turns off
+`editor.formatOnSave` for this folder, so a formatter from the user
+settings cannot remove the alignment. These settings are resource-scoped,
+so the file also applies in a multi-root workspace; the `.code-workspace`
+file needs no entry. Temporary files in `src/tmp/` (ignored by git) are in
+the ESLint `ignores`: the type-aware rules need every file in the
+tsconfig, and a left-over temporary file must not break `lint` or CI.
+
+**Consequences:** Saving a file applies every fix, including the alignment
+of import blocks; checked with the project opened on its own and in the
+multi-root workspace. The ESLint extension for VS Code is needed. The
+extension checks open files only, so `npm run lint` stays the check before
+every commit.
 
 ## This file is not part of the npm package
 

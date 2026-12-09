@@ -17,6 +17,9 @@ All notable changes to this project will be documented in this file.
   `/* nosourcemap */`; then the ignore list skips the library (#64).
 - README: new section "Versioning": the public interface of the package
   and which changes are major, minor or patch releases (#62).
+- VS Code applies the ESLint fixes when a file is saved
+  (`.vscode/settings.json`); temporary files in `src/tmp/` are ignored by
+  git and ESLint. The package is unchanged (#79).
 
 ### Changed
 
