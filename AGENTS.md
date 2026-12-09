@@ -261,6 +261,7 @@ with the environment setup, in the same line, from the project root:
 
   ```markdown
   ### YYYY-MM-DD – <short summary>
+
   **Context:** What was done?
   **Insight:** What is the key takeaway?
   **For future sessions:** What should be done differently next time?
