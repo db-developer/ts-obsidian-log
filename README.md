@@ -264,7 +264,68 @@ Behavior:
   shows its message and stack; the notice shows only the message and a short
   description of the error (see above)
 - Unlike the logging getters, the console output of `notice()` shows a line
-  of this library as its source, not the line of your plugin
+  of this library as its source, not the line of your plugin, unless your
+  development build keeps its sourcemap (see below)
+
+### Source line of `notice()` in the developer tools
+
+`notice()` calls the console function inside this library. The developer
+tools can still show the line of your plugin: their ignore list skips the
+library, as long as your plugin's `main.js` has an inline sourcemap. By
+default, Obsidian removes inline sourcemaps when it loads a plugin; it
+keeps them only if `main.js` ends with the line `/* nosourcemap */`.
+
+The `footer` option of esbuild and Rollup writes before the sourcemap
+comment, so append the line after the file is written, in development
+builds only:
+
+```js
+// esbuild.config.mjs
+import fs from "node:fs";
+
+const keepSourcemap = {
+  name: "keep-sourcemap",
+  setup(build) {
+    build.onEnd(() => fs.appendFileSync(build.initialOptions.outfile, "\n/* nosourcemap */"));
+  },
+};
+
+// in the build options of the development build
+// sourcemap: "inline", plugins: [keepSourcemap],
+```
+
+```js
+// rollup.config.mjs, development build with output.sourcemap: "inline"
+import fs from "node:fs";
+
+const keepSourcemap = {
+  name: "keep-sourcemap",
+  writeBundle(options) {
+    fs.appendFileSync(options.file, "\n/* nosourcemap */");
+  },
+};
+```
+
+With the default settings of the developer tools, this works with both
+bundlers: Rollup marks the library in the sourcemap's ignore list, and
+esbuild keeps its `node_modules` path, which the developer tools ignore by
+default. A production build without a sourcemap shows the line in
+`main.js`.
+
+### Notice duration
+
+By default, a notice stays visible for Obsidian's default duration. To
+change it, set `noticeduration` in the `LogSettings` object, in
+milliseconds; `0` keeps a notice visible until the user dismisses it:
+
+```ts
+const logger = Log.init("my-plugin", { loglevel: "info", noticeduration: 8000 });
+```
+
+Like `loglevel`, the value is read at every notice, so a change in your
+settings tab takes effect at the next notice. An invalid value (negative,
+`NaN`, `Infinity`, `null` or not a number) is ignored, and the default
+duration applies; the value in your settings object stays unchanged.
 
 ### Styling notices
 

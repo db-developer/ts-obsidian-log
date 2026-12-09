@@ -49,12 +49,41 @@ the plugin's file and line.
 - The one-time debug warning appears at the first read of an enabled
   `log.debug`.
 - `notice()` does more than logging, so its console output still shows
-  the library's line.
+  the library's line (see the next entry).
 - `vi.spyOn(log, "info")` does not work on a getter; tests spy on
   `console` instead.
 - Changing methods to getters changed the type definitions. It was
   released as a minor version (2.1.0): calls stay the same, and no plugin
   used the library yet.
+
+## `notice()` shows the caller's line only through the ignore list
+
+**Context:** `notice()` logs a message and shows a Notice. The trick of the
+logging getters does not work for it: a getter does not know the message,
+so the library itself calls the console function, and the developer tools
+show the library's line as the source (Issue #64).
+
+**Decision:** `notice()` stays a method; the library does not try to fix
+the source line in its own code. The developer tools solve it with their
+ignore list: they show the first stack frame outside ignore-listed
+scripts. The README describes what a plugin needs for that.
+
+**Consequences:** Checked in Obsidian 1.15.1 (test vault, 2026-12-09) with a
+plugin bundled once with Rollup 4.70 and once with esbuild 0.28:
+
+- Obsidian removes inline sourcemaps from a plugin's `main.js` when it
+  loads the plugin, unless the file ends with a line `/* nosourcemap */`.
+  Without that line, the developer tools show the line in `main.js`, for
+  `notice()` a line of the bundled library.
+- With that line and an inline sourcemap, the developer tools show the
+  plugin's source line for `notice()` with both bundlers, in their default
+  settings. Rollup marks the library in `x_google_ignoreList`; esbuild
+  writes no ignore list, but the library's source paths contain
+  `node_modules`, which the default ignore rule of the developer tools
+  covers.
+- The bundlers' `footer` option writes before the sourcemap comment, so
+  the line must be appended after the file is written.
+- Production builds without a sourcemap still show the line in `main.js`.
 
 ## `Log` is a singleton
 

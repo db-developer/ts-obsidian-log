@@ -6,7 +6,8 @@
  * Covers: each notice level (console output, Notice and its CSS class; no
  * Notice for `"debug"`), no level and `null`, and caught error values
  * (`Error`, strings that are no level, objects), which are logged as errors
- * and shown as error notices.
+ * and shown as error notices, and the notice duration from the settings
+ * (`noticeduration`).
  *
  *//*
  *  Issues:
@@ -15,6 +16,7 @@
  *  - #10 Add linting
  *  - #12 Export Notice from the Obsidian mock
  *  - #20 Accept unknown errors in error() and notice()
+ *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *
  *  © 2025, db-developer.
@@ -27,7 +29,8 @@
  */
 import { fileURLToPath    } from "node:url";
 import   path               from "node:path";
-import type { NoticeLevel } from "../lib/types";
+import type { LogSettings,
+              NoticeLevel } from "../lib/types";
 import type { Notice      } from "./__mocks__/obsidian";
 import { invalid          } from "./helpers";
 
@@ -225,6 +228,116 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
 
     errorSpy.mockRestore();
+  });
+
+  describe("noticeduration (#64)", () => {
+
+    test("without noticeduration, the Notice gets only the message (#64)", async () => {
+      vi.spyOn(console, "info").mockImplementation(() => {});
+
+      const Log = await loadLog();
+
+      const log = Log.init("plugin", { loglevel: "info" });
+      log.notice("hello");
+
+      expect(lastNotice().args).toEqual([ "hello" ]);
+
+      vi.restoreAllMocks();
+    });
+
+    test("a valid noticeduration is passed to the Notice (#64)", async () => {
+      vi.spyOn(console, "info").mockImplementation(() => {});
+
+      const Log = await loadLog();
+
+      const log = Log.init("plugin", { loglevel: "info", noticeduration: 3000 });
+      log.notice("hello");
+
+      expect(lastNotice().args).toEqual([ "hello", 3000 ]);
+
+      vi.restoreAllMocks();
+    });
+
+    test("noticeduration 0 is passed to the Notice (stays until dismissed) (#64)", async () => {
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+
+      const Log = await loadLog();
+
+      const log = Log.init("plugin", { loglevel: "info", noticeduration: 0 });
+      log.notice("be careful", "warn");
+
+      expect(lastNotice().args).toEqual([ "be careful", 0 ]);
+
+      vi.restoreAllMocks();
+    });
+
+    test("an invalid noticeduration is ignored and not changed in the settings (#64)", async () => {
+      vi.spyOn(console, "info").mockImplementation(() => {});
+
+      const Log = await loadLog();
+
+      const settings: LogSettings = { loglevel: "info", noticeduration: invalid<number>("5000") };
+      const log = Log.init("plugin", settings);
+
+      for (const value of [ invalid<number>("5000"), -1, NaN, Infinity, invalid<number>(null), undefined ]) {
+        settings.noticeduration = value;
+        log.notice("hello");
+        expect(lastNotice().args).toEqual([ "hello" ]);
+        expect(settings.noticeduration).toBe(value);
+      }
+
+      vi.restoreAllMocks();
+    });
+
+    test("a changed noticeduration takes effect at the next notice (#64)", async () => {
+      vi.spyOn(console, "info").mockImplementation(() => {});
+
+      const Log = await loadLog();
+
+      const settings: LogSettings = { loglevel: "info", noticeduration: 1000 };
+      const log = Log.init("plugin", settings);
+
+      log.notice("first");
+      settings.noticeduration = 8000;
+      log.notice("second");
+
+      expect(notices.at(-2)?.args).toEqual([ "first", 1000 ]);
+      expect(lastNotice().args).toEqual([ "second", 8000 ]);
+
+      vi.restoreAllMocks();
+    });
+
+    test("after setSettings(), the noticeduration of the new object is used (#64)", async () => {
+      vi.spyOn(console, "info").mockImplementation(() => {});
+
+      const Log = await loadLog();
+
+      const log = Log.init("plugin", { loglevel: "info", noticeduration: 1000 });
+      log.setSettings({ loglevel: "info", noticeduration: 2000 });
+      log.notice("hello");
+
+      expect(lastNotice().args).toEqual([ "hello", 2000 ]);
+
+      vi.restoreAllMocks();
+    });
+
+    test("an error notice and a success notice use the noticeduration (#64)", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      vi.spyOn(console, "debug").mockImplementation(() => {});
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+
+      const Log = await loadLog();
+
+      const log = Log.init("plugin", { loglevel: "debug", noticeduration: 4000 });
+
+      log.notice("failed", new Error("boom"));
+      expect(lastNotice().args).toEqual([ "failed\r\nError: boom", 4000 ]);
+
+      log.notice("ok", "success");
+      expect(lastNotice().args).toEqual([ "ok", 4000 ]);
+
+      vi.restoreAllMocks();
+    });
   });
 
 });
