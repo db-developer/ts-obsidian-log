@@ -11,7 +11,8 @@ import   alignImports   from "./align-imports.mjs";
 const repoRoot = path.resolve( import.meta.dirname, "../.." );
 
 export default defineConfig(
-  { ignores: ["dist/**", "build/**", "node_modules/**", ".obsidian/**"] },
+  // src/tmp/: temporary files, not in the tsconfig and not checked (#79)
+  { ignores: ["dist/**", "build/**", "node_modules/**", ".obsidian/**", "src/tmp/**"] },
   js.configs.recommended,
   {
     // code style for every linted file (#61); Prettier is not used, because
