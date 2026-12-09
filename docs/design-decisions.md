@@ -54,7 +54,9 @@ the plugin's file and line.
   `console` instead.
 - Changing methods to getters changed the type definitions. It was
   released as a minor version (2.1.0): calls stay the same, and no plugin
-  used the library yet.
+  used the library yet. Under the versioning policy in the README
+  (Issue #62), changing the kind of a member is a major release; 2.1.0
+  stays a justified exception.
 
 ## `notice()` shows the caller's line only through the ignore list
 
