@@ -82,7 +82,7 @@ Creates or returns the singleton [Log](#log) instance.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `pluginname?` | `string` | A short identifier for the plugin, prefixed to all console output. If it is missing or empty, the name injected at build time (`__PLUGIN_NAME__`) is used, otherwise `"unknown-plugin"`. |
+| `pluginname?` | `string` | A short identifier for the plugin, prefixed to all console output. If it is missing or empty, the non-empty name injected at build time (`__PLUGIN_NAME__`) is used, otherwise `"unknown-plugin"`. |
 | `settings?` | [`LogSettings`](#logsettings) | The settings object the logger reads its log level from (see [LogSettings](#logsettings)). Without settings (also `null` at runtime, e.g. from stored plugin data), `{ loglevel: "info" }` is used; an invalid `loglevel` is set to `"info"` in the given object. |
 
 ##### Returns

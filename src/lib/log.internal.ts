@@ -17,6 +17,7 @@
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #95 Bug: the debug warning bypasses the captured console functions
+ *  - #98 An empty injected __PLUGIN_NAME__ falls back to "unknown-plugin"
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -52,8 +53,11 @@ declare const __PLUGIN_NAME__: string | undefined;
  *
  * Resolution order:
  * 1. A non-empty `pluginname` argument
- * 2. Build-time injected {@link __PLUGIN_NAME__}
+ * 2. A non-empty build-time injected {@link __PLUGIN_NAME__}
  * 3. Fallback literal `"unknown-plugin"`
+ *
+ * An empty string counts as not provided, both as argument and as
+ * injected name.
  *
  * @param pluginname
  *   Optional explicit plugin name. A non-empty value always takes
@@ -62,12 +66,12 @@ declare const __PLUGIN_NAME__: string | undefined;
  * @returns
  *   The resolved plugin name.
  *
- * @issues none (initial implementation)
+ * @issues initial implementation, #98
  */
 export function resolvePluginName(pluginname?: string): string {
   if (pluginname) return pluginname;
 
-  if (typeof __PLUGIN_NAME__ !== "undefined") {
+  if (typeof __PLUGIN_NAME__ === "string" && __PLUGIN_NAME__ !== "") {
     return __PLUGIN_NAME__;
   }
 

@@ -23,6 +23,7 @@
  *  - #20 Accept unknown errors in error() and notice()
  *  - #40 Clean up the console spies and private access in the init tests
  *  - #64 Configurable notice duration
+ *  - #98 An empty injected __PLUGIN_NAME__ falls back to "unknown-plugin"
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #95 Bug: the debug warning bypasses the captured console functions
  *  - #96 Restore console spies after every test
@@ -247,6 +248,35 @@ describe(testFileTitle(import.meta.url), () => {
       const result = resolvePluginName();
 
       expect(result).toBe("injected-plugin");
+    });
+
+    test("an empty injected __PLUGIN_NAME__ falls back to 'unknown-plugin' (#98)", () => {
+      Reflect.set(globalThis, "__PLUGIN_NAME__", "");
+
+      const result = resolvePluginName();
+      Reflect.deleteProperty(globalThis, "__PLUGIN_NAME__");
+
+      expect(result).toBe("unknown-plugin");
+    });
+
+    test("an empty injected __PLUGIN_NAME__ and an empty argument fall back to 'unknown-plugin' (#98)", () => {
+      Reflect.set(globalThis, "__PLUGIN_NAME__", "");
+
+      const result = resolvePluginName("");
+      Reflect.deleteProperty(globalThis, "__PLUGIN_NAME__");
+
+      expect(result).toBe("unknown-plugin");
+    });
+
+    test("an empty injected __PLUGIN_NAME__ and a null or undefined argument fall back to 'unknown-plugin' (#98)", () => {
+      Reflect.set(globalThis, "__PLUGIN_NAME__", "");
+
+      const withNull      = resolvePluginName(invalid<string>(null));
+      const withUndefined = resolvePluginName(undefined);
+      Reflect.deleteProperty(globalThis, "__PLUGIN_NAME__");
+
+      expect(withNull).toBe("unknown-plugin");
+      expect(withUndefined).toBe("unknown-plugin");
     });
 
     test("falls back to 'unknown-plugin' if neither argument nor __PLUGIN_NAME__ exist (initial implementation)", () => {

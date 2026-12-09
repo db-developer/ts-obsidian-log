@@ -495,7 +495,7 @@ await esbuild.build({
 Resolution order:
 
 1. A non-empty name passed to `Log.init(...)`
-2. Build-time injected `__PLUGIN_NAME__`
+2. A non-empty build-time injected `__PLUGIN_NAME__`
 3. Fallback literal `"unknown-plugin"`
 
 ---
