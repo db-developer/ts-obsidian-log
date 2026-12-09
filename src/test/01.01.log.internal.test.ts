@@ -24,6 +24,7 @@
  *  - #40 Clean up the console spies and private access in the init tests
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #95 Bug: the debug warning bypasses the captured console functions
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -37,7 +38,8 @@
 import { fileURLToPath    } from "node:url";
 import   path               from "node:path";
 import { DEBUG            } from "../lib/types";
-import type { LogSettings } from "../lib/types";
+import type { LogLevel,
+              LogSettings } from "../lib/types";
 import { invalid          } from "./helpers";
 import { describeError,
          isEnabled,
@@ -72,6 +74,10 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
   test("describeError is exported and callable (#20)", () => {
     expect(typeof describeError).toBe("function");
+  });
+
+  test("showDebugWarning is exported and callable (#95)", () => {
+    expect(typeof showDebugWarning).toBe("function");
   });
 
   describe("isEnabled()", () => {
@@ -313,36 +319,65 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
   describe("showDebugWarning()", () => {
 
-    test("does not show warning if already shown (initial implementation)", () => {
-      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-
-      const result = showDebugWarning(true, DEBUG, "MyPlugin");
-
-      expect(result).toBe(true);
-      expect(warnSpy).not.toHaveBeenCalled();
-
-      warnSpy.mockRestore();
+    test("throws a TypeError if warn is null or undefined (#95)", () => {
+      for (const warn of [ null, undefined ]) {
+        expect(() => showDebugWarning(false, DEBUG, invalid<(...data: unknown[]) => void>(warn)))
+          .toThrow(new TypeError(`showDebugWarning: warn must be a function, got ${String(warn)}`));
+      }
     });
 
-    test("does not show warning for non-debug levels (initial implementation)", () => {
-      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    test("throws a TypeError if warn is no function, even when no warning is due (#95)", () => {
+      expect(() => showDebugWarning(true, "info", invalid<(...data: unknown[]) => void>("console.warn")))
+        .toThrow(new TypeError("showDebugWarning: warn must be a function, got string"));
+    });
 
-      const result = showDebugWarning(false, "info", "MyPlugin");
+    test("throws a TypeError if shown is null, undefined or no boolean (#95)", () => {
+      const warn = vi.fn();
+      for (const [ shown, got ] of [ [ null, "null" ], [ undefined, "undefined" ], [ "false", "string" ] ] as const) {
+        expect(() => showDebugWarning(invalid<boolean>(shown), DEBUG, warn))
+          .toThrow(new TypeError(`showDebugWarning: shown must be a boolean, got ${got}`));
+      }
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    test("shows no warning and returns shown if msglvl is null or undefined (#95)", () => {
+      const warn = vi.fn();
+      for (const msglvl of [ null, undefined ]) {
+        expect(showDebugWarning(false, invalid<LogLevel>(msglvl), warn)).toBe(false);
+        expect(showDebugWarning(true,  invalid<LogLevel>(msglvl), warn)).toBe(true);
+      }
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    test("does not show warning if already shown (initial implementation, #95)", () => {
+      const warn = vi.fn();
+
+      const result = showDebugWarning(true, DEBUG, warn);
+
+      expect(result).toBe(true);
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    test("does not show warning for non-debug levels (initial implementation, #95)", () => {
+      const warn = vi.fn();
+
+      const result = showDebugWarning(false, "info", warn);
 
       expect(result).toBe(false);
-      expect(warnSpy).not.toHaveBeenCalled();
-
-      warnSpy.mockRestore();
+      expect(warn).not.toHaveBeenCalled();
     });
 
-    test("shows warning for first debug message (initial implementation)", () => {
+    test("shows warning for first debug message through the given function (initial implementation, #95)", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const warn    = vi.fn();
 
-      const result = showDebugWarning(false, DEBUG, "MyPlugin");
+      const result = showDebugWarning(false, DEBUG, warn);
 
       expect(result).toBe(true);
-      expect(warnSpy).toHaveBeenCalledOnce();
-      expect(warnSpy).toHaveBeenCalledWith("MyPlugin", expect.stringContaining("Debug output may not be visible"));
+      expect(warn).toHaveBeenCalledOnce();
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining("Debug output may not be visible"));
+      // the warning goes only to the given function, never to console.warn itself
+      expect(warnSpy).not.toHaveBeenCalled();
 
       warnSpy.mockRestore();
     });

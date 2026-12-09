@@ -16,6 +16,7 @@
  *  - #58 Clean up outdated and repetitive code comments
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #95 Bug: the debug warning bypasses the captured console functions
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -287,6 +288,20 @@ export function resolveSettings(settings?: LogSettings): LogSettings {
 const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are set to 'Verbose'." as const;
 
 /**
+ * Names the type of a value for error messages.
+ *
+ * @param value
+ *   The value to name.
+ * @returns
+ *   `"null"` for `null`, otherwise the result of `typeof`.
+ *
+ * @issues #95
+ */
+function typeName(value: unknown): string {
+  return value === null ? "null" : typeof value;
+}
+
+/**
  * Conditionally displays a one-time debug warning to the console.
  *
  * It alerts the developer that debug messages may not appear unless the
@@ -294,31 +309,49 @@ const DEBUGWARNING = "Debug output may not be visible unless Chrome DevTools are
  * before it hands out an enabled debug function, so the warning appears
  * once, before the first debug output.
  *
+ * The warning is written with the given `warn` function, never with the
+ * live `console.warn`: `Log` passes its `console.warn` captured at load and
+ * bound to the plugin name, like every other output of the library (see
+ * `docs/design-decisions.md`, "Console functions are captured when the
+ * module loads").
+ *
  * @param shown
  *   Whether the debug warning has already been shown. The warning is
  *   displayed only if this is `false` and `msglvl` is {@link DEBUG}.
  * @param msglvl
  *   The log level of the current message. The warning is only shown
- *   when this equals {@link DEBUG}.
- * @param pluginname
- *   The name of the plugin or module, used as a prefix in the console warning.
+ *   when this equals {@link DEBUG}; any other value, also `null` or
+ *   `undefined`, shows no warning and returns `shown`.
+ * @param warn
+ *   The function that writes the warning, called with the warning text
+ *   only; `Log` passes its bound `console.warn`, which adds the plugin name.
  *
  * @returns
  *   Whether the debug warning has been shown after this call: `true` if it
  *   was shown now, otherwise the original `shown` value.
  *
+ * @throws TypeError
+ *   If `shown` is no boolean or `warn` is no function (also for `null` and
+ *   `undefined`), whether or not a warning is due.
+ *
  * @example
  * let debugWarningShown = false;
- * debugWarningShown = showDebugWarning(debugWarningShown, DEBUG, "MyPlugin");
+ * debugWarningShown = showDebugWarning(debugWarningShown, DEBUG, console.warn.bind(console, "MyPlugin"));
  * // warning printed, debugWarningShown is now true
  *
- * @issues initial implementation, #17
+ * @issues initial implementation, #17, #95
  */
-export function showDebugWarning(shown: boolean, msglvl: LogLevel, pluginname: string): boolean {
+export function showDebugWarning(shown: boolean, msglvl: LogLevel, warn: (...data: unknown[]) => void): boolean {
+  if (typeof shown !== "boolean") {
+    throw new TypeError(`showDebugWarning: shown must be a boolean, got ${typeName(shown)}`);
+  }
+  if (typeof warn !== "function") {
+    throw new TypeError(`showDebugWarning: warn must be a function, got ${typeName(warn)}`);
+  }
   if (shown) return shown;
   if (msglvl !== DEBUG) return shown;
 
-  console.warn(pluginname, DEBUGWARNING);
+  warn(DEBUGWARNING);
 
   return true;
 }

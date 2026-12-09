@@ -22,7 +22,9 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- No fixes yet
+- The one-time debug warning uses the `console.warn` captured when the
+  library loads, like every other output; before, it used the live
+  `console.warn`, so a later replacement of the console received it (#95).
 
 ## [2.2.0] - 2026-12-09
 

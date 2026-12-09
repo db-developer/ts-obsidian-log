@@ -20,6 +20,7 @@
  *  - #58 Clean up outdated and repetitive code comments
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #95 Bug: the debug warning bypasses the captured console functions
  *  - #101 Add NoticeLevels and document the convention for notice() levels
  *
  *  © 2025, db-developer.
@@ -202,15 +203,16 @@ export class Log {
    * @returns
    *   The bound console function, or a function that does nothing.
    *
-   * @issues #36
+   * @issues #36, #95
    */
   private consoleFor(msglvl: ExclusiveLogLevel): (...args: unknown[]) => void {
     if (!isEnabled(msglvl, this.settings.loglevel)) {
       return NOOP;
     }
 
-    // One-time warning before the very first debug output
-    Log.debugWarningShown = showDebugWarning(Log.debugWarningShown, msglvl, this.pluginname);
+    // One-time warning before the very first debug output, through the
+    // captured console.warn bound to the plugin name (#95)
+    Log.debugWarningShown = showDebugWarning(Log.debugWarningShown, msglvl, this.bound.warn);
 
     return this.bound[msglvl];
   }
