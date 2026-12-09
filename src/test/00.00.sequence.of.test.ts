@@ -21,6 +21,7 @@
  *  - #69 Bug: the inline sourcemap points to sources outside the package
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #100 Helper for the describe title of the test files
+ *  - #107 Tool for scripted bulk edits that keep line endings
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -37,6 +38,7 @@ import "./@config/rollup/00.03.sourcemap.test";
 import "./@config/package-test/00.04.package-test.test";
 import "./@config/eslint/00.05.align-imports.test";
 import "./00.06.helpers.test";
+import "./@config/edit/00.07.edit.test";
 import "./00.50.package.exports.test";
 import "./01.01.log.internal.test";
 import "./02.00.log.import.test";

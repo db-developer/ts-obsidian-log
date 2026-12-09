@@ -86,6 +86,18 @@ with the environment setup, in the same line, from the project root:
   Temporary files go to `src/tmp/`; git and ESLint ignore it.
 - Markdown is linted with markdownlint, which runs outside the project (it
   is not an npm script).
+- Scripted edits (the same change in many files) follow this order:
+  1. Prefer what the local shell (PowerShell) provides, without a script.
+  2. Use existing tools, e.g. `node .config/edit/run.mjs <edits.json|edits.mjs> <file> ...`
+     for exact replacements: it keeps each file's line endings and writes
+     no file if an edit fails. Never use perl.
+  3. A tool that does not exist yet is written in JavaScript, the project's
+     language, and kept in `.config/<tool>/` with tests in
+     `src/test/@config/<tool>/`, so it is linted, tested and run like the
+     other tools.
+
+  The source files use CRLF; check `git ls-files --eol` after every
+  scripted edit.
 - API documentation: `npm run docs:api` (TypeDoc with
   `.config/typedoc/typedoc.json`; Markdown to `docs/API/API.md`, HTML to
   `build/docs/`). Run it whenever code comments in `src/lib/` change, and
