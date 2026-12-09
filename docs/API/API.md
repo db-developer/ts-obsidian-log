@@ -2,7 +2,7 @@
 
 # ts-obsidian-log v2.1.0
 
-[\[BOTTOM\]](#loglevel-1) • [\[AGENTS\]](../../AGENTS.md) • [\[AI\]](../../AI.md) • [\[CHANGELOG\]](../../CHANGELOG.md) • [\[LICENSE\]](../../LICENSE) • [\[README\]](../../README.md) • [\[ROADMAP\]](../../ROADMAP.md)
+[\[BOTTOM\]](#since-14) • [\[AGENTS\]](../../AGENTS.md) • [\[AI\]](../../AI.md) • [\[CHANGELOG\]](../../CHANGELOG.md) • [\[LICENSE\]](../../LICENSE) • [\[README\]](../../README.md) • [\[ROADMAP\]](../../ROADMAP.md)
 
 Console logging and Obsidian notices for Obsidian plugins.
 
@@ -183,7 +183,8 @@ Notice. The console output follows the current
 For a value caught in a `catch` block, see the other overload.
 
 The classes only color a Notice if the consuming plugin defines them
-(see [NoticeLevel](#noticelevel)).
+(see [NoticeLevel](#noticelevel)). How long a Notice stays visible is set by
+[LogSettings.noticeduration](#noticeduration).
 
 ###### Parameters
 
@@ -575,8 +576,8 @@ in the README.
 
 Configuration interface for the logger.
 
-Contains the settings that control the behavior of the logger,
-currently only the log level.
+Contains the settings that control the behavior of the logger: the log
+level and the duration of Notices.
 
 IMPORTANT:
 This object is treated as a **live, mutable configuration**.
@@ -585,12 +586,14 @@ replaces it.
 
 Mutating `loglevel` at runtime (e.g. via Obsidian settings) takes effect
 without reinitialization, at the next read of a logging getter such as
-`logger.info` (see "Logging getters" at [Log](#log)).
+`logger.info` (see "Logging getters" at [Log](#log)). Mutating
+`noticeduration` takes effect at the next Notice.
 
 ### Example
 
 ```ts
 const settings: LogSettings = { loglevel: "info" };
+const withDuration: LogSettings = { loglevel: "info", noticeduration: 8000 };
 ```
 
 ### Since
@@ -613,5 +616,24 @@ Without settings, the logger uses `"info"`. [Log.init](#init) and
 [Log.setSettings](#setsettings) set an invalid value to `"info"` in the given
 object. A value made invalid later is not checked again: all console
 output is then suppressed, Notices are still shown.
+
+<a id="noticeduration"></a>
+
+#### noticeduration?
+
+> `optional` **noticeduration?**: `number`
+
+How long a Notice of [Log.notice](#notice) stays visible, in milliseconds.
+`0` keeps it visible until the user dismisses it.
+
+Optional: without it (or with `undefined`), Obsidian's default duration
+applies. The value is read at every Notice, so a change takes effect at
+the next Notice. An invalid value (negative, `NaN`, `Infinity`, `null`,
+not a number) is ignored and not changed in the object: the default
+duration applies.
+
+##### Since
+
+2.2.0
 
 [\[TOP\]](#ts-obsidian-log-v210) • [\[AGENTS\]](../../AGENTS.md) • [\[AI\]](../../AI.md) • [\[CHANGELOG\]](../../CHANGELOG.md) • [\[LICENSE\]](../../LICENSE) • [\[README\]](../../README.md) • [\[ROADMAP\]](../../ROADMAP.md)

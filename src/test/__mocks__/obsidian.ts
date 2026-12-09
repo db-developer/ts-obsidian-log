@@ -8,6 +8,7 @@
  *  Issues:
  *  - initial implementation (before issues were tracked)
  *  - #12 Export Notice from the Obsidian mock
+ *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *
  *  © 2025, db-developer.
@@ -36,7 +37,8 @@ export class Plugin {
 
 /**
  * Mock of the Obsidian `Notice`. Every created notice is recorded in
- * `Notice.instances`; `messageEl.addClass` is a spy.
+ * `Notice.instances` with its constructor arguments (`args`);
+ * `messageEl.addClass` is a spy.
  *
  * The Vitest alias maps `obsidian` to this file, so tests need no
  * `vi.mock("obsidian")`. After `vi.resetModules()`, import this module again
@@ -48,6 +50,7 @@ export class Plugin {
 export class Notice {
   static readonly instances: Notice[] = [];
 
+  readonly args:      unknown[];
   readonly message:   string;
   readonly messageEl: { addClass: Mock<(cls: string) => void> } = { addClass: vi.fn() };
 
@@ -55,9 +58,12 @@ export class Notice {
    * Creates the notice and records it in {@link Notice.instances}.
    *
    * @param message - The text the notice shows.
-   * @issues #12
+   * @param rest    - Further constructor arguments, e.g. the duration;
+   *                  recorded with the message in `args`.
+   * @issues #12, #64
    */
-  constructor(message: string) {
+  constructor(message: string, ...rest: unknown[]) {
+    this.args    = [ message, ...rest ];
     this.message = message;
     Notice.instances.push(this);
   }

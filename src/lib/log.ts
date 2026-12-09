@@ -18,6 +18,7 @@
  *  - #36 Preserve the caller's location in console output
  *  - #38 Declare the Log singleton field as possibly undefined
  *  - #58 Clean up outdated and repetitive code comments
+ *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *
  *  © 2025, db-developer.
@@ -41,6 +42,7 @@ import { DEBUG,
 import { describeError,
          isEnabled,
          getLogLevel,
+         resolveNoticeDuration,
          resolvePluginName,
          resolveSettings,
          showDebugWarning } from "./log.internal";
@@ -283,12 +285,19 @@ export class Log {
    * class. The classes only color the Notice if the consuming plugin
    * defines them.
    *
+   * The duration comes from {@link LogSettings.noticeduration}; without a
+   * valid one, the Notice gets only the message and Obsidian's default
+   * duration applies.
+   *
    * @param message - The message text to display.
    * @param level - The level that selects the CSS class.
-   * @issues none (initial implementation)
+   * @issues none (initial implementation), #64
    */
   private note(message: string, level: ExclusiveLogLevel | "success") {
-    const n = new Notice(message);
+    const duration = resolveNoticeDuration(this.settings.noticeduration);
+    const n        = duration === undefined
+                   ? new Notice(message)
+                   : new Notice(message, duration);
 
     const cssClass = (() => {
       switch (level) {
@@ -441,7 +450,8 @@ export class Log {
    * For a value caught in a `catch` block, see the other overload.
    *
    * The classes only color a Notice if the consuming plugin defines them
-   * (see {@link NoticeLevel}).
+   * (see {@link NoticeLevel}). How long a Notice stays visible is set by
+   * {@link LogSettings.noticeduration}.
    *
    * @param message - The message to log and/or display in a Notice.
    * @param level - Optional {@link NoticeLevel}; without it, `"info"`.
@@ -467,7 +477,7 @@ export class Log {
    *   line of this library as its source, not the caller's line.
    *
    * @since 1.0.0
-   * @issues initial implementation, #18, #20
+   * @issues initial implementation, #18, #20, #64
    */
   public notice(message: string, level?: NoticeLevel): void;
   /**

@@ -8,7 +8,8 @@
  * of the second argument of `notice()` to a log level (`getLogLevel()`),
  * the description of caught error values (`describeError()`), the plugin
  * name (`resolvePluginName()`), the validation of the settings
- * (`resolveSettings()`) and the one-time debug warning
+ * (`resolveSettings()`), the validation of the notice duration
+ * (`resolveNoticeDuration()`) and the one-time debug warning
  * (`showDebugWarning()`).
  *
  *//*
@@ -21,6 +22,7 @@
  *  - #17 Debug warning is never shown
  *  - #20 Accept unknown errors in error() and notice()
  *  - #40 Clean up the console spies and private access in the init tests
+ *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *
  *  © 2025, db-developer.
@@ -41,6 +43,7 @@ import { describeError,
          isEnabled,
          isLogLevel,
          getLogLevel,
+         resolveNoticeDuration,
          resolvePluginName,
          resolveSettings,
          showDebugWarning } from "../lib/log.internal";
@@ -61,6 +64,10 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
   test("resolvePluginName is exported and callable (initial implementation)", () => {
     expect(typeof resolvePluginName).toBe("function");
+  });
+
+  test("resolveNoticeDuration is exported and callable (#64)", () => {
+    expect(typeof resolveNoticeDuration).toBe("function");
   });
 
   test("describeError is exported and callable (#20)", () => {
@@ -271,6 +278,36 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       const result = resolveSettings(input);
 
       expect(result).toBe(input);
+    });
+  });
+
+  describe("resolveNoticeDuration()", () => {
+    test("returns a positive duration unchanged (#64)", () => {
+      expect(resolveNoticeDuration(3000)).toBe(3000);
+      expect(resolveNoticeDuration(1.5)).toBe(1.5);
+    });
+
+    test("returns 0 (notice stays until dismissed) unchanged (#64)", () => {
+      expect(resolveNoticeDuration(0)).toBe(0);
+    });
+
+    test("returns undefined for undefined and null (#64)", () => {
+      expect(resolveNoticeDuration(undefined)).toBeUndefined();
+      expect(resolveNoticeDuration(null)).toBeUndefined();
+    });
+
+    test("returns undefined for negative and non-finite numbers (#64)", () => {
+      expect(resolveNoticeDuration(-1)).toBeUndefined();
+      expect(resolveNoticeDuration(NaN)).toBeUndefined();
+      expect(resolveNoticeDuration(Infinity)).toBeUndefined();
+      expect(resolveNoticeDuration(-Infinity)).toBeUndefined();
+    });
+
+    test("returns undefined for values that are no numbers (#64)", () => {
+      expect(resolveNoticeDuration("5000")).toBeUndefined();
+      expect(resolveNoticeDuration(true)).toBeUndefined();
+      expect(resolveNoticeDuration({})).toBeUndefined();
+      expect(resolveNoticeDuration([ 5000 ])).toBeUndefined();
     });
   });
 

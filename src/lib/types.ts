@@ -13,6 +13,7 @@
  *  - #18 Export NoticeLevel and LogLevels, make notice() public
  *  - #25 Generate the API documentation with TypeDoc
  *  - #58 Clean up outdated and repetitive code comments
+ *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *
  *  © 2025, db-developer.
@@ -122,8 +123,8 @@ export type NoticeLevel = Exclude<LogLevel, "none"> | "success";
 /**
  * Configuration interface for the logger.
  *
- * Contains the settings that control the behavior of the logger,
- * currently only the log level.
+ * Contains the settings that control the behavior of the logger: the log
+ * level and the duration of Notices.
  *
  * IMPORTANT:
  * This object is treated as a **live, mutable configuration**.
@@ -132,11 +133,13 @@ export type NoticeLevel = Exclude<LogLevel, "none"> | "success";
  *
  * Mutating `loglevel` at runtime (e.g. via Obsidian settings) takes effect
  * without reinitialization, at the next read of a logging getter such as
- * `logger.info` (see "Logging getters" at {@link Log}).
+ * `logger.info` (see "Logging getters" at {@link Log}). Mutating
+ * `noticeduration` takes effect at the next Notice.
  *
  * @example
  * ```ts
  * const settings: LogSettings = { loglevel: "info" };
+ * const withDuration: LogSettings = { loglevel: "info", noticeduration: 8000 };
  * ```
  *
  * @since 1.0.0
@@ -153,4 +156,18 @@ export interface LogSettings {
    * output is then suppressed, Notices are still shown.
    */
   loglevel: LogLevel
+
+  /**
+   * How long a Notice of {@link Log.notice} stays visible, in milliseconds.
+   * `0` keeps it visible until the user dismisses it.
+   *
+   * Optional: without it (or with `undefined`), Obsidian's default duration
+   * applies. The value is read at every Notice, so a change takes effect at
+   * the next Notice. An invalid value (negative, `NaN`, `Infinity`, `null`,
+   * not a number) is ignored and not changed in the object: the default
+   * duration applies.
+   *
+   * @since 2.2.0
+   */
+  noticeduration?: number | undefined
 }

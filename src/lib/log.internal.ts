@@ -14,6 +14,7 @@
  *  - #17 Debug warning is never shown
  *  - #20 Accept unknown errors in error() and notice()
  *  - #58 Clean up outdated and repetitive code comments
+ *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *
  *  © 2025, db-developer.
@@ -220,6 +221,29 @@ export function describeError(value: unknown): string {
   if (value instanceof Error) return value.toString();
   if (typeof value === "string") return value;
   return String(value);
+}
+
+/**
+ * Returns the duration for a Notice from {@link LogSettings.noticeduration}.
+ *
+ * - A finite number from `0` on is returned unchanged: the time in
+ *   milliseconds; `0` keeps the Notice visible until the user dismisses it.
+ * - Any other value (missing, `null`, negative, `NaN`, `Infinity`, a string
+ *   or another type) gives `undefined`: Obsidian's default duration.
+ *
+ * The value is checked at every Notice and never changed in the settings.
+ *
+ * @param value
+ *   The `noticeduration` of the current settings.
+ * @returns
+ *   The duration in milliseconds, or `undefined` for the default duration.
+ *
+ * @issues #64
+ */
+export function resolveNoticeDuration(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0
+    ? value
+    : undefined;
 }
 
 /**

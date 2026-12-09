@@ -266,6 +266,21 @@ Behavior:
 - Unlike the logging getters, the console output of `notice()` shows a line
   of this library as its source, not the line of your plugin
 
+### Notice duration
+
+By default, a notice stays visible for Obsidian's default duration. To
+change it, set `noticeduration` in the `LogSettings` object, in
+milliseconds; `0` keeps a notice visible until the user dismisses it:
+
+```ts
+const logger = Log.init("my-plugin", { loglevel: "info", noticeduration: 8000 });
+```
+
+Like `loglevel`, the value is read at every notice, so a change in your
+settings tab takes effect at the next notice. An invalid value (negative,
+`NaN`, `Infinity`, `null` or not a number) is ignored, and the default
+duration applies; the value in your settings object stays unchanged.
+
 ### Styling notices
 
 `notice()` adds one of the following CSS classes to the notice's message

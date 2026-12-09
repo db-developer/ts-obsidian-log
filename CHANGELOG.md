@@ -8,7 +8,10 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- No additions yet
+- `LogSettings.noticeduration`: how long a Notice of `notice()` stays
+  visible, in milliseconds; `0` keeps it until the user dismisses it.
+  Optional; without it, or with an invalid value, Obsidian's default
+  duration applies. Read at every Notice, like `loglevel` (#64).
 
 ### Changed
 
