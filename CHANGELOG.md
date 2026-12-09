@@ -22,7 +22,7 @@ All notable changes to this project will be documented in this file.
   namespaces, structured logging and logging to files are ROADMAP
   non-goals (#65).
 - ROADMAP: the per-call opt-out for notices is rejected; a call without a
-  notice is a logging call (#64).
+  notice is a logging call (#65).
 - Removed unneeded devDependencies `@rollup/plugin-commonjs`,
   `@rollup/plugin-node-resolve`, `@vitest/ui` (with the script `test:ui`)
   and `jsdom`; the tests run in the `node` environment. The package is

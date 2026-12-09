@@ -45,7 +45,7 @@ The roadmap is intentionally lightweight and pragmatic.
   `LogSettings` (#64, [README](README.md#notice-duration))
 - ✘ ~~Optional opt-out for automatic notices per call~~ rejected: a call
   without a notice is a logging call, e.g. `logger.info(...)` instead of
-  `logger.notice(...)` (#64)
+  `logger.notice(...)` (#65)
 
 ---
 
