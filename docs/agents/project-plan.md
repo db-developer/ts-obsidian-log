@@ -1,8 +1,8 @@
 # Project plan: ts-obsidian-log
 
-> **Status:** Milestones M1-M7 are done. Version 2.2.0 was released on
-> 2026-12-09 (GitHub release `2.2.0`, published to npm). Milestone M8 is
-> open.
+> **Status:** Milestones M1-M8 are done. Version 2.2.0 was released on
+> 2026-12-09 (GitHub release `2.2.0`, published to npm). Release 2.3.0
+> with the changes of M8 is next.
 
 ## Goal
 
@@ -224,7 +224,7 @@ GitHub.
   issue #35
 - [x] **M7 Quality improvements** (senior developer review of 2026-12-08) –
   feature issue #55
-- [ ] **M8 Follow-ups from the senior developer review of 2026-12-09** –
+- [x] **M8 Follow-ups from the senior developer review of 2026-12-09** –
   feature issue #94
 
 ## Open questions
@@ -262,3 +262,5 @@ GitHub.
 - 2026-12-09 – #111 – done – issue list in the header of `01.01.log.internal.test.ts` sorted again: #98 had been inserted after #64 instead of between #96 and #100
 - 2026-12-09 – #99 – done – private method `logger()` of `Log` renamed to `logAtLevel()` (name chosen by the developer), so it no longer reads like the instance `logger` of the README examples; no behavior change, no new tests (the `notice()` tests cover both calls), no changelog entry (private members are not part of the public interface)
 - 2026-12-09 – #97 – done – peer type check `npm run typecheck:peer` (`.config/peer-typecheck/`, tests in `src/test/@config/peer-typecheck/`): reads the minimum version from `peerDependencies.obsidian`, installs it into a temporary folder and type-checks `src/lib/` against it; passes against 1.8.7, fails with TS2305 for an API newer than 1.8.7 (checked with a temporary probe file); new step in `ci.yml` and `release.yml`, changes to `.config/`, `.github/` and `package.json` approved by the developer
+- 2026-12-09 – #97 – knowledge base – new note `10.200.06 Minimum Obsidian version check` (Obsidian libraries and plugins type-check against the declared minimum version in CI and release; our convention), linked from `10.200 Creating Obsidian Plugins` and `10.6.01 ci.yml`; `tools.md` section `Peer type check`; approved by the developer
+- 2026-12-09 – M8 – done – all stories of feature issue #94 merged (#95–#101, #107); #94 closed; next: release 2.3.0 after the release checks and the developer's confirmation
