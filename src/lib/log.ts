@@ -22,6 +22,7 @@
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #95 Bug: the debug warning bypasses the captured console functions
  *  - #98 An empty injected __PLUGIN_NAME__ falls back to "unknown-plugin"
+ *  - #99 Rename the private method logger() of Log
  *  - #101 Add NoticeLevels and document the convention for notice() levels
  *
  *  © 2025, db-developer.
@@ -274,9 +275,9 @@ export class Log {
    * the caller's line; the logging getters (`debug`, `log`, `info`, `warn`,
    * `error`) avoid that.
    *
-   * @issues initial implementation, #36
+   * @issues initial implementation, #36, #99
    */
-  private logger(
+  private logAtLevel(
     msglvl: ExclusiveLogLevel,
     ...args: unknown[]
   ) {
@@ -524,13 +525,13 @@ export class Log {
 
     // 2. a caught error value: log it with the message, show an error notice
     if (logLevel === ERROR && level !== ERROR) {
-      this.logger(ERROR, message, level);
+      this.logAtLevel(ERROR, message, level);
       this.note(`${message}\r\n${describeError(level)}`, ERROR);
       return;
     }
 
-    // 3. a notice level: log via logger (only prints if settings allow)
-    this.logger(logLevel, message);
+    // 3. a notice level: log via logAtLevel() (only prints if settings allow)
+    this.logAtLevel(logLevel, message);
 
     // 4. show the notice; debug does not trigger one
     if (level === SUCCESS) {
