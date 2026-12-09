@@ -235,8 +235,9 @@ with the environment setup, in the same line, from the project root:
   `org.slashlib ts-obsidian-log lessons learned`), next to the folder note
   `ts-obsidian-log.md`. The note `5. strict project structure conventions`,
   section "Project folder in the knowledge base", defines both and the
-  exception to read only: you may append to the lessons-learned note and
-  update `version` in the folder note after a release.
+  exception to read only: you may append to the lessons-learned note,
+  update `version` in the folder note after a release and maintain its
+  `tags`.
 - At the start of every session, read the lessons-learned note before doing
   anything else. Before work on a topic, also search the lessons learned of
   projects whose folder notes share a tag.
