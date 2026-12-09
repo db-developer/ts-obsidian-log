@@ -12,6 +12,7 @@
  *  Issues:
  *  - #22 Add setSettings() to replace the logger settings
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -21,11 +22,10 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath     } from "node:url";
-import   path                from "node:path";
 import type { MockInstance } from "vitest";
 import type { LogSettings  } from "../lib/types";
-import { invalid           } from "./helpers";
+import { invalid,
+         testFileTitle     } from "./helpers";
 
 let debugSpy: MockInstance<typeof console.debug>;
 let infoSpy:  MockInstance<typeof console.info>;
@@ -41,7 +41,7 @@ async function loadLog() {
   return Log;
 }
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   beforeEach(() => {
     vi.resetModules();

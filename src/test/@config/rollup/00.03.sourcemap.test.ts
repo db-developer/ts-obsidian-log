@@ -12,6 +12,7 @@
  *  Issues:
  *  - #69 Bug: the inline sourcemap points to sources outside the package
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -21,12 +22,11 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath     } from "node:url";
-import   path                from "node:path";
 import { packageSourcePath } from "../../../../.config/rollup/sourcemap.mjs";
-import { invalid           } from "../../helpers";
+import { invalid,
+         testFileTitle     } from "../../helpers";
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   describe("parameter checks", () => {
     test("packageSourcePath() throws a TypeError for null and undefined (#69)", () => {

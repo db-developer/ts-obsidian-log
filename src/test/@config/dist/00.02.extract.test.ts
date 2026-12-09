@@ -14,6 +14,7 @@
  *  - #29 Build into build/ and extract the package into dist/
  *  - #39 Put the types condition first in exports
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -23,7 +24,6 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath } from "node:url";
 import   path            from "node:path";
 import   fs              from "node:fs";
 import   os              from "node:os";
@@ -32,7 +32,8 @@ import { cleanTargets,
          distManifest,
          extract,
          stripBuild    } from "../../../../.config/dist/extract.mjs";
-import { invalid       } from "../../helpers";
+import { invalid,
+         testFileTitle } from "../../helpers";
 
 /**
  * Returns a package.json as in the project root: paths point to build/.
@@ -70,7 +71,7 @@ function write(root: string, file: string, contents: string): void {
   fs.writeFileSync(path.join(root, file), contents);
 }
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   describe("parameter checks", () => {
     test("stripBuild() throws a TypeError for null and undefined (#29)", () => {

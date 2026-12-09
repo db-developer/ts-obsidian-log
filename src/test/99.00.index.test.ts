@@ -14,6 +14,7 @@
  *  - #18 Export NoticeLevel and LogLevels, make notice() public
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #101 Add NoticeLevels and document the convention for notice() levels
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -26,16 +27,15 @@
 // The exports LogLevel, LogSettings and NoticeLevel are (compile-time) types.
 // They are checked with expectTypeOf, which `npm run typecheck` evaluates;
 // at runtime these checks do nothing.
-import { fileURLToPath    } from "node:url";
-import   path               from "node:path";
 import { expectTypeOf     } from "vitest";
 import { Log,
          LogLevels,
          NoticeLevels     } from "../lib";
 import type { LogLevel,
               NoticeLevel } from "../lib";
+import { testFileTitle    } from "./helpers";
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   test("export 'Log' is a class (function) (initial implementation)", () => {
     expect(Log).toBeDefined();

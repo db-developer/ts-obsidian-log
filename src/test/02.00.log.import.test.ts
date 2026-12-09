@@ -11,6 +11,7 @@
  *  - #12 Export Notice from the Obsidian mock
  *  - #36 Preserve the caller's location in console output
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -21,9 +22,8 @@
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 // imports
-import { fileURLToPath } from "node:url";
-import   path            from "node:path";
 import { Log           } from "../lib/log";
+import { testFileTitle } from "./helpers";
 
 /**
  * Purpose of this test suite:
@@ -34,7 +34,7 @@ import { Log           } from "../lib/log";
  * - The exported functions are present
  * - No logic tests; import and existence checks only
  */
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   test("module can be imported without throwing (initial implementation)", () => {
     expect(Log).toBeDefined();

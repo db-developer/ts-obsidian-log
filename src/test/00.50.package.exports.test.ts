@@ -14,6 +14,7 @@
  *  Issues:
  *  - #39 Put the types condition first in exports
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -26,6 +27,7 @@
 import { fileURLToPath } from "node:url";
 import   path            from "node:path";
 import   fs              from "node:fs";
+import { testFileTitle } from "./helpers";
 
 /** Path of the project's package.json, two levels above this file. */
 const PACKAGE_JSON = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../package.json");
@@ -58,7 +60,7 @@ function conditionObjects(value: unknown, where: string): { where: string; condi
   return isSubpathMap ? nested : [ { where, conditions: value }, ...nested ];
 }
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   const manifest: unknown = JSON.parse(fs.readFileSync(PACKAGE_JSON, "utf8"));
 

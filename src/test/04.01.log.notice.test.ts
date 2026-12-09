@@ -20,6 +20,7 @@
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #101 Add NoticeLevels and document the convention for notice() levels
  *  - #96 Restore console spies after every test
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -29,12 +30,11 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath    } from "node:url";
-import   path               from "node:path";
 import type { LogSettings,
               NoticeLevel } from "../lib/types";
 import type { Notice      } from "./__mocks__/obsidian";
-import { invalid          } from "./helpers";
+import { invalid,
+         testFileTitle    } from "./helpers";
 
 // notices created by the Log instance loaded in the current test
 let notices: readonly Notice[] = [];
@@ -66,7 +66,7 @@ function lastNotice(): Notice {
   return notice;
 }
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   beforeEach(() => {
     vi.resetModules();
