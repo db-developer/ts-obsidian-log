@@ -21,6 +21,7 @@
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #95 Bug: the debug warning bypasses the captured console functions
+ *  - #98 An empty injected __PLUGIN_NAME__ falls back to "unknown-plugin"
  *  - #101 Add NoticeLevels and document the convention for notice() levels
  *
  *  © 2025, db-developer.
@@ -129,7 +130,7 @@ export class Log {
    *
    * @param pluginname
    *   A short identifier for the plugin, prefixed to all console output. If
-   *   it is missing or empty, the name injected at build time
+   *   it is missing or empty, the non-empty name injected at build time
    *   (`__PLUGIN_NAME__`) is used, otherwise `"unknown-plugin"`.
    * @param settings
    *   The settings object the logger reads its log level from (see

@@ -25,6 +25,9 @@ All notable changes to this project will be documented in this file.
 - The one-time debug warning uses the `console.warn` captured when the
   library loads, like every other output; before, it used the live
   `console.warn`, so a later replacement of the console received it (#95).
+- An empty plugin name injected at build time (`__PLUGIN_NAME__`) falls
+  back to `"unknown-plugin"`, like an empty argument of `Log.init()`;
+  before, every console output had an empty prefix (#98).
 
 ## [2.2.0] - 2026-12-09
 
