@@ -15,6 +15,8 @@ All notable changes to this project will be documented in this file.
 - README: how the developer tools show the plugin's line for `notice()`:
   Obsidian keeps a plugin's inline sourcemap only if `main.js` ends with
   `/* nosourcemap */`; then the ignore list skips the library (#64).
+- README: new section "Versioning": the public interface of the package
+  and which changes are major, minor or patch releases (#62).
 
 ### Changed
 

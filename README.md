@@ -12,7 +12,7 @@
 
 [\[BOTTOM\]](#project-structure) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
 
-[Motivation](#motivation) • [Features](#features) • [Not a Framework](#what-this-package-is-not) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Testing](#testing-plugins-that-use-ts-obsidian-log) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
+[Motivation](#motivation) • [Features](#features) • [Not a Framework](#what-this-package-is-not) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Testing](#testing-plugins-that-use-ts-obsidian-log) • [Versioning](#versioning) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
 
 ---
 
@@ -540,6 +540,35 @@ test("logs with the plugin name", () => {
 In your plugin's code under test, import `ts-obsidian-log` as usual; after
 `vi.resetModules()`, also import the plugin's modules again, so they use the
 same fresh copy of the library.
+
+---
+
+## Versioning
+
+This package follows [Semantic Versioning](https://semver.org/). Its public
+interface is:
+
+- the exports of `index.d.ts`: `Log`, `LogLevels`, `LogLevel`,
+  `NoticeLevel` and `LogSettings`, and their documented runtime behavior;
+- the entry point of the package (`exports` in `package.json`);
+- the range of the peer dependency `obsidian`;
+- the way of testing plugins described in
+  [Testing plugins that use ts-obsidian-log](#testing-plugins-that-use-ts-obsidian-log).
+
+The HTML API documentation in the package's `docs/` folder, internal
+helpers and undocumented details are not part of it.
+
+| Release | Changes |
+| --- | --- |
+| Major | Removing or renaming an export, a member or a parameter; narrowing the accepted parameter types; incompatible return types; changing the kind of a member (method ↔ getter); changing documented behavior that a correct call relies on, e.g. the order of the console arguments, the order of the log levels, or whether and with which CSS class a notice appears; breaking the documented way of testing; raising the minimum version of `obsidian` |
+| Minor | New exports, new optional members or fields (e.g. `noticeduration`), additional accepted values, new overloads; marking a member `@deprecated` without removing it |
+| Patch | Bug fixes that restore the documented behavior; documentation; internal and build changes that leave the public interface unchanged; updates of `devDependencies` |
+
+In doubt, a change is a major release.
+
+Version 2.1.0 turned the logging methods into getters as a minor release,
+before any plugin used the package; under this policy, such a change is a
+major release.
 
 ---
 
