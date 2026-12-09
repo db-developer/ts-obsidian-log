@@ -82,7 +82,8 @@ with the environment setup, in the same line, from the project root:
   no output files)
 - Lint: `npm run lint` (ESLint with `.config/eslint/eslint.config.mjs`,
   no warnings allowed); `npm run lint:fix` fixes what ESLint can fix
-  itself
+  itself. VS Code applies the same fixes on save (`.vscode/settings.json`).
+  Temporary files go to `src/tmp/`; git and ESLint ignore it.
 - Markdown is linted with markdownlint, which runs outside the project (it
   is not an npm script).
 - API documentation: `npm run docs:api` (TypeDoc with

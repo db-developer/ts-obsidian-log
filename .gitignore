@@ -17,6 +17,9 @@ node_modules
 # build (coverage report goes to build/coverage)
 build/
 
+# temporary files (knowledge base: strict project structure conventions)
+/src/tmp/
+
 # The package extracted from build/ (only the dist/ folder in the project root)
 /dist/
 
