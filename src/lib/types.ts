@@ -2,7 +2,8 @@
  * src/lib/types.ts: ts-obsidian-log
  *
  * The log levels and the types of the public API: {@link LogLevels},
- * {@link LogLevel}, {@link NoticeLevel} and {@link LogSettings}.
+ * {@link LogLevel}, {@link NoticeLevels}, {@link NoticeLevel} and
+ * {@link LogSettings}.
  *
  * @module ts-obsidian-log/types
  *
@@ -15,6 +16,7 @@
  *  - #58 Clean up outdated and repetitive code comments
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #101 Add NoticeLevels and document the convention for notice() levels
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -101,13 +103,51 @@ export type LogLevel = typeof LogLevels[keyof typeof LogLevels];
  */
 export type ExclusiveLogLevel = Exclude<LogLevel, typeof LogLevels.NONE>;
 
+/**
+ * All notice levels: the values for the `level` argument of
+ * {@link Log.notice}.
+ *
+ * Pass a level always as a member of `NoticeLevels`, never as a free
+ * string. `notice()` also accepts a caught error value as its second
+ * argument, so the compiler cannot reject a mistyped string: `"sucess"`
+ * compiles and is shown as an error notice. A mistyped member such as
+ * `NoticeLevels.SUCESS` does not compile. See
+ * [Choosing the level of a notice](https://github.com/db-developer/ts-obsidian-log#choosing-the-level-of-a-notice)
+ * in the README.
+ *
+ * @example
+ * ```ts
+ * logger.notice("Settings saved", NoticeLevels.SUCCESS);
+ * logger.notice("Configuration value is deprecated", NoticeLevels.WARN);
+ * ```
+ *
+ * @since 2.3.0
+ */
+export const NoticeLevels = {
+  /** `"error"`: logged as `"error"`, Notice with class `notice-error`. */
+  ERROR,
+  /** `"warn"`: logged as `"warn"`, Notice with class `notice-warn`. */
+  WARN,
+  /** `"info"`: logged as `"info"`, Notice with class `notice-info`. The default. */
+  INFO,
+  /** `"log"`: logged as `"log"`, Notice without class. */
+  LOG,
+  /** `"debug"`: logged as `"debug"`, no Notice. */
+  DEBUG,
+  /** `"success"`: logged as `"debug"`, Notice with class `notice-success`. */
+  SUCCESS,
+} as const;
+
 // Written with literals, so the API documentation shows resolvable types;
-// the same type as ExclusiveLogLevel | typeof SUCCESS (checked in 99.00).
+// the same type as ExclusiveLogLevel | typeof SUCCESS and as the values of
+// NoticeLevels (both checked in 99.00).
 /**
  * Defines the allowed values for the `level` parameter of the {@link Log.notice} method.
  *
  * The values: `"error" | "warn" | "info" | "log" | "debug" | "success"`,
- * i.e. every {@link LogLevel} except `"none"`, plus `"success"`.
+ * i.e. every {@link LogLevel} except `"none"`, plus `"success"`. Pass them
+ * as members of {@link NoticeLevels}. Type a variable that holds a level
+ * as `NoticeLevel`, so the compiler checks its value.
  *
  * The level controls the console output and the Notice, including its CSS
  * class (`notice-error`, `notice-warn`, ...); see {@link Log.notice} for

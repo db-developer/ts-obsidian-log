@@ -14,6 +14,7 @@
  *  Issues:
  *  - #56 Test the packed package as a consumer
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #101 Add NoticeLevels and document the convention for notice() levels
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -67,7 +68,7 @@ export function tarballName( name, version ) {
 
 /** consumer.ts: uses every public export, so the type check covers them all. */
 const CONSUMER_TS = [
-  "import { Log, LogLevels } from \"ts-obsidian-log\";",
+  "import { Log, LogLevels, NoticeLevels } from \"ts-obsidian-log\";",
   "import type { LogLevel, LogSettings, NoticeLevel } from \"ts-obsidian-log\";",
   "",
   "const level: LogLevel = LogLevels.DEBUG;",
@@ -78,10 +79,13 @@ const CONSUMER_TS = [
   "logger.error(new Error(\"error\"), \"context\");",
   "const noticeLevel: NoticeLevel = \"success\";",
   "logger.notice(\"notice\", noticeLevel);",
+  "logger.notice(\"saved\", NoticeLevels.SUCCESS);",
   "logger.notice(\"failed\", new Error(\"error\"));",
   "",
   "// @ts-expect-error -- not a log level: fails only if the types are checked, not any",
   "export const invalid: LogSettings = { loglevel: \"verbose\" };",
+  "// @ts-expect-error -- not a member of NoticeLevels: a mistyped level does not compile",
+  "export const mistyped = NoticeLevels.SUCESS;",
   ""
 ].join( "\n" );
 
@@ -135,7 +139,7 @@ const SMOKE_MJS = [
   "console.info = (...data) => { calls.push([ \"info\", ...data ]); };",
   "console.warn = (...data) => { calls.push([ \"warn\", ...data ]); };",
   "console.error = (...data) => { calls.push([ \"error\", ...data ]); };",
-  "const { Log, LogLevels } = await import(\"ts-obsidian-log\");",
+  "const { Log, LogLevels, NoticeLevels } = await import(\"ts-obsidian-log\");",
   "const { notices } = await import(\"obsidian\");",
   "Object.assign(console, original);",
   "",
@@ -148,7 +152,7 @@ const SMOKE_MJS = [
   "assert.deepEqual(calls.at(-1), [ \"error\", \"smoke\", error, \"context\" ], \"logger.error() logs the error after the plugin name\");",
   "",
   "// notices",
-  "logger.notice(\"saved\", \"success\");",
+  "logger.notice(\"saved\", NoticeLevels.SUCCESS);",
   "assert.equal(notices.length, 1, \"notice() shows a Notice\");",
   "assert.equal(notices[0].message, \"saved\", \"the Notice shows the message\");",
   "assert.deepEqual(notices[0].classes, [ \"notice-success\" ], \"the Notice has the class of its level\");",

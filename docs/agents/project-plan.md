@@ -1,7 +1,7 @@
 # Project plan: ts-obsidian-log
 
 > **Status:** Milestones M1-M7 are done. Version 2.2.0 was released on
-> 2026-12-09 (GitHub release `2.2.0`, published to npm). No issues are
+> 2026-12-09 (GitHub release `2.2.0`, published to npm). Milestone M8 is
 > open.
 
 ## Goal
@@ -138,6 +138,9 @@ Decided by the developer on 2026-12-09:
   (`docs/design-decisions.md`).
 - #79: `docs/design-decisions.md`, "ESLint fixes are applied on save in
   VS Code".
+- Issue #101: `docs/design-decisions.md`, "`notice()` has no separate
+  method for caught values" (the constant `NoticeLevels` and a convention
+  in the README instead; next release 2.3.0).
 
 ## Architecture
 
@@ -221,6 +224,8 @@ GitHub.
   issue #35
 - [x] **M7 Quality improvements** (senior developer review of 2026-12-08) –
   feature issue #55
+- [ ] **M8 Follow-ups from the senior developer review of 2026-12-09** –
+  feature issue #94
 
 ## Open questions
 
@@ -248,3 +253,4 @@ GitHub.
 - 2026-12-09 – Knowledge base – done – note `2. strict software development conventions`: new section `Issues at a provider or simulated` (with issues at a provider, the plan lists milestones without stories and logs only what the provider does not record; decisions in `docs/design-decisions.md` appear only as references); note `5. strict project structure conventions` updated
 - 2026-12-09 – Plan – trimmed – one-time exception to "append only", approved by the developer (#90): entries that only recorded a status removed, milestone story lists removed, decisions recorded in `docs/design-decisions.md` shortened to references; the removed text stays in the git history
 - 2026-12-09 – Knowledge base – done – lessons learned of all projects live in `99. project specific/<project name>/lessons-learned.md` (note `5. strict project structure conventions`, section `Project folder in the knowledge base`; folder note with `aliases`, `organisation`, `systempath`, `gitremote`, `version`, `tags`); agents may write only in the folder of their project; `AGENTS.md` template and the session start hook updated; this project's note moved there (#92)
+- 2026-12-09 – M8 – created – senior developer review (rating 13 of 15); breakdown approved by the developer in the session, feature issue #94 with sub-issues #95–#101; finding "separate error method for `notice()`" rejected (#101); knowledge base: `99. project specific/ts-obsidian-log/tools.md` lists the project's tools as candidates for a shared npm library

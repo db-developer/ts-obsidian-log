@@ -20,6 +20,7 @@
  *  - #58 Clean up outdated and repetitive code comments
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #101 Add NoticeLevels and document the convention for notice() levels
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -453,15 +454,20 @@ export class Log {
    * (see {@link NoticeLevel}). How long a Notice stays visible is set by
    * {@link LogSettings.noticeduration}.
    *
+   * Pass the level always as a member of {@link NoticeLevels}, never as a
+   * free string: the other overload accepts any value, so the compiler
+   * cannot reject a mistyped string (see the README,
+   * [Choosing the level of a notice](https://github.com/db-developer/ts-obsidian-log#choosing-the-level-of-a-notice)).
+   *
    * @param message - The message to log and/or display in a Notice.
-   * @param level - Optional {@link NoticeLevel}; without it, `"info"`.
+   * @param level - Optional member of {@link NoticeLevels}; without it, `"info"`.
    *
    * @example
    * // Log an informational notice
    * logger.notice("Plugin initialized successfully");
    *
    * // Log a warning notice
-   * logger.notice("Configuration value is deprecated", "warn");
+   * logger.notice("Configuration value is deprecated", NoticeLevels.WARN);
    *
    * // Log an error with popup
    * try {
@@ -479,7 +485,7 @@ export class Log {
    *   [Source line of notice() in the developer tools](https://github.com/db-developer/ts-obsidian-log#source-line-of-notice-in-the-developer-tools)).
    *
    * @since 1.0.0
-   * @issues initial implementation, #18, #20, #64
+   * @issues initial implementation, #18, #20, #64, #101
    */
   public notice(message: string, level?: NoticeLevel): void;
   /**
@@ -500,12 +506,13 @@ export class Log {
    * @remarks
    * - A caught string that happens to equal a notice level (e.g. `"warn"`)
    *   is read as that level.
-   * - A mistyped level such as `notice("Saved", "sucess")` compiles,
+   * - A mistyped free string such as `notice("Saved", "sucess")` compiles,
    *   because this overload accepts any value. It is treated as an error
-   *   value: logged as `"error"`, shown as an error Notice.
+   *   value: logged as `"error"`, shown as an error Notice. Pass levels as
+   *   members of {@link NoticeLevels}; a mistyped member does not compile.
    *
    * @since 2.0.0
-   * @issues #20
+   * @issues #20, #101
    */
   public notice(message: string, error: unknown): void;
   public notice(message: string, level?: unknown): void {

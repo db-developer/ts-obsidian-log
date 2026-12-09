@@ -14,6 +14,7 @@
  *  Issues:
  *  - #56 Test the packed package as a consumer
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #101 Add NoticeLevels and document the convention for notice() levels
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -139,6 +140,10 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     test("consumer.ts expects a type error for an invalid log level, so the types are not any (#56)", () => {
       expect(files["consumer.ts"]).toMatch(/@ts-expect-error[^\n]*\n[^\n]*"verbose"/);
+    });
+
+    test("consumer.ts expects a type error for a mistyped member of NoticeLevels (#101)", () => {
+      expect(files["consumer.ts"]).toMatch(/@ts-expect-error[^\n]*\n[^\n]*NoticeLevels\.SUCESS/);
     });
 
     test("register.mjs registers hooks.mjs, which resolves obsidian to the stub (#56)", () => {

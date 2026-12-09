@@ -2,7 +2,7 @@
 
 # ts-obsidian-log v2.2.0
 
-[\[BOTTOM\]](#since-14) • [\[AGENTS\]](../../AGENTS.md) • [\[AI\]](../../AI.md) • [\[CHANGELOG\]](../../CHANGELOG.md) • [\[LICENSE\]](../../LICENSE) • [\[README\]](../../README.md) • [\[ROADMAP\]](../../ROADMAP.md)
+[\[BOTTOM\]](#since-15) • [\[AGENTS\]](../../AGENTS.md) • [\[AI\]](../../AI.md) • [\[CHANGELOG\]](../../CHANGELOG.md) • [\[LICENSE\]](../../LICENSE) • [\[README\]](../../README.md) • [\[ROADMAP\]](../../ROADMAP.md)
 
 Console logging and Obsidian notices for Obsidian plugins.
 
@@ -11,6 +11,7 @@ Exports:
 - [Log](#log): the logger (singleton, created with [Log.init](#init))
 - [LogLevels](#loglevels): all log levels as constants, from least to most verbose
 - [LogLevel](#loglevel): the type of a log level
+- [NoticeLevels](#noticelevels): all notice levels as constants, for [Log.notice](#notice)
 - [NoticeLevel](#noticelevel): the type of the level argument of [Log.notice](#notice)
 - [LogSettings](#logsettings): the settings object the logger reads its log level from
 
@@ -186,12 +187,17 @@ The classes only color a Notice if the consuming plugin defines them
 (see [NoticeLevel](#noticelevel)). How long a Notice stays visible is set by
 [LogSettings.noticeduration](#noticeduration).
 
+Pass the level always as a member of [NoticeLevels](#noticelevels), never as a
+free string: the other overload accepts any value, so the compiler
+cannot reject a mistyped string (see the README,
+[Choosing the level of a notice](https://github.com/db-developer/ts-obsidian-log#choosing-the-level-of-a-notice)).
+
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `message` | `string` | The message to log and/or display in a Notice. |
-| `level?` | [`NoticeLevel`](#noticelevel) | Optional [NoticeLevel](#noticelevel); without it, `"info"`. |
+| `level?` | [`NoticeLevel`](#noticelevel) | Optional member of [NoticeLevels](#noticelevels); without it, `"info"`. |
 
 ###### Returns
 
@@ -204,7 +210,7 @@ The classes only color a Notice if the consuming plugin defines them
 logger.notice("Plugin initialized successfully");
 
 // Log a warning notice
-logger.notice("Configuration value is deprecated", "warn");
+logger.notice("Configuration value is deprecated", NoticeLevels.WARN);
 
 // Log an error with popup
 try {
@@ -256,9 +262,10 @@ value (type `unknown`) needs no cast.
 
 - A caught string that happens to equal a notice level (e.g. `"warn"`)
   is read as that level.
-- A mistyped level such as `notice("Saved", "sucess")` compiles,
+- A mistyped free string such as `notice("Saved", "sucess")` compiles,
   because this overload accepts any value. It is treated as an error
-  value: logged as `"error"`, shown as an error Notice.
+  value: logged as `"error"`, shown as an error Notice. Pass levels as
+  members of [NoticeLevels](#noticelevels); a mistyped member does not compile.
 
 ###### Since
 
@@ -523,6 +530,86 @@ new Setting(containerEl)
 
 ***
 
+<a id="noticelevels"></a>
+
+## NoticeLevels
+
+> `const` **NoticeLevels**: `object`
+
+All notice levels: the values for the `level` argument of
+[Log.notice](#notice).
+
+Pass a level always as a member of `NoticeLevels`, never as a free
+string. `notice()` also accepts a caught error value as its second
+argument, so the compiler cannot reject a mistyped string: `"sucess"`
+compiles and is shown as an error notice. A mistyped member such as
+`NoticeLevels.SUCESS` does not compile. See
+[Choosing the level of a notice](https://github.com/db-developer/ts-obsidian-log#choosing-the-level-of-a-notice)
+in the README.
+
+### Type Declaration
+
+<a id="error-2"></a>
+
+#### ERROR
+
+> **ERROR**: `"error"`
+
+`"error"`: logged as `"error"`, Notice with class `notice-error`.
+
+<a id="warn-2"></a>
+
+#### WARN
+
+> **WARN**: `"warn"`
+
+`"warn"`: logged as `"warn"`, Notice with class `notice-warn`.
+
+<a id="info-2"></a>
+
+#### INFO
+
+> **INFO**: `"info"`
+
+`"info"`: logged as `"info"`, Notice with class `notice-info`. The default.
+
+<a id="log-3"></a>
+
+#### LOG
+
+> **LOG**: `"log"`
+
+`"log"`: logged as `"log"`, Notice without class.
+
+<a id="debug-2"></a>
+
+#### DEBUG
+
+> **DEBUG**: `"debug"`
+
+`"debug"`: logged as `"debug"`, no Notice.
+
+<a id="success"></a>
+
+#### SUCCESS
+
+> **SUCCESS**: `"success"`
+
+`"success"`: logged as `"debug"`, Notice with class `notice-success`.
+
+### Example
+
+```ts
+logger.notice("Settings saved", NoticeLevels.SUCCESS);
+logger.notice("Configuration value is deprecated", NoticeLevels.WARN);
+```
+
+### Since
+
+2.3.0
+
+***
+
 <a id="loglevel"></a>
 
 ## LogLevel
@@ -557,7 +644,9 @@ let invalidLevel: LogLevel = "verbose"; // TypeScript error
 Defines the allowed values for the `level` parameter of the [Log.notice](#notice) method.
 
 The values: `"error" | "warn" | "info" | "log" | "debug" | "success"`,
-i.e. every [LogLevel](#loglevel) except `"none"`, plus `"success"`.
+i.e. every [LogLevel](#loglevel) except `"none"`, plus `"success"`. Pass them
+as members of [NoticeLevels](#noticelevels). Type a variable that holds a level
+as `NoticeLevel`, so the compiler checks its value.
 
 The level controls the console output and the Notice, including its CSS
 class (`notice-error`, `notice-warn`, ...); see [Log.notice](#notice) for
