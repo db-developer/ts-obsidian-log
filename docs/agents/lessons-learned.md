@@ -108,3 +108,8 @@
 **Context:** #80 added the local ESLint rule `local/align-imports` in `.config/eslint/`.
 **Insight:** ESLint's `RuleTester` runs inside Vitest without setup, because `globals: true` provides `describe` and `it`; pass `languageOptions: { parser: tseslint.parser }` for TypeScript syntax. Both parsers always provide `node.attributes` on an ImportDeclaration, so a fallback for it is an uncovered branch. Hand-aligned import blocks are easy to get wrong: the `from` column follows the last line of each statement.
 **For future sessions:** Test custom ESLint rules with `RuleTester` in the staged test sequence. Do not align import blocks by hand: run `npm run lint:fix`.
+
+### 2026-12-09 – Agents can check the developer tools in the test vault
+**Context:** #64, checking whether the developer tools show the caller's line for `notice()` in a plugin.
+**Insight:** The test vault `development` can be driven completely through the Obsidian CLI: `eval` writes plugin files with the vault adapter, `app.plugins.enablePlugin()` enables them for the session, and `require("electron").remote` opens the developer tools, takes screenshots (`devToolsWebContents.capturePage()`) and reads the console (`executeJavaScript`). Obsidian strips inline sourcemaps from plugins unless `main.js` ends with `/* nosourcemap */`; bundler `footer` options write before the sourcemap comment. In PowerShell strings, `\s` in a JavaScript regular expression lost its backslash.
+**For future sessions:** Check behavior in Obsidian yourself in the test vault (knowledge-base note 10.200.05) instead of asking the user; pass JavaScript with regular expressions to the CLI in single-quoted here-strings or base64.
