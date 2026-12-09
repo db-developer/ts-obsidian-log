@@ -1,13 +1,17 @@
 # Project plan: ts-obsidian-log
 
-> **Status:** Milestones M1-M6 are done. Version 2.1.0 was released on
-> 2026-12-08 (GitHub release `2.1.0`, published to npm). M7 is done (2026-12-09); release 2.2.0 is prepared (#86).
+> **Status:** Milestones M1-M7 are done. Version 2.2.0 was released on
+> 2026-12-09 (GitHub release `2.2.0`, published to npm). No issues are
+> open.
 
 ## Goal
 
 Bring the published library `ts-obsidian-log` (npm, currently 1.0.2) up to the
 current project conventions, fix the issues found in the analysis
 (`docs/analyse.md`), and release version 2.0.0.
+
+Reached with 2.0.0 on 2026-12-07. Milestones M6 and M7 followed from the
+reviews of 2026-12-08 and were released as 2.1.0 and 2.2.0.
 
 ## Terms
 
@@ -120,6 +124,27 @@ Decided by the developer on 2026-12-08, after a senior developer review
 - #58: the API documentation is generated in source order (methods before
   getters) with HTML anchors; `NoticeLevel` is written with literals so its
   type is readable in the documentation.
+- #65: no child loggers, namespaces, structured logging or log files; the
+  library wraps the console functions and is not a logging framework
+  (`docs/design-decisions.md`, README section "What This Package Is Not").
+- #61: ESLint checks the code style, Prettier is not used; no
+  `no-multi-spaces`, because the code is aligned like a table on purpose.
+  Issue #80 aligns import blocks with the local rule
+  `local/align-imports` (`docs/design-decisions.md`).
+- #60: rejected as against the design (won't fix): no reset of the `Log`
+  singleton for tests (README sections "Initialization" and "Testing
+  plugins that use ts-obsidian-log").
+
+Decided by the developer on 2026-12-09:
+
+- #62: versioning policy in the README (section "Versioning"); method ↔
+  getter and raising the `obsidian` minimum are major, in doubt a change is
+  major. The getters of 2.1.0 stay a justified exception
+  (`docs/design-decisions.md`).
+- #79: VS Code applies the ESLint fixes on save (`.vscode/settings.json`);
+  temporary files go to `src/tmp/`, which git and ESLint ignore, because
+  type-aware rules fail for files outside the tsconfig
+  (`docs/design-decisions.md`).
 
 ## Architecture
 
@@ -129,16 +154,29 @@ Decided by the developer on 2026-12-08, after a senior developer review
   `build/lib/index.js` (ES module); `rollup-plugin-dts` produces
   `build/lib/index.d.ts`, using `.config/tsc/tsconfig.build.json`
   (`stripInternal` is enabled). No build results live in the project root.
+  `index.js` starts with a banner (name, version, license, repository; kept
+  by terser) and keeps an inline sourcemap with the sources, whose paths
+  `.config/rollup/sourcemap.mjs` keeps inside the package (#58, #69).
 - Distribution: `npm run dist` extracts the package from `build/` into
   `dist/` (`.config/dist/extract.mjs`, driven by `files` in `package.json`):
   `lib/`, `docs/` (HTML, shipped but not part of the interface), the
   documentation files and a `package.json` without `devDependencies`,
   `scripts` and `private`. `npm run package` packs `dist/` into a `.tgz` in
   `dist/`; the root `package.json` is `private`.
+- Package test: `npm run test:package` (`.config/package-test/`, #56) runs
+  publint on `dist/`, installs the `.tgz` in a temporary consumer project,
+  checks its types with `moduleResolution` `bundler` and `node16` and runs
+  the library with an `obsidian` stub.
+- Lint: ESLint (`.config/eslint/eslint.config.mjs`) checks `src/` and
+  `.config/`, including the code style and the local rule
+  `local/align-imports` (`.config/eslint/align-imports.mjs`, #80).
+  `.vscode/settings.json` applies the fixes on save; `src/tmp/` holds
+  temporary files and is ignored by git and ESLint (#79).
 - API documentation: TypeDoc (`.config/typedoc/typedoc.json`, `npm run
   docs:api`) writes Markdown to `docs/API/API.md` (committed) and HTML to
   `build/docs/`; the plugin `.config/typedoc/navigation.mjs` adds the
-  navigation lines.
+  navigation lines. `.config/tsc/tsdoc.json` declares the custom tag
+  `@issues`, which TypeDoc leaves out (#71).
 - TypeScript: `.config/tsc/tsconfig.json` is the base configuration;
   `src/tsconfig.json` extends it (with `noEmit`), so editors pick up the
   settings for all files in `src/`.
@@ -147,13 +185,15 @@ Decided by the developer on 2026-12-08, after a senior developer review
   - `index.ts`: public exports (`Log`, `LogLevels`, and the types
     `LogLevel`, `LogSettings`, `NoticeLevel`)
   - `log.ts`: the `Log` singleton and its public methods
-  - `log.internal.ts`: internal helpers (level comparison, debug warning,
-    notice creation)
+  - `log.internal.ts`: internal pure helpers (plugin name, level checks
+    and validation, error description, notice duration, settings
+    validation, debug warning)
   - `types.ts`: level constants and types
 - Tests: Vitest (`.config/vitest/vitest.config.ts`) in `src/test/`, with an Obsidian
   mock in `src/test/__mocks__/obsidian.ts` (`Plugin`, and `Notice`, which
-  records its instances in `Notice.instances`). The Vitest alias maps
-  `obsidian` to this mock, so tests use no `vi.mock("obsidian")`. The tests run in an intentional,
+  records its instances with their constructor arguments in
+  `Notice.instances`). The Vitest alias maps `obsidian` to this mock, so
+  tests use no `vi.mock("obsidian")`. The tests run in an intentional,
   staged order: preconditions, module loading, imports, exports, `null` /
   `undefined` parameter checks, then functional tests.
   `src/test/00.00.sequence.of.test.ts` is the only file Vitest discovers and
@@ -163,13 +203,14 @@ Decided by the developer on 2026-12-08, after a senior developer review
 - Workflows follow the knowledge-base note `10.6 github actions (ci and
   release)`:
   - `.github/workflows/ci.yml` runs lint, type check, tests with coverage
-    and build on every push and pull request, and uploads the coverage to
-    Codecov.
+    and build, then `npm run test:package`, on every push and pull request,
+    and uploads the coverage to Codecov.
   - `.github/workflows/release.yml` publishes to npm when a GitHub release
     is published. It first checks that the release tag matches the version
     in `package.json` and that this version is not on npm yet, then repeats
-    lint, type check and tests, runs `npm run dist` and publishes with
-    `npm publish ./dist`. It has no `workflow_dispatch`.
+    lint, type check and tests, runs `npm run dist` and
+    `npm run test:package`, and publishes with `npm publish ./dist`. It
+    has no `workflow_dispatch`.
 
 ## Milestones
 
@@ -238,7 +279,7 @@ Decided by the developer on 2026-12-08, after a senior developer review
   - #40 Clean up the console spies and private access in the init tests
   - #41 Install dependencies with `npm ci` in the workflows
   - #44 Enable the additional strict compiler options from the knowledge base
-- [ ] **M7 Quality improvements** (senior developer review of 2026-12-08)
+- [x] **M7 Quality improvements** (senior developer review of 2026-12-08)
   - Feature issue: #55
   - #56 Test the packed package as a consumer
   - #57 Lint the scripts in `.config/`
@@ -339,3 +380,5 @@ Decided by the developer on 2026-12-08, after a senior developer review
 - 2026-12-09 – M7 – done – all sub-issues of feature issue #55 closed, #55 closed; #79 (fix on save) is a separate story outside M7; next: release 2.2.0
 - 2026-12-09 – #79 – done – `.vscode/settings.json` (fix on save with `source.fixAll.eslint`, `eslint.options.overrideConfigFile`, `formatOnSave` off; no `workingDirectories` needed, no workspace file entry because the settings are resource-scoped); `/src/tmp/` in `.gitignore` and ESLint `ignores`; checked by the user with the project opened on its own and in the multi-root workspace (all fixes incl. import alignment, `git diff` empty); design decision, AGENTS.md, knowledge-base note 10.11 updated; merged with Pull Request #85
 - 2026-12-09 – #86 – prepared – release 2.2.0 (minor by the README policy: new optional field `noticeduration`; exports, `exports` and the `obsidian` peer range unchanged): version raised, CHANGELOG dated, new `[Unreleased]` section, `docs/API/API.md` regenerated; `test:package` passed
+- 2026-12-09 – #86 – done – release 2.2.0 published through the release workflow (merged with Pull Request #87, GitHub release `2.2.0`), npm `latest` = 2.2.0; package checked: 23 files, banner and `noticeduration` in `index.d.ts`; tarball available after about 30 s
+- 2026-12-09 – #88 – done – project plan brought up to date: status, goal reached, M7 ticked, architecture (package test, ESLint and local rule, banner, sourcemap plugin, `tsdoc.json`, fix on save, `src/tmp/`, `log.internal.ts`, Notice mock, workflows), decisions of 2026-12-08 and 2026-12-09 (#60, #61, #62, #65, #79)
