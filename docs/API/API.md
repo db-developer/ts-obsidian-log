@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD024 MD033 -->
 
-# ts-obsidian-log v2.2.0
+# ts-obsidian-log v2.3.0
 
 [\[BOTTOM\]](#since-15) • [\[AGENTS\]](../../AGENTS.md) • [\[AI\]](../../AI.md) • [\[CHANGELOG\]](../../CHANGELOG.md) • [\[LICENSE\]](../../LICENSE) • [\[README\]](../../README.md) • [\[ROADMAP\]](../../ROADMAP.md)
 
@@ -727,4 +727,4 @@ duration applies.
 
 2.2.0
 
-[\[TOP\]](#ts-obsidian-log-v220) • [\[AGENTS\]](../../AGENTS.md) • [\[AI\]](../../AI.md) • [\[CHANGELOG\]](../../CHANGELOG.md) • [\[LICENSE\]](../../LICENSE) • [\[README\]](../../README.md) • [\[ROADMAP\]](../../ROADMAP.md)
+[\[TOP\]](#ts-obsidian-log-v230) • [\[AGENTS\]](../../AGENTS.md) • [\[AI\]](../../AI.md) • [\[CHANGELOG\]](../../CHANGELOG.md) • [\[LICENSE\]](../../LICENSE) • [\[README\]](../../README.md) • [\[ROADMAP\]](../../ROADMAP.md)
