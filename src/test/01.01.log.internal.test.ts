@@ -23,10 +23,10 @@
  *  - #20 Accept unknown errors in error() and notice()
  *  - #40 Clean up the console spies and private access in the init tests
  *  - #64 Configurable notice duration
- *  - #98 An empty injected __PLUGIN_NAME__ falls back to "unknown-plugin"
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #95 Bug: the debug warning bypasses the captured console functions
  *  - #96 Restore console spies after every test
+ *  - #98 An empty injected __PLUGIN_NAME__ falls back to "unknown-plugin"
  *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
