@@ -41,7 +41,7 @@ Two Obsidian vaults are relevant. Access notes in both only with the
 
 | Vault | Contains | Access |
 | --- | --- | --- |
-| `vscode-persistent-development-knowledge-base` | General knowledge that applies to all projects: `strict project structure`, patterns, best practices | **Read only.** Never write to it. |
+| `vscode-persistent-development-knowledge-base` | General knowledge that applies to all projects: `strict project structure`, patterns, best practices; the project folder `99. project specific/ts-obsidian-log/` | **Read only**, except the project folder (see section 8). |
 | Project vault (named like the root folder of this repository) | Project-specific specialization of the general knowledge: project structure additions, architecture and design decisions, specifications (`docs/`), your own notes (`docs/agents/`) | Read; write only in `docs/agents/`, unless a task says otherwise. |
 
 - The project vault refines the knowledge-base vault. Where the two differ,
@@ -227,16 +227,23 @@ with the environment setup, in the same line, from the project root:
   `https://www.typescriptlang.org/docs/` instead of relying on memory.
 - For recurring patterns and best practices, consult the knowledge-base vault
   (read only, see section 2).
-- Files in `docs/agents/` (project plan, lessons learned, one note per
-  multi-step task) are placed and maintained as described in the note
+- Files in `docs/agents/` (project plan, one note per multi-step task) are
+  placed and maintained as described in the note
   `5. strict project structure conventions` in the knowledge-base vault.
-- At the start of every session, read the note `docs/agents/lessons-learned`
-  in the project vault before doing anything else. If it does not exist,
-  create it with the heading `# Lessons learned`.
+- The lessons learned live in the knowledge-base vault:
+  `99. project specific/ts-obsidian-log/lessons-learned.md` (alias
+  `org.slashlib ts-obsidian-log lessons learned`), next to the folder note
+  `ts-obsidian-log.md`. The note `5. strict project structure conventions`,
+  section "Project folder in the knowledge base", defines both and the
+  exception to read only: you may append to the lessons-learned note and
+  update `version` in the folder note after a release.
+- At the start of every session, read the lessons-learned note before doing
+  anything else. Before work on a topic, also search the lessons learned of
+  projects whose folder notes share a tag.
 - After completing a task, decide whether you learned something that a future
-  session would otherwise get wrong. If yes, append an entry to
-  `docs/agents/lessons-learned`. If no, say explicitly in your response that
-  no relevant lessons were identified.
+  session would otherwise get wrong. If yes, append an entry to the
+  lessons-learned note. If no, say explicitly in your response that no
+  relevant lessons were identified.
 - Entry format (get the date with `Get-Date -Format yyyy-MM-dd`, do not guess it):
 
   ```markdown
@@ -250,8 +257,8 @@ with the environment setup, in the same line, from the project root:
   behavior you did not know, a pattern that worked, a justified deviation from
   these rules.
 - Only append. Never rewrite or delete existing entries.
-- Write everything in `docs/agents/` in English. Use folders, tags and
-  `[[links]]` to keep notes searchable.
+- Write everything in `docs/agents/` and the lessons-learned note in
+  English. Use folders, tags and `[[links]]` to keep notes searchable.
 
 ---
 
@@ -269,7 +276,7 @@ with the environment setup, in the same line, from the project root:
   (`Remove-Item -Recurse`, `Remove-Item -Force`, `rm -r`, `rmdir /s`),
   formatting or disk commands. Destructive git commands: see section 7.
 - Do not read or write outside this repository. The only exception is the
-  knowledge-base vault, read only (see section 2).
+  knowledge-base vault, read only except the project folder (see section 2).
 - Do not add, remove or upgrade dependencies (`npm install <package>`,
   `npm uninstall`, edits to `dependencies` or `devDependencies`) without my
   approval. Prefer existing dependencies and native APIs.
