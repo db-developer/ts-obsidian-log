@@ -118,3 +118,8 @@
 **Context:** #79, fix on save with the ESLint extension in VS Code.
 **Insight:** `code --reuse-window <file>` opens a file in the running VS Code, and the IDE diagnostics tool then shows the ESLint extension's findings; the extension checks open files only. Type-aware ESLint rules (`projectService`) fail with `was not found by the project service` for a file outside the tsconfig, in the editor and in `npm run lint`. The Edit tool removes trailing whitespace from the text it writes. Saving in the editor cannot be triggered by an agent.
 **For future sessions:** Check editor integration with `code --reuse-window` plus diagnostics; let the user save, then compare with `git diff`. Keep scratch files in `src/tmp/` (ignored by git and ESLint). Write deliberate trailing spaces with PowerShell, not the Edit tool.
+
+### 2026-12-09 – PowerShell aliases shadow short helper functions
+**Context:** #88, updating the project plan with a helper function named `R` around `Invoke-VaultReplace`.
+**Insight:** `R` is a built-in alias of `Invoke-History`; aliases take precedence over functions, so every call failed with "no positional parameter" and nothing changed. The same applies to `rd`, `rm`, `del`, `sc` and other short names.
+**For future sessions:** Name helper functions with an unused Verb-Noun name (e.g. `Set-PlanText`), never with one or two letters.
