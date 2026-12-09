@@ -15,6 +15,7 @@
  *  - #56 Test the packed package as a consumer
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #101 Add NoticeLevels and document the convention for notice() levels
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -31,7 +32,8 @@ import { consumerFiles,
          consumerSteps,
          tarballName   } from "../../../../.config/package-test/package-test.mjs";
 import { defined,
-         invalid       } from "../../helpers";
+         invalid,
+         testFileTitle } from "../../helpers";
 
 /** The public entry point of the library, three levels above this folder. */
 const INDEX_TS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../lib/index.ts");
@@ -63,7 +65,7 @@ function json(files: Record<string, string>, name: string): unknown {
   return JSON.parse(defined(files[name], name));
 }
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   describe("parameter checks", () => {
     test("tarballName() throws a TypeError for null and undefined (#56)", () => {

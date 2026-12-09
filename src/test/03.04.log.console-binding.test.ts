@@ -15,6 +15,7 @@
  *  Issues:
  *  - #36 Preserve the caller's location in console output
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -24,10 +25,9 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath     } from "node:url";
-import   path                from "node:path";
 import type { MockInstance } from "vitest";
 import type { LogSettings  } from "../lib/types";
+import { testFileTitle     } from "./helpers";
 
 const WARNING_TEXT = "Debug output may not be visible";
 
@@ -59,7 +59,7 @@ function debugWarnings() {
   );
 }
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   beforeEach(() => {
     vi.resetModules();

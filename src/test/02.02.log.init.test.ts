@@ -17,6 +17,7 @@
  *  - #40 Clean up the console spies and private access in the init tests
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #96 Restore console spies after every test
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -26,12 +27,11 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath    } from "node:url";
-import   path               from "node:path";
-import type { MockInstance } from "vitest";
+import type { MockInstance    } from "vitest";
 import type { Log as LogClass } from "../lib/log";
-import type { LogSettings } from "../lib/types";
-import { invalid          } from "./helpers";
+import type { LogSettings     } from "../lib/types";
+import { invalid,
+         testFileTitle        } from "./helpers";
 
 let infoSpy:  MockInstance<typeof console.info>;
 let debugSpy: MockInstance<typeof console.debug>;
@@ -41,7 +41,7 @@ let Log:      typeof LogClass;
 const settings: LogSettings = { loglevel: "log" };
 let initialLog: LogClass;
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
   // in beforeAll, not at module level: 00.00 imports every test file before
   // the first test runs, so module-level spies would be active in the tests
   // of all earlier files (#96)

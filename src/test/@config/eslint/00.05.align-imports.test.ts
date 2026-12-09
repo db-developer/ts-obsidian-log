@@ -13,6 +13,7 @@
  *//*
  *  Issues:
  *  - #80 Tool that aligns import blocks like a table
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -22,8 +23,6 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath  } from "node:url";
-import   path             from "node:path";
 import { RuleTester     } from "eslint";
 import   tseslint         from "typescript-eslint";
 import { alignBlock,
@@ -31,7 +30,8 @@ import { alignBlock,
          splitBlocks    } from "../../../../.config/eslint/align-imports.mjs";
 import type { ImportSpec,
               Statement } from "../../../../.config/eslint/align-imports.mjs";
-import { invalid        } from "../../helpers";
+import { invalid,
+         testFileTitle  } from "../../helpers";
 
 /** Returns the spec of an import statement. */
 function spec(kind: ImportSpec["kind"], names: string[], source: string, typeOnly = false): ImportSpec {
@@ -43,7 +43,7 @@ function lines(...text: string[]): string {
   return text.join("\n");
 }
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   describe("parameter checks", () => {
     test("alignBlock() throws a TypeError for null and undefined (#80)", () => {

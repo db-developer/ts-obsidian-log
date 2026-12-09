@@ -14,6 +14,7 @@
  *  - #44 Enable the additional strict compiler options from the knowledge base
  *  - #58 Clean up outdated and repetitive code comments
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -23,8 +24,6 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { fileURLToPath  } from "node:url";
-import   path             from "node:path";
 import { LINT_DIRECTIVE,
          addNavigation,
          decorate,
@@ -35,7 +34,8 @@ import { LINT_DIRECTIVE,
 import type { ApplicationLike,
               PageLike  } from "../../../../.config/typedoc/navigation.mjs";
 import { defined,
-         invalid        } from "../../helpers";
+         invalid,
+         testFileTitle  } from "../../helpers";
 
 const LINKS = " • [\\[AGENTS\\]](../../AGENTS.md) • [\\[AI\\]](../../AI.md) • [\\[CHANGELOG\\]](../../CHANGELOG.md)"
             + " • [\\[LICENSE\\]](../../LICENSE) • [\\[README\\]](../../README.md) • [\\[ROADMAP\\]](../../ROADMAP.md)";
@@ -52,7 +52,7 @@ function fakeApp() {
   return { app, listeners };
 }
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   describe("parameter checks", () => {
     test("headingAnchors() throws a TypeError for null and undefined (#25)", () => {

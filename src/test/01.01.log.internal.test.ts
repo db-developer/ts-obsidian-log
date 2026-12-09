@@ -26,6 +26,7 @@
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #95 Bug: the debug warning bypasses the captured console functions
  *  - #96 Restore console spies after every test
+ *  - #100 Helper for the describe title of the test files
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -36,12 +37,11 @@
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 // imports
-import { fileURLToPath    } from "node:url";
-import   path               from "node:path";
 import { DEBUG            } from "../lib/types";
 import type { LogLevel,
               LogSettings } from "../lib/types";
-import { invalid          } from "./helpers";
+import { invalid,
+         testFileTitle    } from "./helpers";
 import { describeError,
          isEnabled,
          isLogLevel,
@@ -51,7 +51,7 @@ import { describeError,
          resolveSettings,
          showDebugWarning } from "../lib/log.internal";
 
-describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+describe(testFileTitle(import.meta.url), () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
