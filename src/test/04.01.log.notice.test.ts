@@ -18,6 +18,7 @@
  *  - #20 Accept unknown errors in error() and notice()
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #101 Add NoticeLevels and document the convention for notice() levels
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -228,6 +229,47 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     expect(lastNotice().messageEl.addClass).toHaveBeenCalledWith("notice-error");
 
     errorSpy.mockRestore();
+  });
+
+  test("notice() with every member of NoticeLevels logs and shows the notice of that level (#101)", async () => {
+    const spies = {
+      error: vi.spyOn(console, "error").mockImplementation(() => {}),
+      warn:  vi.spyOn(console, "warn").mockImplementation(() => {}),
+      info:  vi.spyOn(console, "info").mockImplementation(() => {}),
+      log:   vi.spyOn(console, "log").mockImplementation(() => {}),
+      debug: vi.spyOn(console, "debug").mockImplementation(() => {}),
+    };
+
+    const Log              = await loadLog();
+    const { NoticeLevels } = await import("../lib/types");
+
+    const log = Log.init("plugin", { loglevel: "debug" });
+
+    // member, console function, CSS class of the notice (null: no class, undefined: no notice)
+    const cases = [
+      [ NoticeLevels.ERROR,   spies.error, "notice-error"   ],
+      [ NoticeLevels.WARN,    spies.warn,  "notice-warn"    ],
+      [ NoticeLevels.INFO,    spies.info,  "notice-info"    ],
+      [ NoticeLevels.LOG,     spies.log,   null             ],
+      [ NoticeLevels.DEBUG,   spies.debug, undefined        ],
+      [ NoticeLevels.SUCCESS, spies.debug, "notice-success" ],
+    ] as const;
+
+    for (const [ level, spy, cssClass ] of cases) {
+      const before = notices.length;
+      log.notice(`message ${level}`, level);
+
+      expect(spy, level).toHaveBeenCalledWith("plugin", `message ${level}`);
+      if (cssClass === undefined) {
+        expect(notices.length, level).toBe(before);
+      } else if (cssClass === null) {
+        expect(lastNotice().messageEl.addClass, level).not.toHaveBeenCalled();
+      } else {
+        expect(lastNotice().messageEl.addClass, level).toHaveBeenCalledWith(cssClass);
+      }
+    }
+
+    vi.restoreAllMocks();
   });
 
   describe("noticeduration (#64)", () => {
