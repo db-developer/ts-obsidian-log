@@ -25,6 +25,7 @@
  *  - #64 Configurable notice duration
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #95 Bug: the debug warning bypasses the captured console functions
+ *  - #96 Restore console spies after every test
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -51,6 +52,10 @@ import { describeError,
          showDebugWarning } from "../lib/log.internal";
 
 describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
 
   test("isEnabled is exported and callable (initial implementation)", () => {
     expect(typeof isEnabled).toBe("function");
@@ -378,8 +383,13 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       expect(warn).toHaveBeenCalledWith(expect.stringContaining("Debug output may not be visible"));
       // the warning goes only to the given function, never to console.warn itself
       expect(warnSpy).not.toHaveBeenCalled();
-
-      warnSpy.mockRestore();
     });
+  });
+
+  test("console functions are not mocked at the start of a test (#96)", () => {
+    for (const fn of [ "debug", "log", "info", "warn", "error" ] as const) {
+      // Reflect.get reads the value without an unbound method reference
+      expect(vi.isMockFunction(Reflect.get(console, fn)), fn).toBe(false);
+    }
   });
 });

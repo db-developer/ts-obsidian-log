@@ -16,6 +16,7 @@
  *  - #15 Swap info and debug in the level order
  *  - #40 Clean up the console spies and private access in the init tests
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #96 Restore console spies after every test
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -27,18 +28,34 @@
  */
 import { fileURLToPath    } from "node:url";
 import   path               from "node:path";
+import type { MockInstance } from "vitest";
+import type { Log as LogClass } from "../lib/log";
 import type { LogSettings } from "../lib/types";
 import { invalid          } from "./helpers";
 
-vi.resetModules();
+let infoSpy:  MockInstance<typeof console.info>;
+let debugSpy: MockInstance<typeof console.debug>;
+let Log:      typeof LogClass;
 
-const infoSpy  = vi.spyOn(console, "info" ).mockImplementation(() => {});
-const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
-
-// dynamic import after vi.resetModules(), so the Log singleton is fresh
-const { Log } = await import("../lib/log");
+// initial singleton instance (used by all tests)
+const settings: LogSettings = { loglevel: "log" };
+let initialLog: LogClass;
 
 describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").split("/test/")[1] || fileURLToPath(import.meta.url))}`, () => {
+  // in beforeAll, not at module level: 00.00 imports every test file before
+  // the first test runs, so module-level spies would be active in the tests
+  // of all earlier files (#96)
+  beforeAll(async () => {
+    vi.resetModules();
+
+    infoSpy  = vi.spyOn(console, "info" ).mockImplementation(() => {});
+    debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+
+    // dynamic import after vi.resetModules(), so the Log singleton is fresh
+    ({ Log } = await import("../lib/log"));
+    initialLog = Log.init("plugin-A", settings);
+  });
+
   beforeEach(() => {
     infoSpy.mockClear();
     debugSpy.mockClear();
@@ -48,10 +65,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
     infoSpy.mockRestore();
     debugSpy.mockRestore();
   });
-
-  // initial singleton instance (used by all tests)
-  const settings: LogSettings = { loglevel: "log" };
-  const initialLog = Log.init("plugin-A", settings);
 
   test("Log.init returns the same singleton instance (initial implementation)", () => {
     const secondLog = Log.init("plugin-B", { loglevel: "debug" });
