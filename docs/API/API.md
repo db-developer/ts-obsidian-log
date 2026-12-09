@@ -219,7 +219,9 @@ try {
 - `"debug"` and `"success"` are debug output: they can trigger the
   one-time debug warning (see [Log.debug](#debug)).
 - Unlike the logging getters, the console output of `notice()` shows a
-  line of this library as its source, not the caller's line.
+  line of this library as its source, not the caller's line, unless
+  the plugin's development build keeps its sourcemap (see the README,
+  [Source line of notice() in the developer tools](https://github.com/db-developer/ts-obsidian-log#source-line-of-notice-in-the-developer-tools)).
 
 ###### Since
 

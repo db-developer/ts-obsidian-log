@@ -12,6 +12,9 @@ All notable changes to this project will be documented in this file.
   visible, in milliseconds; `0` keeps it until the user dismisses it.
   Optional; without it, or with an invalid value, Obsidian's default
   duration applies. Read at every Notice, like `loglevel` (#64).
+- README: how the developer tools show the plugin's line for `notice()`:
+  Obsidian keeps a plugin's inline sourcemap only if `main.js` ends with
+  `/* nosourcemap */`; then the ignore list skips the library (#64).
 
 ### Changed
 
