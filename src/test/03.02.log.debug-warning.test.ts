@@ -13,6 +13,7 @@
  *  - #40 Clean up the console spies and private access in the init tests
  *  - #44 Enable the additional strict compiler options from the knowledge base
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #95 Bug: the debug warning bypasses the captured console functions
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -116,6 +117,24 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
     expect(debugWarnings()).toHaveLength(1);
     expect(debugSpy).toHaveBeenCalledWith("plugin", "ok");
+  });
+
+  test("the warning uses the console.warn captured at load, not a later replacement (#95)", async () => {
+    const Log = await loadLog();
+    const log = Log.init("plugin", { loglevel: "debug" });
+
+    // replaced after the library has loaded, like by another plugin
+    const captured    = console.warn;
+    const replacement = vi.fn();
+    console.warn      = replacement;
+    try {
+      log.debug("dbg");
+    } finally {
+      console.warn = captured;
+    }
+
+    expect(replacement).not.toHaveBeenCalled();
+    expect(debugWarnings()).toEqual([["plugin", expect.stringContaining(WARNING_TEXT)]]);
   });
 
   test("info(), log(), warn() and error() never show the warning (#17)", async () => {
