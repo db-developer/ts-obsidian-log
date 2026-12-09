@@ -1,8 +1,7 @@
 # Project plan: ts-obsidian-log
 
-> **Status:** Milestones M1-M8 are done. Version 2.2.0 was released on
-> 2026-12-09 (GitHub release `2.2.0`, published to npm). Release 2.3.0
-> with the changes of M8 is next.
+> **Status:** Milestones M1-M8 are done. Version 2.3.0 was released on
+> 2026-12-09 (GitHub release `2.3.0`, published to npm).
 
 ## Goal
 
@@ -265,3 +264,4 @@ GitHub.
 - 2026-12-09 – #97 – knowledge base – new note `10.200.06 Minimum Obsidian version check` (Obsidian libraries and plugins type-check against the declared minimum version in CI and release; our convention), linked from `10.200 Creating Obsidian Plugins` and `10.6.01 ci.yml`; `tools.md` section `Peer type check`; approved by the developer
 - 2026-12-09 – M8 – done – all stories of feature issue #94 merged (#95–#101, #107); #94 closed; next: release 2.3.0 after the release checks and the developer's confirmation
 - 2026-12-09 – Release 2.3.0 – prepared – release checks passed (lint, type check, peer type check against 1.8.7, 275 tests, package test, 2.3.0 not on npm, CI on master green); version 2.3.0 (minor: new export `NoticeLevels`) and the npm token confirmed by the developer; `package.json`, `package-lock.json`, `CHANGELOG.md` `[2.3.0] - 2026-12-09`, `docs/API/API.md`; ROADMAP item "usage examples" ticked, Rollup and troubleshooting items stay open (#116)
+- 2026-12-09 – Release 2.3.0 – done – GitHub release `2.3.0` published (approved by the developer), release workflow green including the peer type check and the package test, `ts-obsidian-log@2.3.0` published to npm with the tag `latest`; `version` in the knowledge-base folder note set to 2.3.0 (#118)
