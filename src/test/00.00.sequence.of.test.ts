@@ -23,6 +23,7 @@
  *  - #97 Check the minimum Obsidian version of the peer dependency
  *  - #100 Helper for the describe title of the test files
  *  - #107 Tool for scripted bulk edits that keep line endings
+ *  - #132 Run the code examples of the README and compare them with their tested copies
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -51,3 +52,5 @@ import "./03.03.log.set-settings.test";
 import "./03.04.log.console-binding.test";
 import "./04.01.log.notice.test";
 import "./99.00.index.test";
+import "./99.01.readme.examples.test";
+import "./99.02.readme.test";
