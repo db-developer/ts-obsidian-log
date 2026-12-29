@@ -1,11 +1,12 @@
 /**
  * src/test/templates/readme/keep-sourcemap.esbuild.d.mts: ts-obsidian-log
  *
- * Types of keep-sourcemap.esbuild.mjs: the part of an esbuild plugin that it uses.
+ * Types of keep-sourcemap.esbuild.mjs.
  *
  *//*
  *  Issues:
  *  - #132 Run the code examples of the README and compare them with their tested copies
+ *  - #134 Run the bundler examples of the README
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -15,11 +16,7 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-/** The part of the build object of esbuild that the plugin uses. */
-export interface Build {
-  initialOptions: { outfile: string };
-  onEnd(callback: () => void): void;
-}
+import type { Plugin } from "esbuild";
 
 /** The plugin of the example. */
-export const keepSourcemap: { name: string; setup(build: Build): void };
+export const keepSourcemap: Plugin;

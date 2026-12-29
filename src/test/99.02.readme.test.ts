@@ -4,14 +4,15 @@
  * Compares the code examples in README.md with their tested copies, so
  * that a change of only one side fails.
  *
- * Covers: every code block of the README has a tested copy, is checked
- * against the library here (debug warning, CSS classes) or is an exception
- * with a reason; and the other direction: a changed example, an unknown
- * block and an outdated exception are reported.
+ * Covers: every code block of the README has a tested copy or is compared
+ * here with the library or the repository (debug warning, CSS classes,
+ * installation, project structure); and the other direction: a changed
+ * example, an unknown block and an outdated entry are reported.
  *
  *//*
  *  Issues:
  *  - #132 Run the code examples of the README and compare them with their tested copies
+ *  - #134 Run the bundler examples of the README
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -23,6 +24,7 @@
  */
 import   fs              from "node:fs";
 import   path            from "node:path";
+import   pkg             from "../../package.json";
 import { NoticeLevels  } from "../lib";
 import type { Notice   } from "./__mocks__/obsidian";
 import { defined,
@@ -40,19 +42,16 @@ interface KnownBlock {
   reason:   string;
 }
 
+const ROOT      = path.join(import.meta.dirname, "../..");
 const TEMPLATES = path.join(import.meta.dirname, "templates/readme");
-const README    = fs.readFileSync(path.join(import.meta.dirname, "../../README.md"), "utf8");
+const README    = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
 
 // blocks without a tested copy; each entry matches exactly one block
 const WITHOUT_COPY: readonly KnownBlock[] = [
-  { language: "text", contains: "Debug output may not be visible", reason: "compared with the real output below"       },
-  { language: "css",  contains: ".notice-error",                   reason: "compared with the real classes below"      },
-  { language: "bash", contains: "npm install ts-obsidian-log",     reason: "installation"                              },
-  { language: "text", contains: ".config/",                        reason: "directory tree"                            },
-  { language: "js",   contains: "@rollup/plugin-node-resolve",     reason: "needs a package that is no devDependency" },
-  { language: "js",   contains: "import esbuild from",             reason: "needs a package that is no devDependency" },
-  { language: "js",   contains: "@rollup/plugin-replace",          reason: "needs a package that is no devDependency" },
-  { language: "js",   contains: "define: {",                       reason: "needs a package that is no devDependency" },
+  { language: "text", contains: "Debug output may not be visible", reason: "compared with the real output below"         },
+  { language: "css",  contains: ".notice-error",                   reason: "compared with the real classes below"        },
+  { language: "bash", contains: "npm install",                     reason: "compared with the name of the package below" },
+  { language: "text", contains: ".config/",                        reason: "compared with the files below"               },
 ];
 
 /**
@@ -83,6 +82,54 @@ function normalize(code: string): string {
 }
 
 /**
+ * Returns the parts of an example, normalized. Its import lines are one part,
+ * because a copy can have more imports; a line `// ...` says that the example
+ * leaves out code there, which the copy adds.
+ *
+ * @param code - The code of the example.
+ * @returns The parts, in their order, without empty ones.
+ * @issues #134
+ */
+function getParts(code: string): string[] {
+  return code.split(/^[ \t]*\/\/ \.\.\.[ \t]*\r?$|(?<=^import [^\n]*\n)(?!import )/m)
+             .map(normalize)
+             .filter((part) => part !== "");
+}
+
+/**
+ * Checks whether a copy contains all parts of an example, in their order.
+ *
+ * @param copy - The normalized code of the copy.
+ * @param code - The code of the example.
+ * @returns `false` also for an example without code.
+ * @issues #134
+ */
+function hasExample(copy: string, code: string): boolean {
+  const parts = getParts(code);
+  let   from  = 0;
+  return parts.length > 0 && parts.every((part) => {
+    const index = copy.indexOf(part, from);
+    from = index + part.length;
+    return index >= 0;
+  });
+}
+
+/**
+ * Returns the paths that a directory tree shows.
+ *
+ * @param tree - The tree: one entry per line, four characters for each level, then the description.
+ * @returns The paths, a directory with a `/` at the end.
+ * @issues #134
+ */
+function getTreePaths(tree: string): string[] {
+  const parents: string[] = [];
+  return [ ...tree.matchAll(/^([│├└─ ]*)(\S+)/gm) ].map(([ , indent = "", name = "" ]) => {
+    parents.splice(indent.length / 4, Infinity, name);
+    return parents.join("");
+  });
+}
+
+/**
  * Checks that every code block is accounted for.
  *
  * @param markdown    - The Markdown text with the code blocks.
@@ -98,7 +145,7 @@ function findProblems(markdown: string, copies: readonly string[], withoutCopy: 
 
   return [
     ...blocks.filter((block) => !withoutCopy.some((known) => matches(known, block)))
-             .filter((block) => !copies.some((copy) => copy.includes(normalize(block.code))))
+             .filter((block) => !copies.some((copy) => hasExample(copy, block.code)))
              .map((block) => `README.md:${block.line} (${block.language}) differs from its tested copy`),
     ...withoutCopy.filter((known) => blocks.filter((block) => matches(known, block)).length !== 1)
                   .map((known) => `the entry "${known.contains}" does not match exactly one block`),
@@ -149,6 +196,25 @@ describe(testFileTitle(import.meta.url), () => {
       .toEqual([ "README.md:3 () differs from its tested copy" ]);
   });
 
+  test("a block without code is reported (#134)", () => {
+    expect(findProblems("```ts\n// ...\n```\n", COPIES, []))
+      .toEqual([ "README.md:1 (ts) differs from its tested copy" ]);
+  });
+
+  test("a copy may add code only at a line '// ...', and more imports (#134)", () => {
+    const report  = [ "README.md:1 (js) differs from its tested copy" ];
+    const compare = (code: string, copy: string) => findProblems(`\`\`\`js\n${code}\`\`\`\n`, [ normalize(copy) ], []);
+
+    expect(compare("run({\n  // ...\n  b: 2,\n});\n",      "run({ a: 1, b: 2, });")).toEqual([]);
+    expect(compare("run({\n  b: 2,\n});\n",                "run({ a: 1, b: 2, });")).toEqual(report);
+    expect(compare("run({\n  // ...\n  b: 2,\n});\n",      "b: 2, }); run({ a: 1,")).toEqual(report);
+    expect(compare("import a from \"a\";\n\na({ b: 2 });\n", "import a from \"a\"; import c from \"c\"; c(a({ b: 2 }));"))
+      .toEqual(report);
+    expect(compare("import a from \"a\";\n\na({ b: 2 });\n", "import a from \"a\"; import c from \"c\"; const d = a({ b: 2 });"))
+      .toEqual([]);
+    expect(compare("import a from \"a\";\n\na({ b: 2 });\n", "import c from \"c\"; const d = a({ b: 2 });")).toEqual(report);
+  });
+
   test("an entry without a block, or with several blocks, is reported (#132)", () => {
     const known = { language: "text", contains: "tree", reason: "test" };
     const block = "```text\ntree\n```\n";
@@ -161,6 +227,30 @@ describe(testFileTitle(import.meta.url), () => {
   test("comments, white space, line endings and the import path do not matter (#132)", () => {
     expect(normalize("import { Log } from \"ts-obsidian-log\"; // why\r\n"))
       .toBe(normalize("import   { Log\n  } from \"../../../lib\";\n"));
+  });
+
+  describe("blocks that are compared with the repository (#134)", () => {
+    test("the installation commands name this package (#134)", () => {
+      const commands = blockWith("npm install").split(/\r?\n/).filter((line) => line !== "" && !line.startsWith("#"));
+
+      expect(commands).toEqual([ `pnpm add ${pkg.name} --save-dev`, `npm install ${pkg.name} --save-dev` ]);
+    });
+
+    test("the project structure shows existing files, and all modules of the library (#134)", () => {
+      const paths = getTreePaths(blockWith(".config/"));
+      // build/ and dist/ are created by the scripts and not committed
+      const committed = paths.filter((file) => !/^(build|dist)\//.test(file));
+      const modules   = committed.filter((file) => /^src\/lib\/./.test(file)).map((file) => path.basename(file));
+
+      expect(committed).toContain("docs/API/API.md");
+      expect(committed.filter((file) => !fs.existsSync(path.join(ROOT, file)))).toEqual([]);
+      expect(modules.sort()).toEqual(fs.readdirSync(path.join(ROOT, "src/lib")).sort());
+    });
+
+    test("the paths of a tree are read level by level (#134)", () => {
+      expect(getTreePaths("a/     text\n├── b/\n│   └── c.ts  text\n└── d.ts\ne/\n"))
+        .toEqual([ "a/", "a/b/", "a/b/c.ts", "a/d.ts", "e/" ]);
+    });
   });
 
   describe("blocks that are compared with the library (#132)", () => {

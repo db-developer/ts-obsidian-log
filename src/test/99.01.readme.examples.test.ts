@@ -6,12 +6,13 @@
  *
  * Covers: what the README says about each example: the console output and
  * the notices, the dropdown for the log level, replaced settings, caught
- * errors, the duration of a notice, the plugins for esbuild (with a stub of
- * its build object) and Rollup, and the setup for testing plugins.
+ * errors, the duration of a notice, the configurations and the plugins for
+ * esbuild and Rollup, and the setup for testing plugins.
  *
  *//*
  *  Issues:
  *  - #132 Run the code examples of the README and compare them with their tested copies
+ *  - #134 Run the bundler examples of the README
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -24,6 +25,8 @@
 import   fs                          from "node:fs";
 import   os                          from "node:os";
 import   path                        from "node:path";
+import { spawnSync                 } from "node:child_process";
+import   esbuild                     from "esbuild";
 import { rollup                    } from "rollup";
 import type { MockInstance         } from "vitest";
 import type { Notice, Setting      } from "./__mocks__/obsidian";
@@ -37,6 +40,13 @@ import { defined,
 type ConsoleMethod = "debug" | "log" | "info" | "warn" | "error";
 
 const METHODS: readonly ConsoleMethod[] = [ "debug", "log", "info", "warn", "error" ];
+
+const TEMPLATES = path.join(import.meta.dirname, "templates/readme");
+const LIBRARY   = path.join(import.meta.dirname, "../lib/index");
+const ROLLUP    = path.join(import.meta.dirname, "../../node_modules/rollup/dist/bin/rollup");
+
+// a bundler starts as a process of its own and checks types
+const BUNDLER_TIMEOUT = 60_000;
 
 let output:   Record<ConsoleMethod, MockInstance<(...data: unknown[]) => void>>;
 let notices:  readonly Notice[];
@@ -64,6 +74,51 @@ async function loadExamples() {
  */
 function noticeClasses(): string[] {
   return notices.flatMap((notice) => notice.messageEl.addClass.mock.calls.map(([ cls ]) => cls));
+}
+
+/**
+ * Runs Node.js in a directory.
+ *
+ * @param cwd  - The directory.
+ * @param args - The script and its arguments.
+ * @returns What the script wrote to the console.
+ * @throws Error if the script fails, with its error output.
+ * @issues #134
+ */
+function runNode(cwd: string, ...args: string[]): string {
+  const { status, stdout, stderr } = spawnSync(process.execPath, args, { cwd, encoding: "utf8" });
+  if (status !== 0) throw new Error(`node ${args.join(" ")} failed (${status}): ${stderr}`);
+  return stdout;
+}
+
+/**
+ * Writes a plugin project that logs one message. Its node_modules/ has this
+ * library, bundled from src/lib/, and a stub of obsidian for running the
+ * plugin.
+ *
+ * @param dir        - The directory of the project.
+ * @param main       - The path of the entry module in the project.
+ * @param pluginname - The name the plugin passes to `Log.init()`.
+ * @issues #134
+ */
+async function writePlugin(dir: string, main: string, pluginname: string): Promise<void> {
+  const files: Record<string, string> = {
+    [main]:          "import { Log } from \"ts-obsidian-log\";\n"
+                   + `Log.init(${JSON.stringify(pluginname)}, { loglevel: "info" }).info("hello");\n`,
+    "tsconfig.json": JSON.stringify({ compilerOptions: { module: "ESNext", moduleResolution: "bundler",
+                                                         target: "ES2022", strict: true, types: [] },
+                                      include: [ main ] }),
+    "node_modules/obsidian/index.js":             "exports.Notice = class {};\n",
+    "node_modules/ts-obsidian-log/package.json":  JSON.stringify({ name: "ts-obsidian-log", type: "module",
+                                                                   exports: { types: "./index.d.ts", import: "./index.js" } }),
+    "node_modules/ts-obsidian-log/index.d.ts":    `export * from ${JSON.stringify(LIBRARY.replaceAll("\\", "/"))};\n`,
+  };
+  for (const [ file, content ] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+    fs.writeFileSync(path.join(dir, file), content);
+  }
+  await esbuild.build({ entryPoints: [ `${LIBRARY}.ts` ], bundle: true, external: [ "obsidian" ], format: "esm",
+                        outfile: path.join(dir, "node_modules/ts-obsidian-log/index.js") });
 }
 
 describe(testFileTitle(import.meta.url), () => {
@@ -185,17 +240,14 @@ describe(testFileTitle(import.meta.url), () => {
     beforeEach(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), "ts-obsidian-log-readme-")); });
     afterEach(() => { fs.rmSync(dir, { recursive: true, force: true }); });
 
-    test("the esbuild plugin appends the line at the end of the build (#132)", () => {
+    test("the esbuild plugin appends the line after the inline sourcemap (#132, #134)", async () => {
+      const input   = path.join(dir, "input.js");
       const outfile = path.join(dir, "main.js");
-      const callbacks: (() => void)[] = [];
-      fs.writeFileSync(outfile, "// code");
+      fs.writeFileSync(input, "export const value = 1;\n");
 
-      // esbuild is no devDependency of this project: a stub of its build object
-      esbuildPlugin.setup({ initialOptions: { outfile }, onEnd: (callback) => { callbacks.push(callback); } });
-      expect(fs.readFileSync(outfile, "utf8")).toBe("// code");
-      callbacks.forEach((callback) => { callback(); });
+      await esbuild.build({ entryPoints: [ input ], outfile, sourcemap: "inline", plugins: [ esbuildPlugin ] });
 
-      expect(fs.readFileSync(outfile, "utf8")).toBe("// code\n/* nosourcemap */");
+      expect(fs.readFileSync(outfile, "utf8")).toMatch(/\n\/\/# sourceMappingURL=data:[^\n]+\n+\/\* nosourcemap \*\/$/);
     });
 
     test("the Rollup plugin appends the line after the inline sourcemap (#132)", async () => {
@@ -209,6 +261,43 @@ describe(testFileTitle(import.meta.url), () => {
 
       expect(fs.readFileSync(file, "utf8")).toMatch(/\n\/\/# sourceMappingURL=data:[^\n]+\n+\/\* nosourcemap \*\/$/);
     });
+  });
+
+  describe("configurations of the bundlers (#134)", () => {
+    const rollupArgs = (config: string) => [ ROLLUP, "--config", path.join(TEMPLATES, config) ];
+    let dir: string;
+
+    beforeEach(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), "ts-obsidian-log-readme-")); });
+    afterEach(() => { fs.rmSync(dir, { recursive: true, force: true }); });
+
+    // the entry module and the bundle of each example, as its configuration names them
+    test.each([
+      { title: "Rollup Example",        main: "src/main.ts", bundle: "dist/main.js", pluginname: "example",
+        args: rollupArgs("rollup.config.mjs"),                     prefix: "example"   },
+      { title: "esbuild Example",       main: "main.ts",     bundle: "main.js",      pluginname: "example",
+        args: [ path.join(TEMPLATES, "esbuild.config.mjs") ],      prefix: "example"   },
+      { title: "Rollup Configuration",  main: "src/main.ts", bundle: "dist/main.js", pluginname: "",
+        args: rollupArgs("rollup.plugin-name.mjs"),                prefix: "my-plugin" },
+      { title: "esbuild Configuration", main: "main.ts",     bundle: "main.js",      pluginname: "",
+        args: [ path.join(TEMPLATES, "esbuild.plugin-name.mjs") ], prefix: "my-plugin" },
+    ])("$title bundles the library, not obsidian, and the plugin logs as $prefix (#134)",
+       async ({ main, bundle, pluginname, args, prefix }) => {
+         await writePlugin(dir, main, pluginname);
+
+         runNode(dir, ...args);
+
+         const code = fs.readFileSync(path.join(dir, bundle), "utf8");
+         expect([ ...code.matchAll(/\brequire\(["']([^"']+)["']\)/g) ].map((match) => match[1])).toEqual([ "obsidian" ]);
+         expect(runNode(dir, bundle)).toBe(`${prefix} hello\n`);
+       }, BUNDLER_TIMEOUT);
+
+    test("without a name, and without an injected one, the plugin logs as unknown-plugin (#134)", async () => {
+      await writePlugin(dir, "main.ts", "");
+
+      runNode(dir, path.join(TEMPLATES, "esbuild.config.mjs"));
+
+      expect(runNode(dir, "main.js")).toBe("unknown-plugin hello\n");
+    }, BUNDLER_TIMEOUT);
   });
 
   describe("testing plugins that use ts-obsidian-log (#132)", () => {
