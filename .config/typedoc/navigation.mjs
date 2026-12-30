@@ -15,6 +15,7 @@
  *  - #25 Generate the API documentation with TypeDoc
  *  - #58 Clean up outdated and repetitive code comments
  *  - #71 Add file and function documentation headers as defined in the knowledge base
+ *  - #136 Remove the links to AGENTS.md
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -26,7 +27,7 @@
  */
 
 /** Root files linked by the navigation line, in the order of the other root files. */
-const ROOT_FILES = [ "AGENTS.md", "AI.md", "CHANGELOG.md", "LICENSE", "README.md", "ROADMAP.md" ];
+const ROOT_FILES = [ "AI.md", "CHANGELOG.md", "LICENSE", "README.md", "ROADMAP.md" ];
 
 /** Path from docs/API/ back to the project root. */
 const ROOT_PATH = "../../";

@@ -15,6 +15,7 @@
  *  - #58 Clean up outdated and repetitive code comments
  *  - #71 Add file and function documentation headers as defined in the knowledge base
  *  - #100 Helper for the describe title of the test files
+ *  - #136 Remove the links to AGENTS.md
  *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
@@ -37,7 +38,7 @@ import { defined,
          invalid,
          testFileTitle  } from "../../helpers";
 
-const LINKS = " • [\\[AGENTS\\]](../../AGENTS.md) • [\\[AI\\]](../../AI.md) • [\\[CHANGELOG\\]](../../CHANGELOG.md)"
+const LINKS = " • [\\[AI\\]](../../AI.md) • [\\[CHANGELOG\\]](../../CHANGELOG.md)"
             + " • [\\[LICENSE\\]](../../LICENSE) • [\\[README\\]](../../README.md) • [\\[ROADMAP\\]](../../ROADMAP.md)";
 
 /**

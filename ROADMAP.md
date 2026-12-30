@@ -1,6 +1,6 @@
 # Roadmap
 
-[\[BOTTOM\]](#philosophy) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
+[\[BOTTOM\]](#philosophy) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 This document outlines the planned and potential future development of the Obsidian Log Utility.
 The roadmap is intentionally lightweight and pragmatic.
@@ -98,4 +98,4 @@ This project prioritizes:
 
 Features are added only if they align with these principles.
 
-[\[TOP\]](#roadmap) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
+[\[TOP\]](#roadmap) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
