@@ -207,9 +207,10 @@ Decided by the developer on 2026-12-09:
   - `.github/workflows/release.yml` publishes to npm when a GitHub release
     is published. It first checks that the release tag matches the version
     in `package.json` and that this version is not on npm yet, then repeats
-    lint, type check and tests, runs `npm run dist` and
-    `npm run test:package`, and publishes with `npm publish ./dist`. It
-    has no `workflow_dispatch`.
+    lint, type check and tests and runs `npm run test:package`, which
+    builds, packs and tests the package. A second job installs no
+    dependencies and publishes exactly the tested file. It has no
+    `workflow_dispatch`.
 
 ## Milestones
 
