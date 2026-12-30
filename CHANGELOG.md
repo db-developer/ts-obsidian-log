@@ -12,7 +12,8 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- No changes yet
+- `README.md`, `ROADMAP.md`, `AI.md` and the API documentation no longer link
+  to `AGENTS.md`, which is no longer part of the repository (#136).
 
 ### Fixed
 

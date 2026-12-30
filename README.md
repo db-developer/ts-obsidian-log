@@ -10,7 +10,7 @@
 [![dependencies](https://img.shields.io/librariesio/release/npm/ts-obsidian-log)](https://libraries.io/npm/ts-obsidian-log)
 [![Obsidian](https://img.shields.io/badge/Obsidian-%3E%3D1.8.7-7C4DFF)](https://obsidian.md)
 
-[\[BOTTOM\]](#project-structure) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
+[\[BOTTOM\]](#project-structure) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
 
 [Motivation](#motivation) • [Features](#features) • [Not a Framework](#what-this-package-is-not) • [Installation](#installation) • [Usage](#usage) • [Logging](#logging-methods) • [Notices](#notices) • [Log Levels](#log-level-resolution) • [Bundling](#bundling-required) • [Testing](#testing-plugins-that-use-ts-obsidian-log) • [Versioning](#versioning) • [Structure](#project-structure) • [Changelog](CHANGELOG.md)
 
@@ -636,4 +636,4 @@ runs the library in Node with a stub of `obsidian`.
 `npm run docs:api` generates the API documentation from the code comments with
 TypeDoc: Markdown to `docs/API/` (committed) and HTML to `build/docs/`.
 
-[\[TOP\]](#obsidian-log-utility) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
+[\[TOP\]](#obsidian-log-utility) • [\[AI\]](AI.md) • [\[API\]](docs/API/API.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[ROADMAP\]](ROADMAP.md)
